@@ -1,6 +1,24 @@
+from __future__ import annotations
+
 import re
 from typing import List, Tuple
 from app.nlp.model_loader import model_loader
+from ml.inference import is_precautionary, segment
+from .classifier import classify
+from .confidence import assess
+
+
+def analyze(ocr_text: str) -> list[dict]:
+    predictions = classify(segment(ocr_text))
+    return [
+        {
+            "raw_segment": item["text"],
+            "predicted_entity": item["label"],
+            **assess(item["confidence"]),
+            "is_precautionary": is_precautionary(item["text"]),
+        }
+        for item in predictions
+    ]
 
 # Regex to capture E-numbers and INS numbers (e.g. E102, E 621, INS 330, E-211)
 E_NUMBER_REGEX = re.compile(r"\b(?:E|INS)\s*[-]?\s*(\d{3,4}[a-zA-Z]?)\b", re.IGNORECASE)
