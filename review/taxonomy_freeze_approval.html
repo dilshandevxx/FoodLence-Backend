@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodLence Taxonomy Freeze Approval</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#111b2e; --panel2:#16243a; --line:#2b3b55; --text:#e6edf7; --muted:#9cacc2; --accent:#58c4a5; --blue:#7eb6ff; --red:#ff8c8c; --gold:#f5ca72; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:1500px; padding:24px; margin:auto; }
+    h1 { margin:0 0 6px; font-size:26px; }
+    h2 { margin:0 0 12px; font-size:17px; }
+    p { margin:6px 0 12px; }
+    .muted { color:var(--muted); }
+    .notice { border:1px solid #765e2f; background:#332a16; color:#ffe5a6; padding:12px 14px; border-radius:10px; margin:16px 0; }
+    .schema { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; margin:16px 0; }
+    .schema-grid { display:grid; grid-template-columns:minmax(220px,1fr) minmax(220px,1fr) minmax(260px,2fr); gap:12px; align-items:end; }
+    label { display:block; color:var(--muted); font-size:12px; margin-bottom:5px; }
+    input,select,button { font:inherit; }
+    input[type=text],input[type=date],select { width:100%; color:var(--text); background:#0b1424; border:1px solid var(--line); border-radius:7px; padding:9px 10px; }
+    input[type=checkbox] { accent-color:var(--accent); }
+    .checkline { display:flex; gap:9px; align-items:flex-start; color:var(--text); padding:8px 0; }
+    .checkline input { margin-top:3px; }
+    .cards { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .card { background:var(--panel); border:1px solid var(--line); padding:9px 13px; border-radius:9px; min-width:120px; }
+    .card strong { display:block; font-size:18px; }
+    .card span { color:var(--muted); font-size:12px; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--panel); border:1px solid var(--line); padding:12px; border-radius:10px 10px 0 0; }
+    .toolbar input[type=text] { width:min(300px,100%); }
+    .toolbar select { width:auto; min-width:150px; }
+    button,.file-button { border:1px solid var(--line); background:var(--panel2); color:var(--text); padding:8px 11px; border-radius:7px; cursor:pointer; }
+    button:hover,.file-button:hover { border-color:var(--blue); }
+    button.primary { background:#145c4b; border-color:#247d67; }
+    button.danger { background:#48262b; border-color:#754147; }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    .file-button input { display:none; }
+    .table-wrap { overflow:auto; max-height:58vh; border:1px solid var(--line); border-top:0; }
+    table { border-collapse:collapse; width:100%; min-width:1120px; background:var(--panel); }
+    th,td { padding:8px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+    th { position:sticky; top:0; z-index:1; background:#1a2940; color:#cad7e8; font-size:12px; }
+    td.small { color:var(--muted); font-size:12px; }
+    td code { color:#d7e8ff; white-space:nowrap; }
+    tr.proposal { opacity:.66; }
+    tr.shortlist td:first-child::after { content:" ★"; color:var(--gold); }
+    .decision { min-width:125px; }
+    .row-note { min-width:210px; }
+    .statusline { display:flex; justify-content:space-between; gap:12px; align-items:center; color:var(--muted); padding:10px 2px; }
+    .approval { margin-top:18px; }
+    .approval-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .ok { color:#7de2bd; } .error { color:var(--red); }
+    #message { min-height:24px; padding:8px 0; }
+    @media(max-width:760px) { main{padding:14px}.schema-grid{grid-template-columns:1fr}.toolbar>*{width:100%!important}.statusline{align-items:flex-start;flex-direction:column} }
+  </style>
+</head>
+<body>
+<main>
+  <h1>FoodLence taxonomy freeze approval</h1>
+  <p class="muted">Review the candidate class roster with Deemantha. This page prepares an approval record; it does not change <code>entities.csv</code>, annotations, splits, or model artifacts.</p>
+  <div class="notice"><strong>Important:</strong> the checked-in backend schema uses <code>kb.ingredients.slug</code> as the model label and <code>canonical_name</code> as the display name. It does not define <code>Ingredients.standard_name</code>. Resolve this contract mismatch with Deemantha before approving the freeze.</div>
+
+  <section class="schema">
+    <h2>Approval record</h2>
+    <div class="schema-grid">
+      <div><label for="reviewer">Deemantha / approving reviewer</label><input id="reviewer" type="text" autocomplete="name" placeholder="Enter reviewer name"></div>
+      <div><label for="reviewDate">Review date</label><input id="reviewDate" type="date"></div>
+      <div><label for="contract">Confirmed model label contract</label><select id="contract"><option value="">Choose after confirming with Deemantha…</option><option value="kb.ingredients.slug">kb.ingredients.slug (current backend contract)</option><option value="Ingredients.standard_name">Ingredients.standard_name (confirm field/schema first)</option></select></div>
+    </div>
+    <label class="checkline"><input id="confirmContract" type="checkbox"><span>I discussed the field mismatch and confirm the selected label contract with Deemantha.</span></label>
+    <label class="checkline"><input id="confirmReview" type="checkbox"><span>Deemantha reviewed the class decisions below. The frequency shortlist was treated as a review aid, not automatic approval.</span></label>
+    <p class="muted">To export a freeze, decide Include or Exclude for every seeded entity and include approximately 80–120 classes. Proposals cannot be activated until they are added to the authoritative seed. The current roster contains 323 seeded entities and 101 proposals.</p>
+  </section>
+
+  <div class="cards" id="stats"></div>
+  <div class="toolbar">
+    <label class="file-button">Load taxonomy_freeze_review.csv<input id="file" type="file" accept=".csv,text/csv"></label>
+    <input id="search" type="text" placeholder="Search slug, name, alias…" aria-label="Search classes">
+    <select id="kind"><option value="all">All row types</option><option value="seed">Seed entities</option><option value="proposal">Proposals only</option></select>
+    <select id="coverage"><option value="all">All coverage</option><option value="observed">Used in reviewed labels</option><option value="shortlist">Top 100 frequency shortlist</option><option value="unobserved">No reviewed examples</option></select>
+    <select id="decisionFilter"><option value="all">All decisions</option><option value="pending">Pending</option><option value="include">Include</option><option value="exclude">Exclude</option><option value="defer">Defer</option></select>
+    <button id="selectPage">Select visible</button><button id="selectShortlist">Select top-100 shortlist</button>
+    <button id="bulkInclude">Set selected: Include</button><button id="bulkExclude">Set selected: Exclude</button><button id="bulkDefer">Set selected: Defer</button>
+    <button id="allExclude" class="danger">Set all seeded: Exclude</button>
+  </div>
+  <div class="table-wrap"><table><thead><tr>
+    <th>Select</th><th>DB?</th><th>Slug / model label</th><th>Canonical name</th><th>Type</th><th>E-number</th><th>Reviewed rows</th><th>Rank</th><th>Decision</th><th>Reviewer note</th>
+  </tr></thead><tbody id="body"><tr><td colspan="10" class="muted">Load the review CSV to begin.</td></tr></tbody></table></div>
+  <div class="statusline"><span id="pageInfo">No file loaded</span><span><button id="prev">Previous</button> <button id="next">Next</button></span></div>
+  <div id="message" role="status" aria-live="polite"></div>
+  <section class="schema approval">
+    <h2>Export</h2>
+    <p class="muted">The approved CSV includes reviewer decisions for all seed rows and keeps proposals inactive. The JSON summary records the selected slugs and contract. Keep both files with the sprint evidence; do not replace the live taxonomy until the approved result is checked into the project.</p>
+    <div class="approval-actions"><button id="export" class="primary" disabled>Download approved freeze CSV + JSON</button><span id="exportStatus" class="muted">Load the CSV and complete the approval record to enable export.</span></div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const pageSize = 60;
+  let rows = [], headers = [], page = 0, filename = "taxonomy_freeze_review.csv", selected = new Set();
+  const required = ["slug","canonical_name","in_db_seed","reviewed_training_rows","top_100_frequency_shortlist","reviewer_decision","approved_for_model","reviewer_name","review_date","reviewer_notes"];
+
+  function parseCSV(text) {
+    const out=[]; let row=[], cell="", quoted=false;
+    for(let i=0;i<text.length;i++) {
+      const c=text[i];
+      if(quoted) { if(c==='"' && text[i+1]==='"'){cell+='"';i++;} else if(c==='"') quoted=false; else cell+=c; }
+      else if(c==='"') quoted=true;
+      else if(c===','){row.push(cell);cell="";}
+      else if(c==='\n'){row.push(cell.replace(/\r$/,""));out.push(row);row=[];cell="";}
+      else cell+=c;
+    }
+    if(cell.length||row.length){row.push(cell.replace(/\r$/,""));out.push(row);}
+    if(!out.length) return {headers:[],rows:[]};
+    const hs=out.shift().map((x,i)=>i===0?x.replace(/^\uFEFF/,""):x);
+    return {headers:hs,rows:out.filter(r=>r.some(v=>v!=="")).map(r=>Object.fromEntries(hs.map((h,i)=>[h,r[i]??""])))};
+  }
+  function csvCell(value){const s=String(value??"");return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+  function csvText(data,fields){return fields.map(csvCell).join(',')+'\r\n'+data.map(r=>fields.map(f=>csvCell(r[f])).join(',')).join('\r\n')+'\r\n';}
+  function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function truth(s){return String(s).toLowerCase()==='true';}
+  function seeded(r){return truth(r.in_db_seed);}
+  function decision(r){return r.reviewer_decision||'pending';}
+  function setMessage(text,kind=''){ $('message').className=kind; $('message').textContent=text; }
+  function filtered(){
+    const term=$('search').value.trim().toLowerCase(),kind=$('kind').value,cov=$('coverage').value,df=$('decisionFilter').value;
+    return rows.map((r,i)=>({r,i})).filter(({r})=>{
+      if(kind==='seed'&&!seeded(r)||kind==='proposal'&&seeded(r))return false;
+      if(cov==='observed'&&Number(r.reviewed_training_rows||0)<=0)return false;
+      if(cov==='unobserved'&&Number(r.reviewed_training_rows||0)>0)return false;
+      if(cov==='shortlist'&&!truth(r.top_100_frequency_shortlist))return false;
+      if(df!=='all'&&decision(r)!==df)return false;
+      if(term){const hay=[r.slug,r.canonical_name,r.aliases,r.e_number].join(' ').toLowerCase();if(!hay.includes(term))return false;}
+      return true;
+    });
+  }
+  function updateStats(){
+    const seeds=rows.filter(seeded),proposals=rows.length-seeds.length,include=seeds.filter(r=>r.reviewer_decision==='include').length,exclude=seeds.filter(r=>r.reviewer_decision==='exclude').length,pending=seeds.length-include-exclude;
+    const matches=[['Rows loaded',rows.length],['Seeded entities',seeds.length],['Proposals inactive',proposals],['Reviewed-label classes',new Set(rows.filter(r=>Number(r.reviewed_training_rows||0)>0).map(r=>r.slug)).size],['Include',include],['Exclude',exclude],['Pending/defer',pending]];
+    $('stats').innerHTML=matches.map(([a,b])=>`<div class="card"><strong>${Number(b).toLocaleString()}</strong><span>${a}</span></div>`).join('');
+    const valid=canExport(); $('export').disabled=!valid;
+    $('exportStatus').textContent=$('contract').value==='Ingredients.standard_name'
+      ? 'Export blocked: this review roster and backend use slugs; standard_name is absent from the current schema. Resolve that contract before freezing.'
+      : valid?'Approval checks complete. Export will create a decision record; source files remain unchanged.':'Need reviewer, date, current slug contract confirmation, Deemantha confirmation, decisions for all seeded rows, and 80–120 included classes.';
+  }
+  function render(){
+    const list=filtered(),maxPage=Math.max(0,Math.ceil(list.length/pageSize)-1);page=Math.min(page,maxPage);
+    const slice=list.slice(page*pageSize,(page+1)*pageSize);
+    $('body').innerHTML=slice.length?slice.map(({r,i})=>`<tr class="${seeded(r)?'':'proposal'} ${truth(r.top_100_frequency_shortlist)?'shortlist':''}">
+      <td><input type="checkbox" class="pick" data-i="${i}" ${selected.has(i)?'checked':''} aria-label="Select ${esc(r.slug)}"></td>
+      <td>${seeded(r)?'Seed':'Proposal'}</td><td><code>${esc(r.slug)}</code></td><td>${esc(r.canonical_name)}</td>
+      <td>${esc(r.entity_type)}<div class="small">${esc(r.ingredient_type)}</div></td><td>${esc(r.e_number)}</td>
+      <td>${Number(r.reviewed_training_rows||0).toLocaleString()}</td><td>${esc(r.frequency_rank||'—')}${truth(r.top_100_frequency_shortlist)?' ★':''}</td>
+      <td><select class="decision" data-i="${i}" ${seeded(r)?'':'disabled'} aria-label="Decision for ${esc(r.slug)}">
+        <option value="" ${!r.reviewer_decision?'selected':''}>Pending</option>
+        <option value="include" ${r.reviewer_decision==='include'?'selected':''}>Include</option>
+        <option value="exclude" ${r.reviewer_decision==='exclude'?'selected':''}>Exclude</option>
+        <option value="defer" ${r.reviewer_decision==='defer'?'selected':''}>Defer</option>
+      </select></td>
+      <td><input class="row-note" type="text" data-note="${i}" value="${esc(r.reviewer_notes)}" placeholder="Optional reviewer note" ${seeded(r)?'':'disabled'}></td>
+    </tr>`).join(''):`<tr><td colspan="10" class="muted">No rows match these filters.</td></tr>`;
+    $('pageInfo').textContent=rows.length?`Showing ${list.length? page*pageSize+1:0}–${Math.min((page+1)*pageSize,list.length)} of ${list.length} filtered rows · page ${page+1}/${maxPage+1}`:'No file loaded';
+    $('prev').disabled=page<=0;$('next').disabled=page>=maxPage;
+    updateStats();
+  }
+  function canExport(){
+    if(!rows.length||!$('reviewer').value.trim()||!$('reviewDate').value||$('contract').value!=='kb.ingredients.slug'||!$('confirmContract').checked||!$('confirmReview').checked)return false;
+    const seeds=rows.filter(seeded),included=seeds.filter(r=>r.reviewer_decision==='include').length;
+    return seeds.every(r=>['include','exclude'].includes(r.reviewer_decision))&&included>=80&&included<=120;
+  }
+  function selectedIndices(){return [...selected];}
+  function updateSelected(value){
+    const ids=selectedIndices(); if(!ids.length){setMessage('Select at least one visible row first.','error');return;}
+    ids.forEach(i=>{if(seeded(rows[i])){rows[i].reviewer_decision=value;rows[i].approved_for_model=value==='include'?'true':value==='exclude'?'false':'';}selected.delete(i);});
+    render();setMessage(`Set ${ids.length} selected seeded row(s) to ${value}.`,'ok');
+  }
+  $('file').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;filename=f.name;
+    try{const parsed=parseCSV(await f.text());headers=parsed.headers;const missing=required.filter(h=>!headers.includes(h));if(missing.length)throw new Error('Missing required CSV columns: '+missing.join(', '));rows=parsed.rows;selected.clear();page=0;render();setMessage(`Loaded ${rows.length} rows from ${f.name}. No source file has been changed.`,'ok');}
+    catch(err){rows=[];render();setMessage(err.message,'error');}
+  });
+  $('body').addEventListener('change',e=>{
+    const i=Number(e.target.dataset.i);if(e.target.classList.contains('decision')){rows[i].reviewer_decision=e.target.value;rows[i].approved_for_model=e.target.value==='include'?'true':e.target.value==='exclude'?'false':'';updateStats();}
+    if(e.target.classList.contains('pick')){if(e.target.checked)selected.add(i);else selected.delete(i);}
+    if(e.target.dataset.note!==undefined)rows[Number(e.target.dataset.note)].reviewer_notes=e.target.value;
+  });
+  for(const id of ['search','kind','coverage','decisionFilter'])$(id).addEventListener(id==='search'?'input':'change',()=>{page=0;render();});
+  for(const id of ['reviewer','reviewDate','contract','confirmContract','confirmReview'])$(id).addEventListener('input',updateStats);
+  $('prev').onclick=()=>{page--;render();};$('next').onclick=()=>{page++;render();};
+  $('selectPage').onclick=()=>{filtered().slice(page*pageSize,(page+1)*pageSize).forEach(x=>selected.add(x.i));render();};
+  $('selectShortlist').onclick=()=>{rows.forEach((r,i)=>{if(truth(r.top_100_frequency_shortlist)&&seeded(r))selected.add(i);});render();setMessage('Selected every seeded row in the frequency-based top-100 shortlist across all pages. Review before assigning decisions.','ok');};
+  $('bulkInclude').onclick=()=>updateSelected('include');$('bulkExclude').onclick=()=>updateSelected('exclude');$('bulkDefer').onclick=()=>updateSelected('defer');
+  $('allExclude').onclick=()=>{if(!confirm('Set every seeded entity decision to Exclude? You can then select the classes Deemantha approves and set them to Include.'))return;rows.forEach(r=>{if(seeded(r)){r.reviewer_decision='exclude';r.approved_for_model='false';}});render();setMessage('All seeded entities marked Exclude as a draft decision. Select approved classes and mark Include.','ok');};
+  $('export').onclick=()=>{
+    if(!canExport())return;
+    const reviewer=$('reviewer').value.trim(),date=$('reviewDate').value,contract=$('contract').value;
+    const finalRows=rows.map(r=>{
+      const copy={...r};
+      if(seeded(copy)){copy.review_status='approved_by_deemantha';copy.reviewer_name=reviewer;copy.review_date=date;}
+      return copy;
+    });
+    const included=finalRows.filter(r=>seeded(r)&&r.reviewer_decision==='include').map(r=>r.slug).sort();
+    const excluded=finalRows.filter(r=>seeded(r)&&r.reviewer_decision==='exclude').map(r=>r.slug).sort();
+    const report={status:'approved_by_deemantha',reviewer,review_date:date,confirmed_label_contract:contract,seed_entity_count:rows.filter(seeded).length,approved_class_count:included.length,excluded_seed_class_count:excluded.length,approved_slugs:included,excluded_slugs:excluded,proposal_rows_remain_inactive:rows.filter(r=>!seeded(r)).length,source_review_file:filename,warning:'This export is a decision record. It does not apply changes to entities.csv, annotations, splits, or models.'};
+    download(csvText(finalRows,headers),'taxonomy_freeze_review_approved.csv','text/csv;charset=utf-8');
+    download(JSON.stringify(report,null,2)+'\n','taxonomy_freeze_approval.json','application/json;charset=utf-8');
+    setMessage(`Exported approval records for ${included.length} included classes. Apply them to the project only after verifying both downloads.`,'ok');
+  };
+  function download(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+  $('reviewDate').value=new Date().toLocaleDateString('en-CA');
+  render();
+})();
+</script>
+</body>
+</html>
