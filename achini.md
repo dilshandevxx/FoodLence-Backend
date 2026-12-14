@@ -1,13 +1,13 @@
 # 📘 Achini's 15-Commit Backend Guide (`FoodLence-BackEnd`)
 
-> **Who is this for?** Achini (Frontend Lead) — simple, safe, step-by-step copy-paste tasks to add **15 clean commits** on your backend branch (`achinis`).  
+> **Who is this for?** Achini (Frontend Lead) — simple, safe, step-by-step copy-paste tasks to add **15 clean commits** on your backend branch (`achini`).  
 > **Safety Rule:** All changes below are **only** in Dilshan's backend API/service/test files. **Zero** changes are made to Deemantha's (`app/db/alembic/`, `knowledge_base_seed/`) or Rashmika's (`ml/`, `app/nlp/classifier.py`) files.
 
 ---
 
 ## 🛠️ Before You Start (Do This Once on Your PC)
 
-Before you start editing code, you need to make sure **your PC** has the latest `FoodLence-BackEnd` code and that you are working on **your own branch (`achinis`)** — not `main` or `dilshan`.
+Before you start editing code, you need to make sure **your PC** has the latest `FoodLence-BackEnd` code and that you are working on **your own branch (`achini`)** — not `main` or `dilshan`.
 
 ### Step 1: Open the Backend Folder in VS Code
 1. Open VS Code on your PC and open the **`FoodLence-BackEnd`** folder.
@@ -21,23 +21,23 @@ git fetch origin
 ```
 > *Why?* So your PC knows about the latest code on GitHub.
 
-**2. Switch to your `achinis` branch:**
-* If you **already have** the `achinis` branch on your PC, run:
+**2. Switch to your `achini` branch:**
+* If you **already have** the `achini` branch on your PC, run:
   ```bash
-  git checkout achinis
+  git checkout achini
   ```
 * If VS Code says *"did not match any file(s)"* (meaning you don't have it yet), create it from `origin/dilshan`:
   ```bash
-  git checkout -b achinis origin/dilshan
+  git checkout -b achini origin/dilshan
   ```
-> *Why?* You should **never** commit directly to `main`. All your 15 commits must go into your `achinis` branch.
+> *Why?* You should **never** commit directly to `main`. All your 15 commits must go into your `achini` branch.
 
-**3. Bring Dilshan's backend code into your `achinis` branch:**
-*(Skip this step if you just ran `git checkout -b achinis origin/dilshan` above.)*
+**3. Bring Dilshan's backend code into your `achini` branch:**
+*(Skip this step if you just ran `git checkout -b achini origin/dilshan` above.)*
 ```bash
 git merge origin/dilshan
 ```
-> *Why?* This guide edits files inside Dilshan's backend part. Merging `origin/dilshan` into your `achinis` branch makes sure your PC has the **exact same code** shown in this guide, so you can copy-paste without any errors!
+> *Why?* This guide edits files inside Dilshan's backend part. Merging `origin/dilshan` into your `achini` branch makes sure your PC has the **exact same code** shown in this guide, so you can copy-paste without any errors!
 
 ---
 
@@ -555,5 +555,5 @@ pytest tests/test_api_status.py tests/test_allergen_engine.py tests/test_analyze
 ```bash
 git add tests/test_api_status.py
 git commit -m "test(api): add unit tests for /status, allergen lookup, and additive lookup endpoints"
-git push origin achinis
+git push origin achini
 ```
