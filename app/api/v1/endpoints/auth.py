@@ -9,10 +9,13 @@ from app.db.session import get_db
 from app.models.user import User
 from app.schemas.auth import (
     AuthResponse,
+    ForgotPasswordRequest,
     LoginRequest,
     LogoutRequest,
+    MessageResponse,
     RefreshTokenRequest,
     RegisterRequest,
+    ResetPasswordRequest,
     UserResponse,
 )
 from app.services import user_service
@@ -68,3 +71,29 @@ def logout(
 def read_current_user(current_user: User = Depends(get_current_user)) -> UserResponse:
     """Return the authenticated user's profile and roles."""
     return user_service.serialize_user(current_user)
+
+
+@router.post(
+    "/forgot-password",
+    response_model=MessageResponse,
+    dependencies=[Depends(rate_limit_auth)],
+)
+def forgot_password(
+    payload: ForgotPasswordRequest,
+    db: Session = Depends(get_db),
+) -> MessageResponse:
+    """Send a 6-digit password reset verification code to the user's email via Resend."""
+    return user_service.request_password_reset(db, payload)
+
+
+@router.post(
+    "/reset-password",
+    response_model=MessageResponse,
+    dependencies=[Depends(rate_limit_auth)],
+)
+def reset_password(
+    payload: ResetPasswordRequest,
+    db: Session = Depends(get_db),
+) -> MessageResponse:
+    """Verify the 6-digit OTP and set a new password."""
+    return user_service.reset_password(db, payload)

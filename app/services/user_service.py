@@ -1,13 +1,16 @@
 """Authentication, user registration, and rotating refresh-token session service."""
 from __future__ import annotations
 
+import hashlib
+import secrets
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session, selectinload
 
-from app.core.exceptions import ConflictError, UnauthorizedError
+from app.core.config import settings
+from app.core.exceptions import BadRequestError, ConflictError, UnauthorizedError
 from app.core.security import (
     create_access_token,
     generate_refresh_token,
@@ -17,15 +20,34 @@ from app.core.security import (
     verify_password,
 )
 from app.models.profile import Profile
-from app.models.user import RefreshToken, Role, User, UserRole
+from app.models.user import PasswordResetToken, RefreshToken, Role, User, UserRole
 from app.schemas.auth import (
     AuthResponse,
+    ForgotPasswordRequest,
     LoginRequest,
+    MessageResponse,
     RefreshTokenRequest,
     RegisterRequest,
+    ResetPasswordRequest,
     TokenPairResponse,
     UserResponse,
 )
+from app.services import email_service
+
+_reset_table_initialized = False
+
+
+def _ensure_password_reset_table(db: Session) -> None:
+    """Create app.password_reset_tokens on first use if not yet migrated."""
+    global _reset_table_initialized
+    if _reset_table_initialized:
+        return
+    PasswordResetToken.__table__.create(bind=db.get_bind(), checkfirst=True)
+    _reset_table_initialized = True
+
+
+def _hash_reset_otp(user_id: uuid.UUID, otp: str) -> str:
+    return hashlib.sha256(f"{user_id}:{otp}".encode("utf-8")).hexdigest()
 
 
 def serialize_user(user: User) -> UserResponse:
@@ -212,3 +234,102 @@ def revoke_refresh_token(db: Session, refresh_token: str, user_id: uuid.UUID) ->
     if stored is not None and stored.revoked_at is None:
         stored.revoked_at = datetime.now(timezone.utc)
         db.commit()
+
+
+def request_password_reset(db: Session, payload: ForgotPasswordRequest) -> MessageResponse:
+    """Generate a 6-digit OTP, persist its hash, and send it via Resend."""
+    _ensure_password_reset_table(db)
+
+    user = db.execute(
+        select(User).where(func.lower(User.email) == payload.email.lower())
+    ).scalar_one_or_none()
+
+    generic_msg = (
+        "If an account with that email exists, a 6-digit verification code has been sent."
+    )
+
+    if user is None or not user.is_active:
+        return MessageResponse(message=generic_msg)
+
+    now = datetime.now(timezone.utc)
+    # Invalidate any previously issued unused codes for this user
+    db.execute(
+        update(PasswordResetToken)
+        .where(
+            PasswordResetToken.user_id == user.user_id,
+            PasswordResetToken.used_at.is_(None),
+        )
+        .values(used_at=now)
+    )
+
+    otp = f"{secrets.randbelow(1_000_000):06d}"
+    expire_minutes = max(1, settings.PASSWORD_RESET_OTP_EXPIRE_MINUTES)
+    db.add(
+        PasswordResetToken(
+            user_id=user.user_id,
+            code_hash=_hash_reset_otp(user.user_id, otp),
+            expires_at=now + timedelta(minutes=expire_minutes),
+        )
+    )
+    db.flush()
+
+    # Dispatch email before committing so failed delivery rolls back cleanly
+    email_service.send_password_reset_otp(
+        to_email=user.email,
+        display_name=user.display_name,
+        otp=otp,
+        expire_minutes=expire_minutes,
+    )
+    db.commit()
+    return MessageResponse(message=generic_msg)
+
+
+def reset_password(db: Session, payload: ResetPasswordRequest) -> MessageResponse:
+    """Verify the 6-digit OTP, update the user's password, and revoke active sessions."""
+    _ensure_password_reset_table(db)
+
+    user = db.execute(
+        select(User).where(func.lower(User.email) == payload.email.lower())
+    ).scalar_one_or_none()
+
+    if user is None or not user.is_active:
+        raise BadRequestError(
+            message="Invalid or expired verification code.",
+            code="INVALID_RESET_CODE",
+        )
+
+    now = datetime.now(timezone.utc)
+    expected_hash = _hash_reset_otp(user.user_id, payload.otp)
+
+    token = db.execute(
+        select(PasswordResetToken)
+        .where(
+            PasswordResetToken.user_id == user.user_id,
+            PasswordResetToken.code_hash == expected_hash,
+            PasswordResetToken.used_at.is_(None),
+        )
+        .order_by(PasswordResetToken.created_at.desc())
+        .limit(1)
+    ).scalar_one_or_none()
+
+    if token is None or token.expires_at <= now:
+        raise BadRequestError(
+            message="Invalid or expired verification code.",
+            code="INVALID_RESET_CODE",
+        )
+
+    user.password_hash = hash_password(payload.new_password)
+    user.updated_at = now
+    token.used_at = now
+
+    # Revoke all existing refresh tokens so compromised sessions cannot continue
+    db.execute(
+        update(RefreshToken)
+        .where(RefreshToken.user_id == user.user_id, RefreshToken.revoked_at.is_(None))
+        .values(revoked_at=now)
+    )
+    db.commit()
+
+    return MessageResponse(
+        message="Password reset successfully. Please sign in with your new password."
+    )

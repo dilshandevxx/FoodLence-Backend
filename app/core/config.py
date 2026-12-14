@@ -62,6 +62,11 @@ class Settings(BaseSettings):
     AUTH_RATE_LIMIT_PER_MINUTE: int = 30
     ANALYZE_RATE_LIMIT_PER_MINUTE: int = 60
 
+    # Resend Email Configuration
+    RESEND_API_KEY: str = ""
+    EMAIL_FROM: str = "noreply@jillzgems.com"
+    PASSWORD_RESET_OTP_EXPIRE_MINUTES: int = 10
+
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod
     def parse_cors_origins(cls, value: Any) -> list[str]:
