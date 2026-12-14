@@ -1,0 +1,57 @@
+name: FoodLence Backend CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: foodlence_user
+          POSTGRES_PASSWORD: foodlence_password
+          POSTGRES_DB: foodlence_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://foodlence_user:foodlence_password@localhost:5432/foodlence_db
+      ENVIRONMENT: test
+      DEBUG: "True"
+      SECRET_KEY: ci-only-test-secret-key-with-at-least-32-characters
+      ML_ENABLED: "False"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install API dependencies
+        run: |
+          pip install --upgrade pip
+          pip install fastapi uvicorn pydantic pydantic-settings sqlalchemy psycopg2-binary alembic python-jose[cryptography] bcrypt python-dotenv httpx pytest ruff
+
+      - name: Lint with Ruff
+        run: ruff check app/ tests/test_auth.py tests/test_profiles.py tests/test_analyze.py
+
+      - name: Apply Alembic migrations
+        run: python -m alembic -c app/db/alembic.ini upgrade head
+
+      - name: Run API & Security test suite
+        run: pytest -v tests/test_auth.py tests/test_profiles.py tests/test_analyze.py
