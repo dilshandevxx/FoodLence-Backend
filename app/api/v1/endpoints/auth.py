@@ -10,6 +10,7 @@ from app.models.user import User
 from app.schemas.auth import (
     AuthResponse,
     ForgotPasswordRequest,
+    GoogleAuthRequest,
     LoginRequest,
     LogoutRequest,
     MessageResponse,
@@ -97,3 +98,16 @@ def reset_password(
 ) -> MessageResponse:
     """Verify the 6-digit OTP and set a new password."""
     return user_service.reset_password(db, payload)
+
+
+@router.post(
+    "/google",
+    response_model=AuthResponse,
+    dependencies=[Depends(rate_limit_auth)],
+)
+def google_login(
+    payload: GoogleAuthRequest,
+    db: Session = Depends(get_db),
+) -> AuthResponse:
+    """Authenticate or auto-register a user via Google OAuth id_token/access_token."""
+    return user_service.authenticate_with_google(db, payload)

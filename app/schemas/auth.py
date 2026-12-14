@@ -4,7 +4,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class RegisterRequest(BaseModel):
@@ -114,3 +114,18 @@ class ResetPasswordRequest(BaseModel):
 
 class MessageResponse(BaseModel):
     message: str
+
+
+class GoogleAuthRequest(BaseModel):
+    id_token: str | None = Field(default=None, max_length=4096)
+    access_token: str | None = Field(default=None, max_length=4096)
+    disclaimer_accepted: bool = Field(default=True)
+    device_name: str | None = Field(default=None, max_length=100)
+
+    @model_validator(mode="after")
+    def require_token(self) -> "GoogleAuthRequest":
+        if not (self.id_token and self.id_token.strip()) and not (
+            self.access_token and self.access_token.strip()
+        ):
+            raise ValueError("Either id_token or access_token must be provided.")
+        return self

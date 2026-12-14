@@ -67,6 +67,10 @@ class Settings(BaseSettings):
     EMAIL_FROM: str = "noreply@jillzgems.com"
     PASSWORD_RESET_OTP_EXPIRE_MINUTES: int = 10
 
+    # Google OAuth Configuration (supports both GOOGLE_CLIENT_ID and Client_ID in .env)
+    GOOGLE_CLIENT_ID: str = ""
+    Client_ID: str = ""
+
     @field_validator("BACKEND_CORS_ORIGINS", mode="before")
     @classmethod
     def parse_cors_origins(cls, value: Any) -> list[str]:
@@ -97,6 +101,16 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.ENVIRONMENT.lower() == "production"
+
+    @property
+    def google_client_ids(self) -> list[str]:
+        ids: list[str] = []
+        for raw in (self.GOOGLE_CLIENT_ID, self.Client_ID):
+            for part in (raw or "").split(","):
+                cleaned = part.strip()
+                if cleaned and cleaned not in ids:
+                    ids.append(cleaned)
+        return ids
 
 
 @lru_cache
