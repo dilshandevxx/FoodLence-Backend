@@ -348,4 +348,4 @@ FROM (
     ('coconut_milk', 'Pol Kiri')
 ) AS a(slug, alias_text)
 JOIN kb.ingredients i ON i.slug = a.slug
-ON CONFLICT (normalised_alias) DO NOTHING;
+ON CONFLICT (normalised_alias) WHERE is_active DO NOTHING;
