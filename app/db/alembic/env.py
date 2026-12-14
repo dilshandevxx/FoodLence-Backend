@@ -2,12 +2,19 @@ import os
 import sys
 from logging.config import fileConfig
 from pathlib import Path
+from urllib.parse import urlparse, urlunparse
 
 from alembic import context
+from dotenv import load_dotenv
 from sqlalchemy import engine_from_config, pool
 
 # Setup parent path so modules can be imported if needed
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(PROJECT_ROOT))
+
+# Load .env / .env.local from project root without overriding explicit shell env vars
+load_dotenv(PROJECT_ROOT / ".env", override=False)
+load_dotenv(PROJECT_ROOT / ".env.local", override=False)
 
 # Alembic Config object
 config = context.config
@@ -16,8 +23,12 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Overwrite sqlalchemy.url if DATABASE_URL or NEON_DATABASE_URL environment variable is set
-db_url = os.getenv("DATABASE_URL") or os.getenv("NEON_DATABASE_URL")
+# Overwrite sqlalchemy.url from env (prefer direct/unpooled URL for Neon migrations)
+db_url = (
+    os.getenv("DATABASE_URL_UNPOOLED")
+    or os.getenv("DATABASE_URL")
+    or os.getenv("NEON_DATABASE_URL")
+)
 if db_url:
     # Ensure postgresql:// prefix (some providers use postgres://)
     if db_url.startswith("postgres://"):
@@ -25,7 +36,13 @@ if db_url:
     # Ensure standard psycopg2 / psycopg driver for synchronous migrations
     if "+asyncpg" in db_url:
         db_url = db_url.replace("+asyncpg", "")
-    config.set_main_option("sqlalchemy.url", db_url)
+    # Neon best practice: run migrations over direct endpoint (without -pooler)
+    parsed = urlparse(db_url)
+    if parsed.hostname and "-pooler." in parsed.hostname and "neon.tech" in parsed.hostname:
+        direct_host = parsed.hostname.replace("-pooler.", ".", 1)
+        netloc = parsed.netloc.replace(parsed.hostname, direct_host, 1)
+        db_url = urlunparse(parsed._replace(netloc=netloc))
+    config.set_main_option("sqlalchemy.url", db_url.replace("%", "%%"))
 
 target_metadata = None
 
