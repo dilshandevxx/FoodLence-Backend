@@ -94,16 +94,13 @@ FoodLence-BackEnd/
 │   │   └── migrations/             # Alembic migration scripts
 │   ├── knowledge_base/          # Knowledge base & rule-based engine
 │   │   ├── allergen_engine.py      # Allergen risk & cross-profile evaluation
-│   │   ├── exact_matcher.py        # Direct string & E-number matching
-│   │   ├── semantic_matcher.py     # Fuzzy & semantic similarity matching
-│   │   └── verification.py         # Confidence check & rule validation
+│   │   └── exact_matcher.py        # Direct string & E-number matching
 │   ├── models/                  # SQLAlchemy ORM database models
 │   │   ├── additive.py             # Additive and chemical entities
 │   │   ├── allergen.py             # Allergen categories and severities
 │   │   ├── inference_log.py        # Model inference & scan history logs
 │   │   ├── ingredient.py           # Ingredient entities and taxonomy
 │   │   ├── ingredient_allergen_mapping.py # Cross-references and mappings
-│   │   ├── ingredient_embedding.py # Vector/numerical embeddings store
 │   │   ├── profile.py              # User & family member allergy profiles
 │   │   └── user.py                 # User account credentials & preferences
 │   ├── nlp/                     # NLP processing & inference pipeline
@@ -118,7 +115,6 @@ FoodLence-BackEnd/
 │   │   ├── ingredient.py           # Schemas for ingredient queries & details
 │   │   └── profile.py              # Schemas for family allergy profiles
 │   ├── services/                # Business logic services
-│   │   ├── embedding_service.py    # Embedding generation and lookup
 │   │   ├── history_service.py      # Scan history management
 │   │   ├── profile_service.py      # Profile management logic
 │   │   ├── scan_service.py         # End-to-end scan orchestrator
@@ -130,8 +126,17 @@ FoodLence-BackEnd/
 │   ├── seed_embeddings.py          # Script to generate embeddings for seed data
 │   ├── seed_ingredients.sql        # Seed SQL data for common ingredients
 │   └── seed_mappings.sql           # Seed SQL data for ingredient-allergen relations
-├── ml/                          # ML training & dataset storage
+├── docs/                        # Knowledge base guide and project checklist
+├── review/                      # Taxonomy approval tool and signed-off records
+├── ml/                          # Ingredient classification
+│   ├── inference.py               # Runtime segmentation and prediction
+│   ├── temperature.py             # Calibration class used by saved models
+│   ├── training/                  # Training, calibration, thresholds and retraining
+│   ├── evaluation/                # Model comparison, metrics and error analysis
 │   ├── data/
+│   │   ├── benchmark/              # Review guide, template and preparation scripts
+│   │   ├── v4/                     # Dataset pipeline modules
+│   │   ├── splits/                 # Train, validation and internal test sets
 │   │   ├── annotated/              # Labeled ingredient datasets
 │   │   ├── raw/                    # Raw ingredient strings & packaging dumps
 │   │   └── test/                   # Benchmark evaluation sets
@@ -139,11 +144,10 @@ FoodLence-BackEnd/
 │   ├── notebooks/                  # Model research and EDA Jupyter notebooks
 │   └── reports/                    # Training metrics, confusion matrices & curves
 ├── tests/                       # Pytest test suite
+│   ├── v4/                         # Dataset pipeline tests
 │   ├── conftest.py                 # Test fixtures, DB mock, test client setup
-│   ├── test_allergen_engine.py     # Unit tests for allergen evaluation
-│   ├── test_analyze.py             # Integration tests for analysis endpoints
+│   ├── test_analyze.py             # Analysis, knowledge base and allergen tests
 │   ├── test_auth.py                # Tests for JWT auth and user flows
-│   ├── test_knowledge_base.py      # Tests for knowledge base matching
 │   ├── test_nlp_pipeline.py        # Tests for NLP pipeline & tokenizers
 │   └── test_profiles.py            # Tests for multi-profile management
 ├── .env.example                 # Example environment variables
@@ -154,6 +158,21 @@ FoodLence-BackEnd/
 ```
 
 ---
+
+## Project shortcuts
+
+See the [knowledge base guide](docs/KNOWLEDGE_BASE_GUIDE.md), [project checklist](docs/todo.md), [model contract](ml/MODEL_CONTRACT.md) and [benchmark review guide](ml/data/benchmark/BENCHMARK_REVIEW_GUIDE.md).
+
+Run these commands from the repository root to inspect the ML tools or run the dataset tests.
+
+```powershell
+python -m ml.training.train_temperature_model --help
+python -m ml.training.retrain_from_inference_logs --help
+python -m ml.evaluation.generate_final_evaluation --help
+python -m ml.data.benchmark.prepare_benchmark --help
+python -m ml.data.benchmark.auto_review_benchmark --help
+python -m pytest tests/v4 -q
+```
 
 ## Getting Started
 
@@ -217,7 +236,7 @@ When the application is running, interactive API documentation is available at:
 
 | Name | Index / Reg No | Role & Module Ownership |
 | :--- | :--- | :--- |
-| **H.G.K Rashmika** | `21CSE0190` | **AI & Semantic Engine Lead**: NLP Pipeline, Semantic Matching, Ingredient Classification, AI Explanations, Confidence Scoring (`app/nlp/`, `app/knowledge_base/semantic_matcher.py`, `ml/`) |
+| **H.G.K Rashmika** | `21CSE0190` | **AI & Semantic Engine Lead**: NLP Pipeline, Semantic Matching, Ingredient Classification, AI Explanations, Confidence Scoring (`app/nlp/`, `ml/inference.py`, `ml/`) |
 | **S.K.P.H. Deemantha** | `22CSE0348` | **Knowledge Base & Detection Lead**: Knowledge Base Schema, Allergen/Additive Detection, E-Number Mapping, Product Comparison (`app/knowledge_base/`, `knowledge_base_seed/`, `app/models/additive.py`, `app/models/allergen.py`) |
 | **P.A.A. Ishara Dilshan** | `22CSE0360` | **Platform, OCR & Profile Lead**: User & Family Profiles, Personalized Warning Engine, OCR Pipeline Integration, Dockerized Services & API Infrastructure (`app/api/`, `app/core/`, `app/db/`, `app/services/`, `Dockerfile`, `docker-compose.yml`) |
 | **H.G.B.A Mekala** | `22CSE0361` | **Mobile & UI Lead**: Mobile App UI, Scanner Interface, Analysis Dashboard, Scan History, Mobile Client Integration |

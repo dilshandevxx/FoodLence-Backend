@@ -1,0 +1,117 @@
+slug,canonical_name,is_allergen_class,train_support,test_support,in_model_output_classes,test_errors,test_recall,top_wrong_predictions,support_note
+all_purpose_flour,All-Purpose Flour,true,1,1,false,1,0.0,"[{""slug"": ""wheat_flour"", ""count"": 1}]",single reviewed training example
+almond,Almond,true,33,6,true,0,1.0,[],
+baking_powder,Baking Powder,false,15,3,false,3,0.0,"[{""slug"": ""e500_sodium_carbonates"", ""count"": 3}]",
+barley,Barley,true,7,2,false,2,0.0,"[{""slug"": ""e500_sodium_carbonates"", ""count"": 2}]",
+butter,Butter,true,26,6,true,0,1.0,[],
+butter_oil,Butter Oil,true,3,1,false,1,0.0,"[{""slug"": ""cow_milk"", ""count"": 1}]",low support (<5 reviewed training examples)
+buttermilk,Buttermilk,true,7,2,false,2,0.0,"[{""slug"": ""cow_milk"", ""count"": 2}]",
+canola_oil,Canola Oil,false,17,3,true,0,1.0,[],
+cashew,Cashew,true,11,3,false,3,0.0,"[{""slug"": ""e170_calcium_carbonate"", ""count"": 3}]",
+cheddar_cheese,Cheddar Cheese,true,12,2,false,2,0.0,"[{""slug"": ""salt"", ""count"": 2}]",
+cheese,Cheese,true,5,1,false,1,0.0,"[{""slug"": ""salt"", ""count"": 1}]",
+cocoa_butter,Cocoa Butter,false,43,9,true,0,1.0,[],
+cocoa_mass,Cocoa Mass,false,15,4,false,4,0.0,"[{""slug"": ""glucose_syrup"", ""count"": 3}, {""slug"": ""cocoa_powder"", ""count"": 1}]",
+cocoa_powder,Cocoa Powder,false,20,5,true,0,1.0,[],
+condensed_milk,Condensed Milk,true,4,1,false,1,0.0,"[{""slug"": ""cow_milk"", ""count"": 1}]",low support (<5 reviewed training examples)
+corn_starch,Corn Starch,false,23,6,true,0,1.0,[],
+cow_milk,Cow Milk,true,51,12,true,0,1.0,[],
+cream,Cream,true,14,3,false,3,0.0,"[{""slug"": ""salt"", ""count"": 3}]",
+dextrose,Dextrose,false,31,7,true,0,1.0,[],
+e101_riboflavin,Riboflavin,false,28,6,true,0,1.0,[],
+e110_sunset_yellow,Sunset Yellow FCF,false,3,1,false,1,0.0,"[{""slug"": ""salt"", ""count"": 1}]",low support (<5 reviewed training examples)
+e123_amaranth,Amaranth,false,2,0,false,0,,[],low support (<5 reviewed training examples)
+e129_allura_red,Allura Red AC,false,2,0,false,0,,[],low support (<5 reviewed training examples)
+e150a_plain_caramel,Plain Caramel,false,14,3,false,3,0.0,"[{""slug"": ""e170_calcium_carbonate"", ""count"": 2}, {""slug"": ""salt"", ""count"": 1}]",
+e150d_sulfite_ammonia_caramel,Sulfite Ammonia Caramel,true,8,1,false,1,0.0,"[{""slug"": ""e330_citric_acid"", ""count"": 1}]",
+e160b_annatto,Annatto,false,6,1,false,1,0.0,"[{""slug"": ""wheat_flour"", ""count"": 1}]",
+e160c_paprika_extract,Paprika Extract,false,13,3,true,0,1.0,[],
+e170_calcium_carbonate,Calcium Carbonate,false,28,8,true,0,1.0,[],
+e171_titanium_dioxide,Titanium Dioxide,false,4,1,false,1,0.0,"[{""slug"": ""e471_mono_and_diglycerides"", ""count"": 1}]",low support (<5 reviewed training examples)
+e202_potassium_sorbate,Potassium Sorbate,false,9,2,false,2,0.0,"[{""slug"": ""salt"", ""count"": 1}, {""slug"": ""e331_sodium_citrate"", ""count"": 1}]",
+e211_sodium_benzoate,Sodium Benzoate,false,18,4,true,0,1.0,[],
+e222_sodium_hydrogen_sulfite,Sodium Hydrogen Sulfite,true,3,1,false,1,0.0,"[{""slug"": ""e322_lecithin"", ""count"": 1}]",low support (<5 reviewed training examples)
+e223_sodium_metabisulfite,Sodium Metabisulfite,true,12,3,true,0,1.0,[],
+e250_sodium_nitrite,Sodium Nitrite,false,6,2,false,2,0.0,"[{""slug"": ""e500_sodium_carbonates"", ""count"": 2}]",
+e251_sodium_nitrate,Sodium Nitrate,false,1,1,false,1,0.0,"[{""slug"": ""e331_sodium_citrate"", ""count"": 1}]",single reviewed training example
+e260_acetic_acid,Acetic Acid,false,12,3,false,3,0.0,"[{""slug"": ""e270_lactic_acid"", ""count"": 1}, {""slug"": ""e211_sodium_benzoate"", ""count"": 1}, {""slug"": ""e330_citric_acid"", ""count"": 1}]",
+e270_lactic_acid,Lactic Acid,false,18,4,true,0,1.0,[],
+e300_ascorbic_acid,Ascorbic Acid,false,22,5,false,5,0.0,"[{""slug"": ""e330_citric_acid"", ""count"": 4}, {""slug"": ""e101_riboflavin"", ""count"": 1}]",
+e306_tocopherol_extract,Tocopherol-rich Extract,false,9,3,false,3,0.0,"[{""slug"": ""cow_milk"", ""count"": 3}]",
+e307_alpha_tocopherol,Alpha-tocopherol,false,12,2,false,2,0.0,"[{""slug"": ""e101_riboflavin"", ""count"": 2}]",
+e310_propyl_gallate,Propyl Gallate,false,2,1,false,1,0.0,"[{""slug"": ""vital_wheat_gluten"", ""count"": 1}]",low support (<5 reviewed training examples)
+e319_tbhq,TBHQ,false,2,0,false,0,,[],low support (<5 reviewed training examples)
+e320_bha,BHA,false,15,4,false,4,0.0,"[{""slug"": ""e322_lecithin"", ""count"": 3}, {""slug"": ""salt"", ""count"": 1}]",
+e321_bht,BHT,false,7,2,false,2,0.0,"[{""slug"": ""salt"", ""count"": 1}, {""slug"": ""e322_lecithin"", ""count"": 1}]",
+e322_lecithin,Lecithin,true,110,23,true,0,1.0,[],
+e330_citric_acid,Citric Acid,false,75,16,true,0,1.0,[],
+e331_sodium_citrate,Sodium Citrate,false,12,3,true,0,1.0,[],
+e407_carrageenan,Carrageenan,false,3,1,false,1,0.0,"[{""slug"": ""e170_calcium_carbonate"", ""count"": 1}]",low support (<5 reviewed training examples)
+e415_xanthan_gum,Xanthan Gum,false,31,7,true,0,1.0,[],
+e420_sorbitol,Sorbitol,false,8,2,false,2,0.0,"[{""slug"": ""e500_sodium_carbonates"", ""count"": 2}]",
+e422_glycerol,Glycerol,false,14,4,false,4,0.0,"[{""slug"": ""e471_mono_and_diglycerides"", ""count"": 3}, {""slug"": ""e322_lecithin"", ""count"": 1}]",
+e440_pectin,Pectin,false,14,3,false,3,0.0,"[{""slug"": ""e322_lecithin"", ""count"": 1}, {""slug"": ""e270_lactic_acid"", ""count"": 1}, {""slug"": ""salt"", ""count"": 1}]",
+e450_diphosphates,Diphosphates,false,9,2,false,2,0.0,"[{""slug"": ""salt"", ""count"": 1}, {""slug"": ""e330_citric_acid"", ""count"": 1}]",
+e471_mono_and_diglycerides,Mono- and Diglycerides of Fatty Acids,false,22,6,true,0,1.0,[],
+e472e_datem,DATEM,false,7,1,false,1,0.0,"[{""slug"": ""e471_mono_and_diglycerides"", ""count"": 1}]",
+e476_pgpr,Polyglycerol Polyricinoleate,false,17,4,false,4,0.0,"[{""slug"": ""e471_mono_and_diglycerides"", ""count"": 3}, {""slug"": ""e330_citric_acid"", ""count"": 1}]",
+e481_sodium_stearoyl_lactylate,Sodium Stearoyl Lactylate,true,1,1,false,1,0.0,"[{""slug"": ""e500_sodium_carbonates"", ""count"": 1}]",single reviewed training example
+e500_sodium_carbonates,Sodium Carbonates,false,70,15,true,0,1.0,[],
+e503_ammonium_carbonates,Ammonium Carbonates,false,30,5,true,0,1.0,[],
+e508_potassium_chloride,Potassium Chloride,false,11,3,false,3,0.0,"[{""slug"": ""salt"", ""count"": 2}, {""slug"": ""e500_sodium_carbonates"", ""count"": 1}]",
+e551_silicon_dioxide,Silicon Dioxide,false,7,1,false,1,0.0,"[{""slug"": ""salt"", ""count"": 1}]",
+e621_monosodium_glutamate,Monosodium Glutamate,false,25,4,true,0,1.0,[],
+e627_disodium_guanylate,Disodium Guanylate,false,9,1,false,1,0.0,"[{""slug"": ""e621_monosodium_glutamate"", ""count"": 1}]",
+e631_disodium_inosinate,Disodium Inosinate,false,13,2,false,2,0.0,"[{""slug"": ""e500_sodium_carbonates"", ""count"": 1}, {""slug"": ""e331_sodium_citrate"", ""count"": 1}]",
+e951_aspartame,Aspartame,false,5,1,false,1,0.0,"[{""slug"": ""e621_monosodium_glutamate"", ""count"": 1}]",
+e955_sucralose,Sucralose,false,6,2,false,2,0.0,"[{""slug"": ""dextrose"", ""count"": 2}]",
+e965_maltitol,Maltitol,false,8,2,false,2,0.0,"[{""slug"": ""maltodextrin"", ""count"": 2}]",
+egg_powder,Egg Powder,true,2,1,false,1,0.0,"[{""slug"": ""cocoa_powder"", ""count"": 1}]",low support (<5 reviewed training examples)
+egg_yolk,Egg Yolk,true,1,1,false,1,0.0,"[{""slug"": ""cow_milk"", ""count"": 1}]",single reviewed training example
+garlic,Garlic,false,37,11,true,0,1.0,[],
+ghee,Ghee,true,6,1,false,1,0.0,"[{""slug"": ""butter"", ""count"": 1}]",
+glucose_syrup,Glucose Syrup,false,20,5,true,0,1.0,[],
+hazelnut,Hazelnut,true,4,1,false,1,0.0,"[{""slug"": ""wheat_flour"", ""count"": 1}]",low support (<5 reviewed training examples)
+lactose,Lactose,true,4,1,false,1,0.0,"[{""slug"": ""e270_lactic_acid"", ""count"": 1}]",low support (<5 reviewed training examples)
+malt,Malt,true,1,1,false,1,0.0,"[{""slug"": ""maltodextrin"", ""count"": 1}]",single reviewed training example
+malt_extract,Malt Extract,true,5,1,false,1,0.0,"[{""slug"": ""vanilla_extract"", ""count"": 1}]",
+maltodextrin,Maltodextrin,false,43,9,true,0,1.0,[],
+milk_powder,Milk Powder,true,2,1,false,1,0.0,"[{""slug"": ""cow_milk"", ""count"": 1}]",low support (<5 reviewed training examples)
+onion,Onion,false,41,8,true,0,1.0,[],
+palm_oil,Palm Oil,false,43,8,true,0,1.0,[],
+palm_olein,Palm Olein,false,41,7,true,0,1.0,[],
+parmesan_cheese,Parmesan Cheese,true,1,1,false,1,0.0,"[{""slug"": ""salt"", ""count"": 1}]",single reviewed training example
+peanut,Peanut,true,8,2,false,2,0.0,"[{""slug"": ""wheat_flour"", ""count"": 1}, {""slug"": ""salt"", ""count"": 1}]",
+peanut_butter,Peanut Butter,true,2,0,false,0,,[],low support (<5 reviewed training examples)
+peanut_oil,Peanut Oil,true,1,1,false,1,0.0,"[{""slug"": ""palm_oil"", ""count"": 1}]",single reviewed training example
+rice_flour,Rice Flour,false,17,3,true,0,1.0,[],
+rye,Rye,true,1,1,false,1,0.0,"[{""slug"": ""salt"", ""count"": 1}]",single reviewed training example
+salmon,Salmon,true,2,1,false,1,0.0,"[{""slug"": ""almond"", ""count"": 1}]",low support (<5 reviewed training examples)
+salt,Salt,false,240,50,true,0,1.0,[],
+semolina,Semolina,true,2,1,false,1,0.0,"[{""slug"": ""palm_olein"", ""count"": 1}]",low support (<5 reviewed training examples)
+sesame_oil,Sesame Oil,true,5,1,false,1,0.0,"[{""slug"": ""palm_oil"", ""count"": 1}]",
+shrimp,Shrimp,true,1,1,false,1,0.0,"[{""slug"": ""e500_sodium_carbonates"", ""count"": 1}]",single reviewed training example
+skim_milk_powder,Skim Milk Powder,true,16,4,false,4,0.0,"[{""slug"": ""cow_milk"", ""count"": 4}]",
+sour_cream,Sour Cream,true,2,1,false,1,0.0,"[{""slug"": ""wheat_flour"", ""count"": 1}]",low support (<5 reviewed training examples)
+soy_protein_concentrate,Soy Protein Concentrate,true,2,1,false,1,0.0,"[{""slug"": ""vital_wheat_gluten"", ""count"": 1}]",low support (<5 reviewed training examples)
+soy_protein_isolate,Soy Protein Isolate,true,14,3,false,3,0.0,"[{""slug"": ""vital_wheat_gluten"", ""count"": 3}]",
+soy_sauce,Soy Sauce,true,2,1,false,1,0.0,"[{""slug"": ""e322_lecithin"", ""count"": 1}]",low support (<5 reviewed training examples)
+soybean,Soybean,true,25,5,false,5,0.0,"[{""slug"": ""e322_lecithin"", ""count"": 5}]",
+squid,Squid,true,2,0,false,0,,[],low support (<5 reviewed training examples)
+sunflower_oil,Sunflower Oil,false,19,5,true,0,1.0,[],
+textured_vegetable_protein,Textured Vegetable Protein,true,2,1,false,1,0.0,"[{""slug"": ""vital_wheat_gluten"", ""count"": 1}]",low support (<5 reviewed training examples)
+vanilla_extract,Vanilla Extract,false,37,8,true,0,1.0,[],
+vital_wheat_gluten,Vital Wheat Gluten,true,22,5,true,0,1.0,[],
+walnut,Walnut,true,3,1,false,1,0.0,"[{""slug"": ""water"", ""count"": 1}]",low support (<5 reviewed training examples)
+water,Water,false,90,19,true,0,1.0,[],
+wheat_bran,Wheat Bran,true,11,2,false,2,0.0,"[{""slug"": ""wheat_flour"", ""count"": 2}]",
+wheat_flour,Wheat Flour,true,190,41,true,0,1.0,[],
+wheat_germ,Wheat Germ,true,2,1,false,1,0.0,"[{""slug"": ""wheat_flour"", ""count"": 1}]",low support (<5 reviewed training examples)
+wheat_grain,Wheat Grain,true,11,3,false,3,0.0,"[{""slug"": ""wheat_flour"", ""count"": 3}]",
+wheat_starch,Wheat Starch,true,3,1,false,1,0.0,"[{""slug"": ""corn_starch"", ""count"": 1}]",low support (<5 reviewed training examples)
+whey,Whey,true,24,6,true,0,1.0,[],
+whey_protein_concentrate,Whey Protein Concentrate,true,8,2,false,2,0.0,"[{""slug"": ""vital_wheat_gluten"", ""count"": 2}]",
+whey_protein_isolate,Whey Protein Isolate,true,1,1,false,1,0.0,"[{""slug"": ""vital_wheat_gluten"", ""count"": 1}]",single reviewed training example
+whole_egg,Whole Egg,true,11,2,false,2,0.0,"[{""slug"": ""salt"", ""count"": 2}]",
+whole_milk_powder,Whole Milk Powder,true,3,0,false,0,,[],low support (<5 reviewed training examples)
+yeast,Yeast,false,22,4,true,0,1.0,[],

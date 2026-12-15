@@ -33,7 +33,7 @@ knowledge_base_seed/               # Modular Seed Dataset (Proposal Deliverable:
 └── seed_embeddings.py             # Vector embedding extraction utility
 ```
 
-> **Full Documentation**: See [KNOWLEDGE_BASE_GUIDE.md](../../KNOWLEDGE_BASE_GUIDE.md) for the complete scientific curation manual, regulatory taxonomies, and academic defense notes.
+> **Full Documentation**: See [KNOWLEDGE_BASE_GUIDE.md](../../docs/KNOWLEDGE_BASE_GUIDE.md) for the complete scientific curation manual, regulatory taxonomies, and academic defense notes.
 
 ---
 

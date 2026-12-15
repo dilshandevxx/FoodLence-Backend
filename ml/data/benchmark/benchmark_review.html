@@ -1,0 +1,122 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>FoodLence • Benchmark review</title>
+<style>
+body{font:16px/1.45 system-ui;color:#163439;background:#f1f6f4;margin:3%}
+header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin-right:auto}main{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+section{padding:20px;border-radius:14px;background:white;min-width:0}
+img{width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf5f2;padding:12px}
+input,select,button{font:inherit;padding:8px;border:1px solid #86a6a2;border-radius:6px;max-width:100%;box-sizing:border-box}
+button{cursor:pointer;background:#12594f;color:white}label{display:block;margin:10px 0}
+label input,select{width:100%}#flags{color:#924520;overflow-wrap:anywhere}small{display:block}
+@media(max-width:850px){main{display:block}}
+</style>
+<header><h1>FoodLence / Benchmark review</h1><button id="download">Export draft CSV</button></header>
+<nav><button id="prev">Previous</button><b id="count"></b><button id="next">Next</button><span id="state"></span></nav>
+<p>Check the original image and product history. Leave uncertain products pending. Select a phrase in the OCR text to copy it into the form. Save each mention separately.</p>
+<main><section>
+<a id="zoom" target="_blank"><img id="photo" alt="Open the original label image"></a>
+<small id="filename"></small><pre id="ocr"></pre><div id="flags"></div>
+<div id="suggestions"></div>
+</section><section>
+<label>Reviewer<input id="who"></label>
+<label>Product identifier from packaging or collection records<input id="product"></label>
+<label>Product check<select id="check"><option>pending</option><option>confirmed_new</option><option>duplicate</option><option>unusable</option></select></label>
+<label>Origin relative to local market<select id="origin"><option>unknown</option><option>local</option><option>imported</option></select></label>
+<label>Observed OCR phrase<input id="phrase"></label>
+<label>Database slug<input id="slug" list="choices" autocomplete="off"></label><datalist id="choices"></datalist>
+<label>Declaration<select id="declaration"><option>unspecified</option><option>ingredient_or_contains</option><option>precautionary</option></select></label>
+<label>Decision<select id="decision"><option>pending_review</option><option>reviewed</option><option>ambiguous</option><option>rejected</option></select></label>
+<label>Rationale and product evidence<input id="reason"></label>
+<button id="save">Save mention</button><p id="notice" role="status"></p><div id="saved"></div>
+</section></main>
+<script>
+const [rows,labels]=/*DATA*/null;
+const el=id=>document.getElementById(id), val=id=>el(id).value.trim();
+const key='foodlence-review-'+rows.map(x=>x.sha256.slice(0,10)).join('');
+let index=0, entries=[];
+try{entries=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+for(const [slug,name] of Object.entries(labels))el('choices').append(new Option(name,slug));
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify(entries))}
+ catch{alert('Browser storage unavailable. Export your CSV before closing.')}
+}
+function show(i){
+ index=(i+rows.length)%rows.length;
+ const r=rows[index], saved=entries.filter(x=>x.image===r.image), last=saved.at(-1);
+ el('photo').src=el('zoom').href=r.url;
+ el('filename').textContent=r.image;
+ el('count').textContent=(index+1)+' / '+rows.length;
+ el('state').textContent=entries.length+' saved records • Export before closing';
+ el('ocr').textContent=r.raw_ocr_text;
+ el('flags').textContent=r.raw_ocr_text?'Check product identity. Possible duplicates: '+r.possible_duplicates:'Empty OCR. Record as unusable or pending.';
+ const panel=el('suggestions');
+ panel.replaceChildren();
+ if(r.suggestions){
+  if(r.overlap)el('flags').prepend('Possible overlap. Check both images in the pair. ');
+  const details=document.createElement('details'), title=document.createElement('summary');
+  title.textContent='Second OCR pass';
+  const block=document.createElement('pre');
+  block.textContent=r.second_ocr||'No text';
+  details.append(title,block);
+  panel.append(details);
+  const hint=document.createElement('p');
+  hint.textContent='Select a suggestion to fill the form. Both OCR passes can be wrong. Check the image before saving.';
+  panel.append(hint);
+  for(const s of r.suggestions){
+   const b=document.createElement('button');
+   b.style.margin='3px';
+   b.textContent=s.parsed_phrase+' → '+(s.suggested_label||'check manually')+' · '+s.screening.replaceAll('_',' ');
+   b.onclick=()=>{
+    el('phrase').value=s.text;
+    el('slug').value=s.suggested_label;
+    el('declaration').value=s.suggested_declaration;
+    el('decision').value='pending_review';
+    el('reason').value='';
+    el('notice').textContent=s.text?'Suggestion selected. Check the label and declaration.':'Select the original phrase in the OCR text.';
+   };
+   panel.append(b);
+  }
+ }
+ el('product').value=last?.product_id||'';
+ el('check').value=last?.product_check||'pending';
+ el('origin').value=last?.origin||'unknown';
+ for(const id of ['phrase','slug','reason'])el(id).value='';
+ el('decision').selectedIndex=el('declaration').selectedIndex=0;
+ el('notice').textContent='';
+ el('saved').replaceChildren();
+ for(const item of saved){
+  const p=document.createElement('p'), b=document.createElement('button');
+  p.textContent=item.text+' → '+item.label+' ('+item.annotation_status+') ';
+  b.textContent='Remove';
+  b.onclick=()=>{entries.splice(entries.indexOf(item),1);persist();show(index)};
+  p.append(b);el('saved').append(p);
+ }
+}
+el('prev').onclick=()=>show(index-1);
+el('next').onclick=()=>show(index+1);
+el('ocr').onmouseup=()=>{const s=getSelection().toString().trim();if(s)el('phrase').value=s};
+el('save').onclick=()=>{
+ const r=rows[index], text=val('phrase'), label=val('slug'), status=val('decision');
+ const warn=s=>el('notice').textContent=s;
+ if(!val('who')||!val('reason'))return warn('Enter your name and rationale.');
+ if(text&&!r.raw_ocr_text.includes(text))return warn('Use an exact selection from the OCR.');
+ if(label&&!Object.hasOwn(labels,label))return warn('Choose a listed slug.');
+ if(status==='reviewed'&&(!text||!label||!val('product')||val('check')!=='confirmed_new'||val('declaration')==='unspecified'))
+  return warn('Review requires a confirmed new product, identifier, phrase, slug and declaration.');
+ entries.push({image:r.image,image_sha256:r.sha256,product_id:val('product'),product_check:val('check'),
+ origin:val('origin'),text,label,declaration:val('declaration'),annotation_status:status,
+ reviewer:val('who'),rationale:val('reason'),recorded_at:new Date().toISOString()});
+ persist();show(index);
+};
+el('download').onclick=()=>{
+ if(!entries.length)return alert('No saved records yet.');
+ const quote=x=>'"'+x.replaceAll('"','""')+'"';
+ const csv=[Object.keys(entries[0]),...entries.map(Object.values)].map(r=>r.map(quote).join(',')).join('\r\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+ a.download='benchmark_review_draft.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+show(0);
+</script>

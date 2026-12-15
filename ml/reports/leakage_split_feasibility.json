@@ -1,0 +1,55 @@
+{
+  "title": "Leakage-safe split feasibility audit",
+  "date": "2026-12-16",
+  "input": "ml/data/annotated/ocr_ingredients.csv",
+  "existing_split_report": "ml/data/splits/split_report.json",
+  "eligible_reviewed_rows": 3471,
+  "reviewed_class_count": 179,
+  "existing_test_rows_also_in_master": 546,
+  "development_rows_after_excluding_existing_test_sample_ids": 2925,
+  "existing_split_rows": {
+    "train": 2378,
+    "val": 547,
+    "test": 546
+  },
+  "existing_split_leakage": {
+    "source_id_cross_split": 0,
+    "sample_id_cross_split": 0,
+    "normalized_text_unique_overlap": {
+      "train_val": 227,
+      "train_test": 231,
+      "val_test": 175
+    }
+  },
+  "connected_components_when_grouping_source_and_nfkc_casefold_whitespace_text": {
+    "all_reviewed_rows": {
+      "component_count": 15,
+      "largest_component_rows": 3448
+    },
+    "excluding_existing_test_sample_ids": {
+      "component_count": 13,
+      "largest_component_rows": 2904
+    }
+  },
+  "existing_source_split_with_phrase_owner_priority_train_then_val_then_test": {
+    "retained_rows": {
+      "train": 2378,
+      "val": 61,
+      "test": 54
+    },
+    "retained_classes": {
+      "train": 164,
+      "val": 51,
+      "test": 44
+    },
+    "cross_split_normalized_text_overlap": 0,
+    "note": "This row-pruning simulation is diagnostic only; no split files were written. The small evaluation subsets are not adequate for the intended stratified evaluation."
+  },
+  "decision": "No replacement splits generated: strict source_id plus normalized-text connected grouping collapses almost the entire dataset into one component. Enforcing zero normalized-text overlap by pruning the existing validation/test sets leaves only 61 validation and 54 test rows.",
+  "limitations": [
+    "The existing test data has already been used for repeated model evaluation and is not a pristine final benchmark.",
+    "After removing Roboflow filename suffixes, 71 of 88 test base names also occur in train. Distinct source IDs do not establish product independence.",
+    "The source and phrase graph is highly connected because common ingredient phrases link otherwise separate products."
+  ],
+  "recommended_next_action": "Acquire or annotate more independent product groups with phrase diversity, then reserve a new product-disjoint benchmark. Keep source_id as the split group and report normalized phrase overlap as a separate limitation unless a sufficiently large phrase-disjoint corpus becomes available."
+}

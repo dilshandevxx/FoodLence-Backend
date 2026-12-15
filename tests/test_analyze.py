@@ -1,7 +1,10 @@
 """End-to-end label analysis, Family Safety Matrix, precautionary safety, KB search, and history isolation tests."""
 from __future__ import annotations
 
+import pytest
 from fastapi.testclient import TestClient
+
+from app.core.config import settings
 
 from tests.conftest import make_test_email
 
@@ -46,10 +49,14 @@ def test_knowledge_base_search_parse_and_detail(client: TestClient) -> None:
     assert parsed.json()["matched_count"] >= 3
 
 
+@pytest.mark.parametrize("ml_enabled", [False, True])
 def test_analyze_precautionary_family_matrix_and_history_isolation(
     client: TestClient,
     cleanup_users: list[str],
+    monkeypatch: pytest.MonkeyPatch,
+    ml_enabled: bool,
 ) -> None:
+    monkeypatch.setattr(settings, "ML_ENABLED", ml_enabled)
     headers_a = _register_and_headers(client, cleanup_users, "scana")
     headers_b = _register_and_headers(client, cleanup_users, "scanb")
 
@@ -86,7 +93,11 @@ def test_analyze_precautionary_family_matrix_and_history_isolation(
     assert analyze.status_code == 201, analyze.text
     body = analyze.json()
     assert body["safety_result"] == "unsafe"
-    assert body["engine_mode"] == "kb_deterministic"
+    assert body["engine_mode"] == ("ml_hybrid" if ml_enabled else "kb_deterministic")
+    if ml_enabled:
+        assert body["ml_model_version"] == "0.4.0-taxonomy116-temperature-linearsvc"
+    else:
+        assert body["ml_model_version"] is None
     assert any(f["allergen_code"] == "MILK" and f["finding"] == "unsafe" for f in body["findings"])
 
     # Family Safety Matrix should show P1=unsafe and P2=caution (precautionary peanut!)
