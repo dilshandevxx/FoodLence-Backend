@@ -1,0 +1,6 @@
+sample_id,source_id,text,expected_label,predicted_label,is_expected_allergen
+in326_png.rf.6189aca7ab882c4119db9d28a82bef44,in326_png.rf.6189aca7ab882c4119db9d28a82bef44,ALLURA RED AC,e129_allura_red,all_purpose_flour,False
+in281_png.rf.9dfaf044b5b825513d70eaf8733ac666,in281_png.rf.9dfaf044b5b825513d70eaf8733ac666,Skimmed MILK,cow_milk,skim_milk_powder,True
+in169_jpg.rf.f2ad5fd502610cc99b68910bb2a3a7ee,in169_jpg.rf.f2ad5fd502610cc99b68910bb2a3a7ee,TBHQ,e319_tbhq,salt,False
+in242_png.rf.b16c54978269c57c3b886923fb489fd8,in242_png.rf.b16c54978269c57c3b886923fb489fd8,SKIMMED MILK,cow_milk,skim_milk_powder,True
+in111_jpg.rf.e656e65e1f2508b1e778373dfae4395f,in111_jpg.rf.e656e65e1f2508b1e778373dfae4395f,Cocoa sds,cocoa_mass,cocoa_powder,False
