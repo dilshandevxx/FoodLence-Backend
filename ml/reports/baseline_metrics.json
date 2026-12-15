@@ -1,0 +1,3013 @@
+{
+  "version": "0.1.0-baseline-linearsvc",
+  "runtime": {
+    "python": "3.14.4",
+    "scikit_learn": "1.9.1"
+  },
+  "model": "Pipeline(TfidfVectorizer(analyzer=char_wb, ngram_range=(3,5), sublinear_tf=True), LinearSVC)",
+  "random_seed": 5104,
+  "data_provenance": "real_ocr_human_reviewed_training_and_evaluation; synthetic_training_only_augmentation_inherits_parent_labels",
+  "inputs": {
+    "ml\\data\\splits\\train.csv": "4c775f0f220ba01c5ddc32693da5edc76c61346e5c1fc394d00c8700e9043f87",
+    "ml\\data\\splits\\val.csv": "67090d926c6ef4ff0c77e5ddbdfed01e43326c2fe8caae676b32dc9677bfb88f",
+    "ml\\data\\test\\ocr_ingredients.csv": "10cbf9be38fe6d6454095ff0fc1ca0107d49fcb5676c0c28c21775a512f7b9ab",
+    "ml\\data\\augmented\\variants.csv": "8623567c47c45822f2e8d750363fed9cbfe5b93ec78463546e4367dd9385ab2e"
+  },
+  "row_counts": {
+    "train_reviewed": 2378,
+    "training_variants": 3000,
+    "validation_real_reviewed": 547,
+    "test_real_reviewed": 546
+  },
+  "class_counts": {
+    "train": 164,
+    "validation": 158,
+    "test": 159,
+    "allergen_classes_in_taxonomy": 164
+  },
+  "absent_from_training": {
+    "validation": [
+      "almond_flour",
+      "e100_curcumin",
+      "e224_potassium_metabisulfite",
+      "e262_sodium_acetate",
+      "e417_tara_gum",
+      "mozzarella_cheese",
+      "sesame_seed",
+      "soy_flour"
+    ],
+    "test": [
+      "e151_brilliant_black",
+      "e410_locust_bean_gum",
+      "e460_cellulose",
+      "e504_magnesium_carbonates",
+      "e509_calcium_chloride",
+      "mackerel",
+      "mozzarella_cheese",
+      "sodium_caseinate",
+      "soy_flour"
+    ]
+  },
+  "single_occurrence_training_classes": [
+    "all_purpose_flour",
+    "e122_carmoisine",
+    "e124_ponceau_4r",
+    "e132_indigotine",
+    "e163_anthocyanins",
+    "e251_sodium_nitrate",
+    "e281_sodium_propionate",
+    "e421_mannitol",
+    "e481_sodium_stearoyl_lactylate",
+    "e501_potassium_carbonates",
+    "e967_xylitol",
+    "egg_yolk",
+    "malt",
+    "parmesan_cheese",
+    "peanut_oil",
+    "rye",
+    "shrimp",
+    "whey_protein_isolate"
+  ],
+  "evaluation_comparison": {
+    "train_only": {
+      "validation": {
+        "accuracy": 0.9689213893967094,
+        "micro_f1": 0.9689213893967094,
+        "macro_f1": 0.8806431003035425,
+        "weighted_f1": 0.9568985979069728,
+        "macro_precision": 0.8709915611814346,
+        "macro_recall": 0.8971518987341772,
+        "allergen_class_recall": 0.8363636363636363,
+        "allergen_classes_evaluated": [
+          "all_purpose_flour",
+          "almond",
+          "almond_flour",
+          "barley",
+          "butter",
+          "butter_oil",
+          "buttermilk",
+          "cashew",
+          "cheddar_cheese",
+          "cheese",
+          "condensed_milk",
+          "cow_milk",
+          "cream",
+          "e150d_sulfite_ammonia_caramel",
+          "e222_sodium_hydrogen_sulfite",
+          "e223_sodium_metabisulfite",
+          "e224_potassium_metabisulfite",
+          "e322_lecithin",
+          "e481_sodium_stearoyl_lactylate",
+          "egg_yolk",
+          "ghee",
+          "hazelnut",
+          "lactose",
+          "malt",
+          "malt_extract",
+          "milk_powder",
+          "mozzarella_cheese",
+          "parmesan_cheese",
+          "peanut",
+          "peanut_butter",
+          "peanut_oil",
+          "rye",
+          "semolina",
+          "sesame_oil",
+          "sesame_seed",
+          "shrimp",
+          "skim_milk_powder",
+          "soy_flour",
+          "soy_protein_concentrate",
+          "soy_protein_isolate",
+          "soy_sauce",
+          "soybean",
+          "squid",
+          "vital_wheat_gluten",
+          "walnut",
+          "wheat_bran",
+          "wheat_flour",
+          "wheat_germ",
+          "wheat_grain",
+          "wheat_starch",
+          "whey",
+          "whey_protein_concentrate",
+          "whey_protein_isolate",
+          "whole_egg",
+          "whole_milk_powder"
+        ],
+        "classes_in_evaluation_absent_from_train": [
+          "almond_flour",
+          "e100_curcumin",
+          "e224_potassium_metabisulfite",
+          "e262_sodium_acetate",
+          "e417_tara_gum",
+          "mozzarella_cheese",
+          "sesame_seed",
+          "soy_flour"
+        ],
+        "single_occurrence_classes_in_train": [
+          "all_purpose_flour",
+          "e122_carmoisine",
+          "e124_ponceau_4r",
+          "e132_indigotine",
+          "e163_anthocyanins",
+          "e251_sodium_nitrate",
+          "e281_sodium_propionate",
+          "e421_mannitol",
+          "e481_sodium_stearoyl_lactylate",
+          "e501_potassium_carbonates",
+          "e967_xylitol",
+          "egg_yolk",
+          "malt",
+          "parmesan_cheese",
+          "peanut_oil",
+          "rye",
+          "shrimp",
+          "whey_protein_isolate"
+        ],
+        "per_class_recall": {
+          "all_purpose_flour": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "almond": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "almond_flour": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "baking_powder": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "barley": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "black_pepper": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "brown_sugar": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "butter": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "butter_oil": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "buttermilk": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cane_sugar": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "canola_oil": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "cashew": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cheddar_cheese": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cheese": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "cinnamon": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cocoa_butter": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "cocoa_mass": {
+            "recall": 0.75,
+            "support": 4
+          },
+          "cocoa_powder": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "coconut_oil": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "condensed_milk": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "corn_starch": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "cow_milk": {
+            "recall": 1.0,
+            "support": 14
+          },
+          "cream": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "dextrose": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e100_curcumin": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e101_riboflavin": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e110_sunset_yellow": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e123_amaranth": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e129_allura_red": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e133_brilliant_blue": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e150a_plain_caramel": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e150c_ammonia_caramel": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e150d_sulfite_ammonia_caramel": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e160a_beta_carotene": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e160c_paprika_extract": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e163_anthocyanins": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e170_calcium_carbonate": {
+            "recall": 1.0,
+            "support": 9
+          },
+          "e171_titanium_dioxide": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e200_sorbic_acid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e202_potassium_sorbate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e211_sodium_benzoate": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e222_sodium_hydrogen_sulfite": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e223_sodium_metabisulfite": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e224_potassium_metabisulfite": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e234_nisin": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e250_sodium_nitrite": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e251_sodium_nitrate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e260_acetic_acid": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e262_sodium_acetate": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e270_lactic_acid": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e282_calcium_propionate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e300_ascorbic_acid": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e301_sodium_ascorbate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e304_ascorbyl_palmitate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e306_tocopherol_extract": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e307_alpha_tocopherol": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e310_propyl_gallate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e319_tbhq": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e320_bha": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e321_bht": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e322_lecithin": {
+            "recall": 1.0,
+            "support": 23
+          },
+          "e330_citric_acid": {
+            "recall": 1.0,
+            "support": 17
+          },
+          "e331_sodium_citrate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e332_potassium_citrate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e334_tartaric_acid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e338_phosphoric_acid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e401_sodium_alginate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e407_carrageenan": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e412_guar_gum": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e414_gum_arabic": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e415_xanthan_gum": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e417_tara_gum": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e420_sorbitol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e421_mannitol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e422_glycerol": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e440_pectin": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e450_diphosphates": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e451_triphosphates": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e452_polyphosphates": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e461_methyl_cellulose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e466_carboxymethyl_cellulose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e471_mono_and_diglycerides": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "e472e_datem": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e476_pgpr": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e481_sodium_stearoyl_lactylate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e491_sorbitan_monostearate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e500_sodium_carbonates": {
+            "recall": 1.0,
+            "support": 14
+          },
+          "e501_potassium_carbonates": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e503_ammonium_carbonates": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e508_potassium_chloride": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e551_silicon_dioxide": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e621_monosodium_glutamate": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "e627_disodium_guanylate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e631_disodium_inosinate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e903_carnauba_wax": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e904_shellac": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e951_aspartame": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e955_sucralose": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e960_steviol_glycosides": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e965_maltitol": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e967_xylitol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "egg_yolk": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "garlic": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "ghee": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "ginger": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "glucose_syrup": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "hazelnut": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "high_fructose_corn_syrup": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "lactose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "malt": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "malt_extract": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "maltodextrin": {
+            "recall": 1.0,
+            "support": 10
+          },
+          "milk_powder": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "mozzarella_cheese": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "onion": {
+            "recall": 1.0,
+            "support": 9
+          },
+          "palm_oil": {
+            "recall": 1.0,
+            "support": 9
+          },
+          "palm_olein": {
+            "recall": 1.0,
+            "support": 7
+          },
+          "parmesan_cheese": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "peanut": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "peanut_butter": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "peanut_oil": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "potato_starch": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "rice_flour": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "rye": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "salt": {
+            "recall": 1.0,
+            "support": 49
+          },
+          "semolina": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "sesame_oil": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "sesame_seed": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "shrimp": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "skim_milk_powder": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "soy_flour": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "soy_protein_concentrate": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "soy_protein_isolate": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "soy_sauce": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "soybean": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "squid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "sunflower_oil": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "tapioca_starch": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "tomato_paste": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "turmeric": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "vanilla_extract": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "vanillin": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "vinegar": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "vital_wheat_gluten": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "walnut": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "water": {
+            "recall": 1.0,
+            "support": 19
+          },
+          "wheat_bran": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "wheat_flour": {
+            "recall": 1.0,
+            "support": 40
+          },
+          "wheat_germ": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "wheat_grain": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "wheat_starch": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "whey": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "whey_protein_concentrate": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "whey_protein_isolate": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "whole_egg": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "whole_milk_powder": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "yeast": {
+            "recall": 1.0,
+            "support": 5
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.9725274725274725,
+        "micro_f1": 0.9725274725274725,
+        "macro_f1": 0.8986674500991577,
+        "weighted_f1": 0.9628395774026235,
+        "macro_precision": 0.8904138878540628,
+        "macro_recall": 0.9149409418622487,
+        "allergen_class_recall": 0.8722838137472284,
+        "allergen_classes_evaluated": [
+          "all_purpose_flour",
+          "almond",
+          "barley",
+          "butter",
+          "butter_oil",
+          "buttermilk",
+          "cashew",
+          "cheddar_cheese",
+          "cheese",
+          "condensed_milk",
+          "cow_milk",
+          "cream",
+          "e150d_sulfite_ammonia_caramel",
+          "e222_sodium_hydrogen_sulfite",
+          "e223_sodium_metabisulfite",
+          "e322_lecithin",
+          "e481_sodium_stearoyl_lactylate",
+          "egg_powder",
+          "egg_yolk",
+          "ghee",
+          "hazelnut",
+          "lactose",
+          "mackerel",
+          "malt",
+          "malt_extract",
+          "milk_powder",
+          "mozzarella_cheese",
+          "parmesan_cheese",
+          "peanut",
+          "peanut_oil",
+          "rye",
+          "salmon",
+          "semolina",
+          "sesame_oil",
+          "shrimp",
+          "skim_milk_powder",
+          "sodium_caseinate",
+          "sour_cream",
+          "soy_flour",
+          "soy_protein_concentrate",
+          "soy_protein_isolate",
+          "soy_sauce",
+          "soybean",
+          "textured_vegetable_protein",
+          "vital_wheat_gluten",
+          "walnut",
+          "wheat_bran",
+          "wheat_flour",
+          "wheat_germ",
+          "wheat_grain",
+          "wheat_starch",
+          "whey",
+          "whey_protein_concentrate",
+          "whey_protein_isolate",
+          "whole_egg"
+        ],
+        "classes_in_evaluation_absent_from_train": [
+          "e151_brilliant_black",
+          "e410_locust_bean_gum",
+          "e460_cellulose",
+          "e504_magnesium_carbonates",
+          "e509_calcium_chloride",
+          "mackerel",
+          "mozzarella_cheese",
+          "sodium_caseinate",
+          "soy_flour"
+        ],
+        "single_occurrence_classes_in_train": [
+          "all_purpose_flour",
+          "e122_carmoisine",
+          "e124_ponceau_4r",
+          "e132_indigotine",
+          "e163_anthocyanins",
+          "e251_sodium_nitrate",
+          "e281_sodium_propionate",
+          "e421_mannitol",
+          "e481_sodium_stearoyl_lactylate",
+          "e501_potassium_carbonates",
+          "e967_xylitol",
+          "egg_yolk",
+          "malt",
+          "parmesan_cheese",
+          "peanut_oil",
+          "rye",
+          "shrimp",
+          "whey_protein_isolate"
+        ],
+        "per_class_recall": {
+          "all_purpose_flour": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "almond": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "baking_powder": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "barley": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "black_pepper": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "brown_sugar": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "butter": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "butter_oil": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "buttermilk": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cane_sugar": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "canola_oil": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "cardamom": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "cashew": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "cheddar_cheese": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cheese": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "cinnamon": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "cocoa_butter": {
+            "recall": 1.0,
+            "support": 9
+          },
+          "cocoa_mass": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "cocoa_powder": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "coconut_oil": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "condensed_milk": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "corn_starch": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "cow_milk": {
+            "recall": 1.0,
+            "support": 12
+          },
+          "cream": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "dextrose": {
+            "recall": 1.0,
+            "support": 7
+          },
+          "e101_riboflavin": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e110_sunset_yellow": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e122_carmoisine": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e150a_plain_caramel": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e150c_ammonia_caramel": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e150d_sulfite_ammonia_caramel": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e151_brilliant_black": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e1520_propylene_glycol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e160a_beta_carotene": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e160b_annatto": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e160c_paprika_extract": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e163_anthocyanins": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e170_calcium_carbonate": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "e171_titanium_dioxide": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e200_sorbic_acid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e202_potassium_sorbate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e211_sodium_benzoate": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e222_sodium_hydrogen_sulfite": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e223_sodium_metabisulfite": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e234_nisin": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e250_sodium_nitrite": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e251_sodium_nitrate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e260_acetic_acid": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e270_lactic_acid": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e281_sodium_propionate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e282_calcium_propionate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e300_ascorbic_acid": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "e301_sodium_ascorbate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e304_ascorbyl_palmitate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e306_tocopherol_extract": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e307_alpha_tocopherol": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e310_propyl_gallate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e320_bha": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e321_bht": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e322_lecithin": {
+            "recall": 1.0,
+            "support": 23
+          },
+          "e330_citric_acid": {
+            "recall": 1.0,
+            "support": 16
+          },
+          "e331_sodium_citrate": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e332_potassium_citrate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e334_tartaric_acid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e401_sodium_alginate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e407_carrageenan": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e410_locust_bean_gum": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e412_guar_gum": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e414_gum_arabic": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e415_xanthan_gum": {
+            "recall": 1.0,
+            "support": 7
+          },
+          "e420_sorbitol": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e421_mannitol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e422_glycerol": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e440_pectin": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e450_diphosphates": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e451_triphosphates": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e460_cellulose": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e461_methyl_cellulose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e466_carboxymethyl_cellulose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e471_mono_and_diglycerides": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e472e_datem": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e475_polyglycerol_esters": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e476_pgpr": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e481_sodium_stearoyl_lactylate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e491_sorbitan_monostearate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e500_sodium_carbonates": {
+            "recall": 1.0,
+            "support": 15
+          },
+          "e501_potassium_carbonates": {
+            "recall": 0.5,
+            "support": 2
+          },
+          "e503_ammonium_carbonates": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "e504_magnesium_carbonates": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e508_potassium_chloride": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e509_calcium_chloride": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e551_silicon_dioxide": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e621_monosodium_glutamate": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e627_disodium_guanylate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e631_disodium_inosinate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e635_disodium_5_ribonucleotides": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e903_carnauba_wax": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e904_shellac": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e951_aspartame": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e955_sucralose": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e965_maltitol": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e967_xylitol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "egg_powder": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "egg_yolk": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "garlic": {
+            "recall": 1.0,
+            "support": 11
+          },
+          "ghee": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "ginger": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "glucose_syrup": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "hazelnut": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "lactose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "mackerel": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "malt": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "malt_extract": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "maltodextrin": {
+            "recall": 1.0,
+            "support": 9
+          },
+          "milk_powder": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "mozzarella_cheese": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "onion": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "palm_oil": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "palm_olein": {
+            "recall": 1.0,
+            "support": 7
+          },
+          "parmesan_cheese": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "peanut": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "peanut_oil": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "potato_starch": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "rice_flour": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "rye": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "salmon": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "salt": {
+            "recall": 1.0,
+            "support": 50
+          },
+          "semolina": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "sesame_oil": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "shrimp": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "skim_milk_powder": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "sodium_caseinate": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "sour_cream": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "soy_flour": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "soy_protein_concentrate": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "soy_protein_isolate": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "soy_sauce": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "soybean": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "sunflower_oil": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "tapioca_starch": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "textured_vegetable_protein": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "tomato_paste": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "turmeric": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "vanilla_extract": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "vanillin": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "vinegar": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "vital_wheat_gluten": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "walnut": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "water": {
+            "recall": 1.0,
+            "support": 19
+          },
+          "wheat_bran": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "wheat_flour": {
+            "recall": 0.975609756097561,
+            "support": 41
+          },
+          "wheat_germ": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "wheat_grain": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "wheat_starch": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "whey": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "whey_protein_concentrate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "whey_protein_isolate": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "whole_egg": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "yeast": {
+            "recall": 1.0,
+            "support": 4
+          }
+        }
+      }
+    },
+    "train_plus_augmentation": {
+      "validation": {
+        "accuracy": 0.9634369287020109,
+        "micro_f1": 0.9634369287020109,
+        "macro_f1": 0.8683186207447811,
+        "weighted_f1": 0.9499319005412851,
+        "macro_precision": 0.8598833046648732,
+        "macro_recall": 0.8832278481012659,
+        "allergen_class_recall": 0.8181818181818182,
+        "allergen_classes_evaluated": [
+          "all_purpose_flour",
+          "almond",
+          "almond_flour",
+          "barley",
+          "butter",
+          "butter_oil",
+          "buttermilk",
+          "cashew",
+          "cheddar_cheese",
+          "cheese",
+          "condensed_milk",
+          "cow_milk",
+          "cream",
+          "e150d_sulfite_ammonia_caramel",
+          "e222_sodium_hydrogen_sulfite",
+          "e223_sodium_metabisulfite",
+          "e224_potassium_metabisulfite",
+          "e322_lecithin",
+          "e481_sodium_stearoyl_lactylate",
+          "egg_yolk",
+          "ghee",
+          "hazelnut",
+          "lactose",
+          "malt",
+          "malt_extract",
+          "milk_powder",
+          "mozzarella_cheese",
+          "parmesan_cheese",
+          "peanut",
+          "peanut_butter",
+          "peanut_oil",
+          "rye",
+          "semolina",
+          "sesame_oil",
+          "sesame_seed",
+          "shrimp",
+          "skim_milk_powder",
+          "soy_flour",
+          "soy_protein_concentrate",
+          "soy_protein_isolate",
+          "soy_sauce",
+          "soybean",
+          "squid",
+          "vital_wheat_gluten",
+          "walnut",
+          "wheat_bran",
+          "wheat_flour",
+          "wheat_germ",
+          "wheat_grain",
+          "wheat_starch",
+          "whey",
+          "whey_protein_concentrate",
+          "whey_protein_isolate",
+          "whole_egg",
+          "whole_milk_powder"
+        ],
+        "classes_in_evaluation_absent_from_train": [
+          "almond_flour",
+          "e100_curcumin",
+          "e224_potassium_metabisulfite",
+          "e262_sodium_acetate",
+          "e417_tara_gum",
+          "mozzarella_cheese",
+          "sesame_seed",
+          "soy_flour"
+        ],
+        "single_occurrence_classes_in_train": [
+          "all_purpose_flour",
+          "e122_carmoisine",
+          "e124_ponceau_4r",
+          "e132_indigotine",
+          "e163_anthocyanins",
+          "e251_sodium_nitrate",
+          "e281_sodium_propionate",
+          "e421_mannitol",
+          "e481_sodium_stearoyl_lactylate",
+          "e501_potassium_carbonates",
+          "e967_xylitol",
+          "egg_yolk",
+          "malt",
+          "parmesan_cheese",
+          "peanut_oil",
+          "rye",
+          "shrimp",
+          "whey_protein_isolate"
+        ],
+        "per_class_recall": {
+          "all_purpose_flour": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "almond": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "almond_flour": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "baking_powder": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "barley": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "black_pepper": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "brown_sugar": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "butter": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "butter_oil": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "buttermilk": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cane_sugar": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "canola_oil": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "cashew": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cheddar_cheese": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cheese": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "cinnamon": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cocoa_butter": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "cocoa_mass": {
+            "recall": 0.75,
+            "support": 4
+          },
+          "cocoa_powder": {
+            "recall": 0.8,
+            "support": 5
+          },
+          "coconut_oil": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "condensed_milk": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "corn_starch": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "cow_milk": {
+            "recall": 1.0,
+            "support": 14
+          },
+          "cream": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "dextrose": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e100_curcumin": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e101_riboflavin": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e110_sunset_yellow": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e123_amaranth": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e129_allura_red": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e133_brilliant_blue": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e150a_plain_caramel": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e150c_ammonia_caramel": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e150d_sulfite_ammonia_caramel": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e160a_beta_carotene": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e160c_paprika_extract": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e163_anthocyanins": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e170_calcium_carbonate": {
+            "recall": 1.0,
+            "support": 9
+          },
+          "e171_titanium_dioxide": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e200_sorbic_acid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e202_potassium_sorbate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e211_sodium_benzoate": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e222_sodium_hydrogen_sulfite": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e223_sodium_metabisulfite": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e224_potassium_metabisulfite": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e234_nisin": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e250_sodium_nitrite": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e251_sodium_nitrate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e260_acetic_acid": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e262_sodium_acetate": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e270_lactic_acid": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e282_calcium_propionate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e300_ascorbic_acid": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e301_sodium_ascorbate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e304_ascorbyl_palmitate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e306_tocopherol_extract": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e307_alpha_tocopherol": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e310_propyl_gallate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e319_tbhq": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e320_bha": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e321_bht": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e322_lecithin": {
+            "recall": 1.0,
+            "support": 23
+          },
+          "e330_citric_acid": {
+            "recall": 1.0,
+            "support": 17
+          },
+          "e331_sodium_citrate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e332_potassium_citrate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e334_tartaric_acid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e338_phosphoric_acid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e401_sodium_alginate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e407_carrageenan": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e412_guar_gum": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e414_gum_arabic": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e415_xanthan_gum": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e417_tara_gum": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e420_sorbitol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e421_mannitol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e422_glycerol": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e440_pectin": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e450_diphosphates": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e451_triphosphates": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e452_polyphosphates": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e461_methyl_cellulose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e466_carboxymethyl_cellulose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e471_mono_and_diglycerides": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "e472e_datem": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e476_pgpr": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e481_sodium_stearoyl_lactylate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e491_sorbitan_monostearate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e500_sodium_carbonates": {
+            "recall": 1.0,
+            "support": 14
+          },
+          "e501_potassium_carbonates": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e503_ammonium_carbonates": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e508_potassium_chloride": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e551_silicon_dioxide": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e621_monosodium_glutamate": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "e627_disodium_guanylate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e631_disodium_inosinate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e903_carnauba_wax": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e904_shellac": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e951_aspartame": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e955_sucralose": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e960_steviol_glycosides": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e965_maltitol": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e967_xylitol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "egg_yolk": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "garlic": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "ghee": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "ginger": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "glucose_syrup": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "hazelnut": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "high_fructose_corn_syrup": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "lactose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "malt": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "malt_extract": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "maltodextrin": {
+            "recall": 1.0,
+            "support": 10
+          },
+          "milk_powder": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "mozzarella_cheese": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "onion": {
+            "recall": 1.0,
+            "support": 9
+          },
+          "palm_oil": {
+            "recall": 1.0,
+            "support": 9
+          },
+          "palm_olein": {
+            "recall": 1.0,
+            "support": 7
+          },
+          "parmesan_cheese": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "peanut": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "peanut_butter": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "peanut_oil": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "potato_starch": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "rice_flour": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "rye": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "salt": {
+            "recall": 1.0,
+            "support": 49
+          },
+          "semolina": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "sesame_oil": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "sesame_seed": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "shrimp": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "skim_milk_powder": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "soy_flour": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "soy_protein_concentrate": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "soy_protein_isolate": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "soy_sauce": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "soybean": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "squid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "sunflower_oil": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "tapioca_starch": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "tomato_paste": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "turmeric": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "vanilla_extract": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "vanillin": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "vinegar": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "vital_wheat_gluten": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "walnut": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "water": {
+            "recall": 1.0,
+            "support": 19
+          },
+          "wheat_bran": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "wheat_flour": {
+            "recall": 1.0,
+            "support": 40
+          },
+          "wheat_germ": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "wheat_grain": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "wheat_starch": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "whey": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "whey_protein_concentrate": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "whey_protein_isolate": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "whole_egg": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "whole_milk_powder": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "yeast": {
+            "recall": 1.0,
+            "support": 5
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.9706959706959707,
+        "micro_f1": 0.9706959706959707,
+        "macro_f1": 0.8949054009783316,
+        "weighted_f1": 0.9597748429908723,
+        "macro_precision": 0.8866784469138441,
+        "macro_recall": 0.9106918238993711,
+        "allergen_class_recall": 0.8727272727272727,
+        "allergen_classes_evaluated": [
+          "all_purpose_flour",
+          "almond",
+          "barley",
+          "butter",
+          "butter_oil",
+          "buttermilk",
+          "cashew",
+          "cheddar_cheese",
+          "cheese",
+          "condensed_milk",
+          "cow_milk",
+          "cream",
+          "e150d_sulfite_ammonia_caramel",
+          "e222_sodium_hydrogen_sulfite",
+          "e223_sodium_metabisulfite",
+          "e322_lecithin",
+          "e481_sodium_stearoyl_lactylate",
+          "egg_powder",
+          "egg_yolk",
+          "ghee",
+          "hazelnut",
+          "lactose",
+          "mackerel",
+          "malt",
+          "malt_extract",
+          "milk_powder",
+          "mozzarella_cheese",
+          "parmesan_cheese",
+          "peanut",
+          "peanut_oil",
+          "rye",
+          "salmon",
+          "semolina",
+          "sesame_oil",
+          "shrimp",
+          "skim_milk_powder",
+          "sodium_caseinate",
+          "sour_cream",
+          "soy_flour",
+          "soy_protein_concentrate",
+          "soy_protein_isolate",
+          "soy_sauce",
+          "soybean",
+          "textured_vegetable_protein",
+          "vital_wheat_gluten",
+          "walnut",
+          "wheat_bran",
+          "wheat_flour",
+          "wheat_germ",
+          "wheat_grain",
+          "wheat_starch",
+          "whey",
+          "whey_protein_concentrate",
+          "whey_protein_isolate",
+          "whole_egg"
+        ],
+        "classes_in_evaluation_absent_from_train": [
+          "e151_brilliant_black",
+          "e410_locust_bean_gum",
+          "e460_cellulose",
+          "e504_magnesium_carbonates",
+          "e509_calcium_chloride",
+          "mackerel",
+          "mozzarella_cheese",
+          "sodium_caseinate",
+          "soy_flour"
+        ],
+        "single_occurrence_classes_in_train": [
+          "all_purpose_flour",
+          "e122_carmoisine",
+          "e124_ponceau_4r",
+          "e132_indigotine",
+          "e163_anthocyanins",
+          "e251_sodium_nitrate",
+          "e281_sodium_propionate",
+          "e421_mannitol",
+          "e481_sodium_stearoyl_lactylate",
+          "e501_potassium_carbonates",
+          "e967_xylitol",
+          "egg_yolk",
+          "malt",
+          "parmesan_cheese",
+          "peanut_oil",
+          "rye",
+          "shrimp",
+          "whey_protein_isolate"
+        ],
+        "per_class_recall": {
+          "all_purpose_flour": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "almond": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "baking_powder": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "barley": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "black_pepper": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "brown_sugar": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "butter": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "butter_oil": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "buttermilk": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cane_sugar": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "canola_oil": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "cardamom": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "cashew": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "cheddar_cheese": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "cheese": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "cinnamon": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "cocoa_butter": {
+            "recall": 1.0,
+            "support": 9
+          },
+          "cocoa_mass": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "cocoa_powder": {
+            "recall": 0.8,
+            "support": 5
+          },
+          "coconut_oil": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "condensed_milk": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "corn_starch": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "cow_milk": {
+            "recall": 1.0,
+            "support": 12
+          },
+          "cream": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "dextrose": {
+            "recall": 1.0,
+            "support": 7
+          },
+          "e101_riboflavin": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e110_sunset_yellow": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e122_carmoisine": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e150a_plain_caramel": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e150c_ammonia_caramel": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e150d_sulfite_ammonia_caramel": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e151_brilliant_black": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e1520_propylene_glycol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e160a_beta_carotene": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e160b_annatto": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e160c_paprika_extract": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e163_anthocyanins": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e170_calcium_carbonate": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "e171_titanium_dioxide": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e200_sorbic_acid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e202_potassium_sorbate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e211_sodium_benzoate": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e222_sodium_hydrogen_sulfite": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e223_sodium_metabisulfite": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e234_nisin": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e250_sodium_nitrite": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e251_sodium_nitrate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e260_acetic_acid": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e270_lactic_acid": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e281_sodium_propionate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e282_calcium_propionate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e300_ascorbic_acid": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "e301_sodium_ascorbate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e304_ascorbyl_palmitate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e306_tocopherol_extract": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e307_alpha_tocopherol": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e310_propyl_gallate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e320_bha": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e321_bht": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e322_lecithin": {
+            "recall": 1.0,
+            "support": 23
+          },
+          "e330_citric_acid": {
+            "recall": 1.0,
+            "support": 16
+          },
+          "e331_sodium_citrate": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e332_potassium_citrate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e334_tartaric_acid": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e401_sodium_alginate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e407_carrageenan": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e410_locust_bean_gum": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e412_guar_gum": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e414_gum_arabic": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e415_xanthan_gum": {
+            "recall": 1.0,
+            "support": 7
+          },
+          "e420_sorbitol": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e421_mannitol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e422_glycerol": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e440_pectin": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e450_diphosphates": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e451_triphosphates": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e460_cellulose": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e461_methyl_cellulose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e466_carboxymethyl_cellulose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e471_mono_and_diglycerides": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "e472e_datem": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e475_polyglycerol_esters": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e476_pgpr": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e481_sodium_stearoyl_lactylate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e491_sorbitan_monostearate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e500_sodium_carbonates": {
+            "recall": 1.0,
+            "support": 15
+          },
+          "e501_potassium_carbonates": {
+            "recall": 0.0,
+            "support": 2
+          },
+          "e503_ammonium_carbonates": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "e504_magnesium_carbonates": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e508_potassium_chloride": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "e509_calcium_chloride": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "e551_silicon_dioxide": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e621_monosodium_glutamate": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "e627_disodium_guanylate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e631_disodium_inosinate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e635_disodium_5_ribonucleotides": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e903_carnauba_wax": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e904_shellac": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e951_aspartame": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "e955_sucralose": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e965_maltitol": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "e967_xylitol": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "egg_powder": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "egg_yolk": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "garlic": {
+            "recall": 1.0,
+            "support": 11
+          },
+          "ghee": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "ginger": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "glucose_syrup": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "hazelnut": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "lactose": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "mackerel": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "malt": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "malt_extract": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "maltodextrin": {
+            "recall": 1.0,
+            "support": 9
+          },
+          "milk_powder": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "mozzarella_cheese": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "onion": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "palm_oil": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "palm_olein": {
+            "recall": 1.0,
+            "support": 7
+          },
+          "parmesan_cheese": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "peanut": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "peanut_oil": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "potato_starch": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "rice_flour": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "rye": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "salmon": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "salt": {
+            "recall": 1.0,
+            "support": 50
+          },
+          "semolina": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "sesame_oil": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "shrimp": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "skim_milk_powder": {
+            "recall": 1.0,
+            "support": 4
+          },
+          "sodium_caseinate": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "sour_cream": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "soy_flour": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "soy_protein_concentrate": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "soy_protein_isolate": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "soy_sauce": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "soybean": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "sunflower_oil": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "tapioca_starch": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "textured_vegetable_protein": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "tomato_paste": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "turmeric": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "vanilla_extract": {
+            "recall": 1.0,
+            "support": 8
+          },
+          "vanillin": {
+            "recall": 0.0,
+            "support": 1
+          },
+          "vinegar": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "vital_wheat_gluten": {
+            "recall": 1.0,
+            "support": 5
+          },
+          "walnut": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "water": {
+            "recall": 1.0,
+            "support": 19
+          },
+          "wheat_bran": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "wheat_flour": {
+            "recall": 1.0,
+            "support": 41
+          },
+          "wheat_germ": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "wheat_grain": {
+            "recall": 1.0,
+            "support": 3
+          },
+          "wheat_starch": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "whey": {
+            "recall": 1.0,
+            "support": 6
+          },
+          "whey_protein_concentrate": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "whey_protein_isolate": {
+            "recall": 1.0,
+            "support": 1
+          },
+          "whole_egg": {
+            "recall": 1.0,
+            "support": 2
+          },
+          "yeast": {
+            "recall": 1.0,
+            "support": 4
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Metrics are from a small OCR dataset; class counts are imbalanced.",
+    "Classes absent from training cannot be learned by the classifier and are explicitly listed in evaluation metrics.",
+    "OCR variants are synthetic and inherit reviewed parent labels; they are not independent human-reviewed examples.",
+    "The product-level split groups on source_id; repeated normalized ingredient phrases can occur across products and are reported separately in split_report.json."
+  ]
+}

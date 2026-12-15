@@ -47,7 +47,11 @@ def match_ingredient_text(
         text(
             """
             SELECT ingredient_id, slug, canonical_name, match_method::text, match_score
-              FROM kb.fn_match_ingredient(:raw_text, :fuzzy_threshold, :max_results)
+              FROM kb.fn_match_ingredient(
+                  CAST(:raw_text AS text),
+                  CAST(:fuzzy_threshold AS real),
+                  CAST(:max_results AS integer)
+              )
             """
         ),
         {

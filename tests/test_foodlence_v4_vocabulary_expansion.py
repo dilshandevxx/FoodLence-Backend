@@ -12,6 +12,7 @@ from ml.data.v4.expand_vocabulary import (
     validate_e_number,
     validate_mapping,
 )
+from ml.data.v4.discover_vocabulary import discover_vocabulary
 from ml.data.v4.taxonomy import TAXONOMY
 
 
@@ -81,9 +82,13 @@ def test_conflicting_normalized_labels_are_quarantined_together():
 def test_full_expansion_is_reproducible_and_preserves_baseline(tmp_path):
     baselines = [DATA / "phase4b_corrected" / name for name in ("ingredients_all.csv", "ingredients_train.csv", "ingredients_validation.csv", "ingredients_test.csv")]
     before = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in baselines}
+    # Rebuild discovery from the current Phase 2 source so stale generated
+    # Phase 6B-1 files cannot silently mismatch the unmatched occurrence set.
+    phase6b1 = tmp_path / "phase6b1_current"
+    discover_vocabulary(DATA / "phase2" / "unmatched_candidates.csv", phase6b1)
     reports = []
     for name in ("one", "two"):
-        reports.append(expand_vocabulary(DATA / "phase2", DATA / "phase4b_corrected", DATA / "phase6b1",
+        reports.append(expand_vocabulary(DATA / "phase2", DATA / "phase4b_corrected", phase6b1,
                                          DATA / "phase6b2", DATA / "phase6b4", tmp_path / name))
     assert reports[0] == reports[1]
     assert {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in baselines} == before

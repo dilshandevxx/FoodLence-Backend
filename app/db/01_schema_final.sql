@@ -683,7 +683,7 @@ CREATE TABLE app.scans (
     ocr_engine        app.ocr_engine   NOT NULL DEFAULT 'mlkit_ondevice',
     ocr_confidence    numeric(5,2),                                      -- NULL when the OCR plugin gives none
     model_confidence  real,                                              -- classifier confidence, 0..1
-    ml_model_version  varchar(40),
+    ml_model_version  varchar(128),
     safety_result     app.safety_result,                                 -- result for the profile used at scan time
     is_low_confidence boolean          NOT NULL DEFAULT false,           -- set by the API using the agreed threshold
     device_platform   app.platform,

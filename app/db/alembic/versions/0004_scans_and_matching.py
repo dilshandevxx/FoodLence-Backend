@@ -27,7 +27,7 @@ def upgrade() -> None:
         ocr_engine        app.ocr_engine   NOT NULL DEFAULT 'mlkit_ondevice',
         ocr_confidence    numeric(5,2),
         model_confidence  real,
-        ml_model_version  varchar(40),
+        ml_model_version  varchar(128),
         safety_result     app.safety_result,
         is_low_confidence boolean          NOT NULL DEFAULT false,
         device_platform   app.platform,

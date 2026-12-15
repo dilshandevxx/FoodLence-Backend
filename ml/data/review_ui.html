@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodLence OCR Phrase Batch Reviewer</title>
+  <style>
+    :root {
+      --bg: #0f172a; --panel: #1e293b; --panel-2: #273449; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8;
+      --green: #22c55e; --amber: #f59e0b; --red: #ef4444; --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    header { position: sticky; top: 0; z-index: 20; background: #0b1120; border-bottom: 1px solid var(--border); padding: 12px 20px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .between { justify-content: space-between; }
+    h1 { font-size: 18px; margin: 0; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .controls { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, select, button {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 10px; font-size: 13px;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { border-color: var(--accent); }
+    .btn-primary { background: #0284c7; border-color: #0284c7; }
+    .btn-green { background: #15803d; border-color: #16a34a; }
+    .btn-amber { background: #b45309; border-color: #d97706; }
+    .btn-red { background: #b91c1c; border-color: #dc2626; }
+    .stats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; margin-top: 8px; color: var(--muted); }
+    .stats strong { color: var(--text); }
+    main { padding: 16px 20px; }
+    .loader-box { background: var(--panel); border: 1px dashed var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+    th { background: var(--panel); position: sticky; top: 128px; z-index: 10; font-size: 12px; color: var(--muted); }
+    tr:hover { background: rgba(56, 189, 248, 0.05); }
+    tr.status-reviewed { background: rgba(34, 197, 94, 0.08); }
+    tr.status-rejected { background: rgba(239, 68, 68, 0.08); }
+    tr.status-ambiguous { background: rgba(245, 158, 11, 0.08); }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--panel-2); }
+    .tier-exact_db { color: #4ade80; }
+    .tier-e_ins_code { color: #38bdf8; }
+    .tier-fuzzy_suggestion { color: #fbbf24; }
+    .tier-proposed_only { color: #c084fc; }
+    .tier-functional_header, .tier-rejected_noise { color: #f87171; }
+    .tier-unmatched { color: #94a3b8; }
+    .ocr-preview { font-size: 11px; color: var(--muted); max-width: 320px; white-space: pre-wrap; max-height: 76px; overflow: auto; background: #0b1120; padding: 4px 6px; border-radius: 4px; margin-top: 4px; }
+    .actions { display: flex; gap: 4px; flex-wrap: nowrap; }
+    .actions button { padding: 4px 8px; font-size: 12px; }
+    .pager { display: flex; gap: 10px; align-items: center; margin-top: 12px; font-size: 13px; }
+    .label-input { width: 210px; }
+    .note-input { width: 160px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row between">
+      <div>
+        <h1>FoodLence OCR Phrase Batch Reviewer</h1>
+        <div class="sub">Review deduplicated OCR phrases in batches, then export <code>ocr_phrase_review_queue.csv</code> and run <code>apply_phrase_reviews.py</code>.</div>
+      </div>
+      <div class="row">
+        <label class="sub">Reviewer: <input id="reviewerInput" value="rashmika" style="width:120px" /></label>
+        <button id="exportBtn" class="btn-primary" disabled>Export Reviewed Queue CSV</button>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="tierFilter">
+        <option value="ALL">All tiers</option>
+        <option value="exact_db">exact_db</option>
+        <option value="e_ins_code">e_ins_code</option>
+        <option value="fuzzy_suggestion">fuzzy_suggestion</option>
+        <option value="proposed_only">proposed_only</option>
+        <option value="unmatched">unmatched</option>
+        <option value="functional_header">functional_header</option>
+        <option value="rejected_noise">rejected_noise</option>
+        <option value="ambiguous">ambiguous</option>
+      </select>
+      <select id="stateFilter">
+        <option value="PENDING">Unreviewed only</option>
+        <option value="ALL">All statuses</option>
+        <option value="reviewed">Approved (reviewed)</option>
+        <option value="ambiguous">Marked ambiguous</option>
+        <option value="rejected">Marked rejected</option>
+      </select>
+      <input id="searchInput" placeholder="Search phrase or suggested slug..." style="width:220px" />
+      <button id="approvePageBtn" class="btn-green" disabled>Approve All Suggested on Page</button>
+      <button id="rejectPageBtn" class="btn-red" disabled>Reject All on Page</button>
+    </div>
+    <div class="stats" id="statsBar">Load <code>entities.csv</code> and <code>ocr_phrase_review_queue.csv</code> below to start.</div>
+  </header>
+
+  <main>
+    <div class="loader-box">
+      <div class="row">
+        <label>1. Seed Entities (<code>ml/data/entities.csv</code>): <input type="file" id="entitiesFile" accept=".csv" /></label>
+        <label>2. Review Queue (<code>ml/data/annotated/ocr_phrase_review_queue.csv</code>): <input type="file" id="queueFile" accept=".csv" /></label>
+        <button id="autoLoadBtn">Auto-load (if served via HTTP)</button>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Count</th>
+          <th>Tier / Flag</th>
+          <th>OCR Phrase &amp; Sample Context</th>
+          <th>Suggested</th>
+          <th>Approved Slug (Seeded Only)</th>
+          <th>Type</th>
+          <th>Decision</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+
+    <div class="pager" id="pager" style="display:none">
+      <button id="prevBtn">Prev</button>
+      <span id="pageInfo"></span>
+      <button id="nextBtn">Next</button>
+      <select id="pageSizeSel">
+        <option value="50" selected>50 / page</option>
+        <option value="100">100 / page</option>
+        <option value="200">200 / page</option>
+      </select>
+    </div>
+  </main>
+
+  <datalist id="slugOptions"></datalist>
+
+  <script>
+    let entitiesBySlug = new Map();
+    let queueRows = [];
+    let queueHeaders = [];
+    let filteredIndices = [];
+    let currentPage = 0;
+
+    function parseCSV(text) {
+      if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+      const rows = [];
+      let row = [], val = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (c === '"' && next === '"') { val += '"'; i++; }
+          else if (c === '"') inQuotes = false;
+          else val += c;
+        } else {
+          if (c === '"') inQuotes = true;
+          else if (c === ',') { row.push(val); val = ""; }
+          else if (c === '\r' && next === '\n') { row.push(val); rows.push(row); row = []; val = ""; i++; }
+          else if (c === '\n' || c === '\r') { row.push(val); rows.push(row); row = []; val = ""; }
+          else val += c;
+        }
+      }
+      if (val.length || row.length) { row.push(val); rows.push(row); }
+      const headers = rows.shift() || [];
+      return {
+        headers,
+        records: rows.filter(r => r.length > 1 || (r.length === 1 && r[0] !== "")).map(r => {
+          const obj = {};
+          headers.forEach((h, idx) => obj[h] = r[idx] ?? "");
+          return obj;
+        })
+      };
+    }
+
+    function toCSV(headers, records) {
+      const esc = v => {
+        const s = String(v ?? "");
+        return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      };
+      return [headers.map(esc).join(","), ...records.map(r => headers.map(h => esc(r[h])).join(","))].join("\r\n") + "\r\n";
+    }
+
+    function loadEntitiesText(text) {
+      const { records } = parseCSV(text);
+      entitiesBySlug.clear();
+      const dl = document.getElementById("slugOptions");
+      dl.innerHTML = "";
+      for (const r of records) {
+        if ((r.in_db_seed || "").toLowerCase() !== "true") continue;
+        entitiesBySlug.set(r.slug, r);
+        const opt = document.createElement("option");
+        opt.value = r.slug;
+        opt.textContent = `${r.canonical_name} (${r.entity_type}${r.e_number ? ", " + r.e_number : ""})`;
+        dl.appendChild(opt);
+      }
+      render();
+    }
+
+    function loadQueueText(text) {
+      const parsed = parseCSV(text);
+      queueHeaders = parsed.headers;
+      queueRows = parsed.records;
+      currentPage = 0;
+      document.getElementById("exportBtn").disabled = false;
+      document.getElementById("approvePageBtn").disabled = false;
+      document.getElementById("rejectPageBtn").disabled = false;
+      document.getElementById("pager").style.display = "flex";
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const tier = document.getElementById("tierFilter").value;
+      const state = document.getElementById("stateFilter").value;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      filteredIndices = [];
+      for (let i = 0; i < queueRows.length; i++) {
+        const r = queueRows[i];
+        if (tier !== "ALL" && r.match_tier !== tier) continue;
+        const st = (r.approved_status || "").trim();
+        if (state === "PENDING" && st !== "") continue;
+        if (state !== "ALL" && state !== "PENDING" && st !== state) continue;
+        if (q && !(r.sample_text + " " + r.suggested_label + " " + r.approved_label + " " + r.proposed_slug).toLowerCase().includes(q)) continue;
+        filteredIndices.push(i);
+      }
+      currentPage = 0;
+      render();
+    }
+
+    function setDecision(idx, status, labelOverride = null) {
+      const r = queueRows[idx];
+      const reviewer = document.getElementById("reviewerInput").value.trim() || "rashmika";
+      if (status === "reviewed") {
+        const lbl = (labelOverride !== null ? labelOverride : (r.approved_label || r.suggested_label)).trim();
+        if (!lbl || (entitiesBySlug.size && !entitiesBySlug.has(lbl))) return false;
+        r.approved_label = lbl;
+        const ent = entitiesBySlug.get(lbl);
+        r.approved_entity_type = ent ? ent.entity_type : (r.approved_entity_type || r.suggested_entity_type || "ingredient");
+        r.approved_status = "reviewed";
+        r.reviewer = reviewer;
+        if (!r.rationale) r.rationale = `Batch UI reviewed (${r.match_tier || "manual"}) -> ${lbl}`;
+      } else {
+        r.approved_label = "";
+        r.approved_entity_type = "unknown";
+        r.approved_status = status;
+        r.reviewer = reviewer;
+        if (!r.rationale) r.rationale = `Batch UI marked ${status}`;
+      }
+      return true;
+    }
+
+    function updateStats() {
+      if (!queueRows.length) return;
+      let totalMentions = 0, reviewedPhrases = 0, reviewedMentions = 0, rejectedPhrases = 0, ambiguousPhrases = 0;
+      for (const r of queueRows) {
+        const cnt = parseInt(r.occurrence_count || "0", 10) || 0;
+        totalMentions += cnt;
+        if (r.approved_status === "reviewed") { reviewedPhrases++; reviewedMentions += cnt; }
+        else if (r.approved_status === "rejected") { rejectedPhrases++; reviewedMentions += cnt; }
+        else if (r.approved_status === "ambiguous") { ambiguousPhrases++; reviewedMentions += cnt; }
+      }
+      document.getElementById("statsBar").innerHTML = `
+        <span>Seed entities loaded: <strong>${entitiesBySlug.size}</strong></span>
+        <span>Queue phrases: <strong>${queueRows.length.toLocaleString()}</strong> (showing <strong>${filteredIndices.length.toLocaleString()}</strong>)</span>
+        <span>Approved: <strong>${reviewedPhrases.toLocaleString()}</strong></span>
+        <span>Rejected: <strong>${rejectedPhrases.toLocaleString()}</strong></span>
+        <span>Ambiguous: <strong>${ambiguousPhrases.toLocaleString()}</strong></span>
+        <span>Mentions covered by decisions: <strong>${reviewedMentions.toLocaleString()} / ${totalMentions.toLocaleString()}</strong></span>
+      `;
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function render() {
+      updateStats();
+      const body = document.getElementById("tableBody");
+      body.innerHTML = "";
+      const pageSize = parseInt(document.getElementById("pageSizeSel").value, 10) || 50;
+      const totalPages = Math.max(1, Math.ceil(filteredIndices.length / pageSize));
+      currentPage = Math.min(currentPage, totalPages - 1);
+      const start = currentPage * pageSize;
+      const slice = filteredIndices.slice(start, start + pageSize);
+      document.getElementById("pageInfo").textContent = `Page ${currentPage + 1} / ${totalPages} (${filteredIndices.length} matching phrases)`;
+
+      for (const idx of slice) {
+        const r = queueRows[idx];
+        const tr = document.createElement("tr");
+        if (r.approved_status) tr.className = "status-" + r.approved_status;
+        const activeLabel = r.approved_label || r.suggested_label || "";
+        const activeType = r.approved_entity_type || r.suggested_entity_type || "unknown";
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(r.occurrence_count)}</strong></td>
+          <td>
+            <span class="badge tier-${escapeHtml(r.match_tier)}">${escapeHtml(r.match_tier)}</span>
+            ${r.is_precautionary === "true" ? '<div class="badge" style="color:#f87171;margin-top:4px">PRECAUTION</div>' : ""}
+          </td>
+          <td>
+            <div><strong>${escapeHtml(r.sample_text)}</strong></div>
+            ${r.proposed_slug ? `<div class="sub">Proposed gap: <code>${escapeHtml(r.proposed_slug)}</code></div>` : ""}
+            <details><summary class="sub" style="cursor:pointer">Sample OCR</summary><div class="ocr-preview">${escapeHtml((r.example_raw_ocr || "").slice(0, 350))}</div></details>
+          </td>
+          <td>
+            <div><code>${escapeHtml(r.suggested_label || "-")}</code></div>
+            <div class="sub">${escapeHtml(r.similarity_score ? "score " + r.similarity_score : "")}</div>
+          </td>
+          <td><input class="label-input" list="slugOptions" value="${escapeHtml(activeLabel)}" data-idx="${idx}" /></td>
+          <td>
+            <select class="type-sel" data-idx="${idx}">
+              <option value="ingredient" ${activeType === "ingredient" ? "selected" : ""}>ingredient</option>
+              <option value="additive" ${activeType === "additive" ? "selected" : ""}>additive</option>
+              <option value="unknown" ${activeType === "unknown" ? "selected" : ""}>unknown</option>
+            </select>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn-green act-ok" data-idx="${idx}" title="Approve">✓</button>
+              <button class="btn-amber act-amb" data-idx="${idx}" title="Ambiguous">?</button>
+              <button class="btn-red act-rej" data-idx="${idx}" title="Reject">✕</button>
+            </div>
+            <div class="sub">${escapeHtml(r.approved_status || "pending")}</div>
+          </td>
+          <td><input class="note-input" value="${escapeHtml(r.notes || "")}" data-idx="${idx}" /></td>
+        `;
+        body.appendChild(tr);
+      }
+
+      body.querySelectorAll(".label-input").forEach(inp => {
+        inp.addEventListener("change", e => {
+          const i = +e.target.dataset.idx;
+          queueRows[i].approved_label = e.target.value.trim();
+          const ent = entitiesBySlug.get(queueRows[i].approved_label);
+          if (ent) queueRows[i].approved_entity_type = ent.entity_type;
+          render();
+        });
+      });
+      body.querySelectorAll(".type-sel").forEach(sel => {
+        sel.addEventListener("change", e => { queueRows[+e.target.dataset.idx].approved_entity_type = e.target.value; });
+      });
+      body.querySelectorAll(".note-input").forEach(inp => {
+        inp.addEventListener("change", e => { queueRows[+e.target.dataset.idx].notes = e.target.value; });
+      });
+      body.querySelectorAll(".act-ok").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const i = +e.target.dataset.idx;
+          const inp = e.target.closest("tr").querySelector(".label-input");
+          if (!setDecision(i, "reviewed", inp.value.trim())) {
+            alert("Select a valid seeded slug from entities.csv before approving.");
+            return;
+          }
+          render();
+        });
+      });
+      body.querySelectorAll(".act-amb").forEach(btn => {
+        btn.addEventListener("click", e => { setDecision(+e.target.dataset.idx, "ambiguous"); render(); });
+      });
+      body.querySelectorAll(".act-rej").forEach(btn => {
+        btn.addEventListener("click", e => { setDecision(+e.target.dataset.idx, "rejected"); render(); });
+      });
+    }
+
+    document.getElementById("entitiesFile").addEventListener("change", e => {
+      if (e.target.files[0]) e.target.files[0].text().then(loadEntitiesText);
+    });
+    document.getElementById("queueFile").addEventListener("change", e => {
+      if (e.target.files[0]) e.target.files[0].text().then(loadQueueText);
+    });
+    async function autoLoadFromServer(silent = false) {
+      try {
+        const [entRes, qRes] = await Promise.all([fetch("./entities.csv"), fetch("./annotated/ocr_phrase_review_queue.csv")]);
+        if (!entRes.ok || !qRes.ok) throw new Error("Serve ml/data via HTTP (python -m http.server) or use the file pickers.");
+        loadEntitiesText(await entRes.text());
+        loadQueueText(await qRes.text());
+      } catch (err) {
+        if (!silent) alert(err.message);
+      }
+    }
+    document.getElementById("autoLoadBtn").addEventListener("click", () => autoLoadFromServer(false));
+    if (window.location.protocol.startsWith("http")) {
+      window.addEventListener("DOMContentLoaded", () => autoLoadFromServer(true));
+    }
+    document.getElementById("approvePageBtn").addEventListener("click", () => {
+      const pageSize = parseInt(document.getElementById("pageSizeSel").value, 10) || 50;
+      const slice = filteredIndices.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+      let count = 0;
+      for (const idx of slice) {
+        if (setDecision(idx, "reviewed")) count++;
+      }
+      applyFilters();
+      alert(`Approved ${count} suggested phrases on this page.`);
+    });
+    document.getElementById("rejectPageBtn").addEventListener("click", () => {
+      const pageSize = parseInt(document.getElementById("pageSizeSel").value, 10) || 50;
+      const slice = filteredIndices.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+      for (const idx of slice) setDecision(idx, "rejected");
+      applyFilters();
+    });
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([toCSV(queueHeaders, queueRows)], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ocr_phrase_review_queue.csv";
+      a.click();
+    });
+    document.getElementById("tierFilter").addEventListener("change", applyFilters);
+    document.getElementById("stateFilter").addEventListener("change", applyFilters);
+    document.getElementById("searchInput").addEventListener("input", applyFilters);
+    document.getElementById("pageSizeSel").addEventListener("change", render);
+    document.getElementById("prevBtn").addEventListener("click", () => { if (currentPage > 0) { currentPage--; render(); } });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const pageSize = parseInt(document.getElementById("pageSizeSel").value, 10) || 50;
+      if ((currentPage + 1) * pageSize < filteredIndices.length) { currentPage++; render(); }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+sample_id,source_id,text,label,fl_class_id,entity_type,is_precautionary,annotation_status,annotator,notes,rationale
+synthetic_FL-068_05,synthetic_FL-068_05,caseln,casein,FL-068,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of casein,OCR variant mapped to FL-068 via reviewer
+synthetic_FL-078_11,synthetic_FL-078_11,egg wh1te powder,dried_egg_white,FL-078,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of egg white powder,OCR variant mapped to FL-078 via reviewer
+synthetic_FL-039_07,synthetic_FL-039_07,(qconut sugar,coconut_sugar,FL-039,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of coconut sugar,OCR variant mapped to FL-039 via reviewer
+synthetic_FL-077_03,synthetic_FL-077_03,egg powder,egg_powder,FL-077,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of egg powder,OCR variant mapped to FL-077 via reviewer
+synthetic_FL-045_16,synthetic_FL-045_16,coconu7 oii,coconut_oil,FL-045,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of coconut oil,OCR variant mapped to FL-045 via reviewer
+synthetic_FL-047_12,synthetic_FL-047_12,soybean qil,soybean_oil,FL-047,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of soybean oil,OCR variant mapped to FL-047 via reviewer
+synthetic_FL-131_11,synthetic_FL-131_11,carrot powder,carrot_powder,FL-131,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of carrot powder,OCR variant mapped to FL-131 via reviewer
+synthetic_FL-066_05,synthetic_FL-066_05,whey pro73in cqn(entrate,whey_protein_concentrate,FL-066,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of whey protein concentrate,OCR variant mapped to FL-066 via reviewer
+synthetic_FL-098_11,synthetic_FL-098_11,oat protein,oat_protein,FL-098,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of oat protein,OCR variant mapped to FL-098 via reviewer
+synthetic_FL-083_06,synthetic_FL-083_06,t3xtured soy qrotein,textured_vegetable_protein,FL-083,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of textured soy protein,OCR variant mapped to FL-083 via reviewer
+synthetic_FL-144_07,synthetic_FL-144_07,a(etica(id,acetic_acid,FL-144,additive,false,reviewed,reviewer_2,OCR-noisy variant of acetic acid,OCR variant mapped to FL-144 via reviewer
+synthetic_FL-120_14,synthetic_FL-120_14,rqs3mary,rosemary,FL-120,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of rosemary,OCR variant mapped to FL-120 via reviewer
+synthetic_FL-011_09,synthetic_FL-011_09,coconut flour,coconut_flour,FL-011,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of coconut flour,OCR variant mapped to FL-011 via reviewer
+synthetic_FL-064_08,synthetic_FL-064_08,whol3 mi1k p0wder,whole_milk_powder,FL-064,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of whole milk powder,OCR variant mapped to FL-064 via reviewer
+synthetic_FL-012_08,synthetic_FL-012_08,tapioca starch,tapioca_starch,FL-012,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of tapioca starch,OCR variant mapped to FL-012 via reviewer
+manual_FL-094_02,manual_FL-094_02,hemp protein,hemp_protein,FL-094,ingredient,false,reviewed,reviewer_3,Clean reference annotation for hemp protein,Exact canonical match to FL-094
+manual_FL-178_00,manual_FL-178_00,riboflavin,riboflavin,FL-178,additive,false,reviewed,reviewer_1,Clean reference annotation for riboflavin,Exact canonical match to FL-178
+synthetic_FL-104_14,synthetic_FL-104_14,whit3 pepper,black_pepper,FL-104,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of white pepper,OCR variant mapped to FL-104 via reviewer
+synthetic_FL-087_15,synthetic_FL-087_15,vl7@l wheat 6luten,vital_wheat_gluten,FL-087,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of vital wheat gluten,OCR variant mapped to FL-087 via reviewer
+synthetic_FL-030_14,synthetic_FL-030_14,la(70s3,lactose,FL-030,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of lactose,OCR variant mapped to FL-030 via reviewer
+synthetic_FL-082_04,synthetic_FL-082_04,soy protein concen7rate,soy_protein_concentrate,FL-082,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of soy protein concentrate,OCR variant mapped to FL-082 via reviewer
+manual_FL-073_00,manual_FL-073_00,mozzarella cheese,mozzarella_cheese,FL-073,ingredient,false,reviewed,reviewer_1,Clean reference annotation for mozzarella cheese,Exact canonical match to FL-073
+synthetic_FL-132_03,synthetic_FL-132_03,bee7roo7 powder,beetroot_powder,FL-132,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of beetroot powder,OCR variant mapped to FL-132 via reviewer
+synthetic_FL-140_05,synthetic_FL-140_05,de5lccatedcoconut,desiccated_coconut,FL-140,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of desiccated coconut,OCR variant mapped to FL-140 via reviewer
+synthetic_FL-144_16,synthetic_FL-144_16,ac37i( acid,acetic_acid,FL-144,additive,false,reviewed,reviewer_2,OCR-noisy variant of acetic acid,OCR variant mapped to FL-144 via reviewer
+synthetic_FL-092_16,synthetic_FL-092_16,sunflqwer 9ro7ein,sunflower_protein,FL-092,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of sunflower protein,OCR variant mapped to FL-092 via reviewer
+manual_FL-166_01,manual_FL-166_01,potassium citrate,potassium_citrate,FL-166,additive,false,reviewed,reviewer_2,Clean reference annotation for potassium citrate,Exact canonical match to FL-166
+synthetic_FL-179_03,synthetic_FL-179_03,toc0pherql,tocopherol,FL-179,additive,false,reviewed,reviewer_1,OCR-noisy variant of tocopherol,OCR variant mapped to FL-179 via reviewer
+synthetic_FL-094_05,synthetic_FL-094_05,hemp protein,hemp_protein,FL-094,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of hemp protein,OCR variant mapped to FL-094 via reviewer
+synthetic_FL-066_09,synthetic_FL-066_09,whey prqteln conc3n7rate,whey_protein_concentrate,FL-066,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of whey protein concentrate,OCR variant mapped to FL-066 via reviewer
+synthetic_FL-082_08,synthetic_FL-082_08,soy pr0tein con(entra7e,soy_protein_concentrate,FL-082,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of soy protein concentrate,OCR variant mapped to FL-082 via reviewer
+synthetic_FL-100_08,synthetic_FL-100_08,ses4me 9rote1n,sesame_protein,FL-100,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of sesame protein,OCR variant mapped to FL-100 via reviewer
+manual_FL-063_01,manual_FL-063_01,skimmed milk powder,skim_milk_powder,FL-063,ingredient,false,reviewed,reviewer_2,Clean reference annotation for skimmed milk powder,Exact canonical match to FL-063
+synthetic_FL-097_16,synthetic_FL-097_16,po74to protein,potato_protein,FL-097,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of potato protein,OCR variant mapped to FL-097 via reviewer
+synthetic_FL-026_06,synthetic_FL-026_06,giuco5e syrup,glucose_syrup,FL-026,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of glucose syrup,OCR variant mapped to FL-026 via reviewer
+synthetic_FL-119_07,synthetic_FL-119_07,7hyme,thyme,FL-119,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of thyme,OCR variant mapped to FL-119 via reviewer
+synthetic_FL-005_08,synthetic_FL-005_08,qat flour,rice_flour,FL-005,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of oat flour,OCR variant mapped to FL-005 via reviewer
+synthetic_FL-035_03,synthetic_FL-035_03,inver7 sugar syrup,invert_sugar_syrup,FL-035,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of invert sugar syrup,OCR variant mapped to FL-035 via reviewer
+synthetic_FL-047_14,synthetic_FL-047_14,soyb3ano1l,soybean_oil,FL-047,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of soybean oil,OCR variant mapped to FL-047 via reviewer
+synthetic_FL-058_09,synthetic_FL-058_09,but7er,butter,FL-058,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of butter,OCR variant mapped to FL-058 via reviewer
+synthetic_FL-039_13,synthetic_FL-039_13,(oconut sugar,coconut_sugar,FL-039,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of coconut sugar,OCR variant mapped to FL-039 via reviewer
+manual_FL-137_01,manual_FL-137_01,potato flakes,potato_flakes,FL-137,ingredient,false,reviewed,reviewer_2,Clean reference annotation for potato flakes,Exact canonical match to FL-137
+synthetic_FL-034_09,synthetic_FL-034_09,mol@sses,molasses,FL-034,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of molasses,OCR variant mapped to FL-034 via reviewer
+synthetic_FL-001_06,synthetic_FL-001_06,wheat flour,wheat_flour,FL-001,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of wheat flour,OCR variant mapped to FL-001 via reviewer
+synthetic_FL-055_06,synthetic_FL-055_06,safflower oil,safflower_oil,FL-055,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of safflower oil,OCR variant mapped to FL-055 via reviewer
+synthetic_FL-167_05,synthetic_FL-167_05,sodium lactate,sodium_lactate,FL-167,additive,false,reviewed,reviewer_3,OCR-noisy variant of sodium lactate,OCR variant mapped to FL-167 via reviewer
+synthetic_FL-057_07,synthetic_FL-057_07,cocoa butter,cocoa_butter,FL-057,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of cocoa butter,OCR variant mapped to FL-057 via reviewer
+synthetic_FL-073_11,synthetic_FL-073_11,mozzarella cheese,mozzarella_cheese,FL-073,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of mozzarella cheese,OCR variant mapped to FL-073 via reviewer
+synthetic_FL-170_04,synthetic_FL-170_04,xylitol,xylitol,FL-170,additive,false,reviewed,reviewer_2,OCR-noisy variant of xylitol,OCR variant mapped to FL-170 via reviewer
+synthetic_FL-072_11,synthetic_FL-072_11,(h3ddar cheese,cheddar_cheese,FL-072,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of cheddar cheese,OCR variant mapped to FL-072 via reviewer
+synthetic_FL-112_14,synthetic_FL-112_14,0nion powder,onion,FL-112,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of onion powder,OCR variant mapped to FL-112 via reviewer
+manual_FL-023_02,manual_FL-023_02,brown sugar,brown_sugar,FL-023,ingredient,false,reviewed,reviewer_3,Clean reference annotation for brown sugar,Exact canonical match to FL-023
+synthetic_FL-080_07,synthetic_FL-080_07,liquid egg,whole_egg,FL-080,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of liquid egg,OCR variant mapped to FL-080 via reviewer
+synthetic_FL-062_04,synthetic_FL-062_04,mi1k powder,milk_powder,FL-062,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of milk powder,OCR variant mapped to FL-062 via reviewer
+synthetic_FL-176_08,synthetic_FL-176_08,s1licon di0xide,silicon_dioxide,FL-176,additive,false,reviewed,reviewer_3,OCR-noisy variant of silicon dioxide,OCR variant mapped to FL-176 via reviewer
+synthetic_FL-146_04,synthetic_FL-146_04,tartaricacld,tartaric_acid,FL-146,additive,false,reviewed,reviewer_2,OCR-noisy variant of tartaric acid,OCR variant mapped to FL-146 via reviewer
+synthetic_FL-045_14,synthetic_FL-045_14,co(onut qil,coconut_oil,FL-045,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of coconut oil,OCR variant mapped to FL-045 via reviewer
+synthetic_FL-085_12,synthetic_FL-085_12,r1ce protein,rice_protein,FL-085,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of rice protein,OCR variant mapped to FL-085 via reviewer
+synthetic_FL-038_12,synthetic_FL-038_12,d@tesyrup,date_syrup,FL-038,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of date syrup,OCR variant mapped to FL-038 via reviewer
+synthetic_FL-179_11,synthetic_FL-179_11,tqcopherol,tocopherol,FL-179,additive,false,reviewed,reviewer_3,OCR-noisy variant of tocopherol,OCR variant mapped to FL-179 via reviewer
+synthetic_FL-132_15,synthetic_FL-132_15,bee7root powder,beetroot_powder,FL-132,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of beetroot powder,OCR variant mapped to FL-132 via reviewer
+synthetic_FL-146_09,synthetic_FL-146_09,tartaric a(id,tartaric_acid,FL-146,additive,false,reviewed,reviewer_1,OCR-noisy variant of tartaric acid,OCR variant mapped to FL-146 via reviewer
+synthetic_FL-073_08,synthetic_FL-073_08,mozzare1ia chee5e,mozzarella_cheese,FL-073,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of mozzarella cheese,OCR variant mapped to FL-073 via reviewer
+synthetic_FL-178_05,synthetic_FL-178_05,rib0flavin,riboflavin,FL-178,additive,false,reviewed,reviewer_3,OCR-noisy variant of riboflavin,OCR variant mapped to FL-178 via reviewer
+synthetic_FL-055_10,synthetic_FL-055_10,saffiqwer oil,safflower_oil,FL-055,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of safflower oil,OCR variant mapped to FL-055 via reviewer
+synthetic_FL-170_06,synthetic_FL-170_06,xylito1,xylitol,FL-170,additive,false,reviewed,reviewer_1,OCR-noisy variant of xylitol,OCR variant mapped to FL-170 via reviewer
+synthetic_FL-003_14,synthetic_FL-003_14,rlc3 flour,rice_flour,FL-003,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of rice flour,OCR variant mapped to FL-003 via reviewer
+synthetic_FL-158_04,synthetic_FL-158_04,carrage3nan,carrageenan,FL-158,additive,false,reviewed,reviewer_2,OCR-noisy variant of carrageenan,OCR variant mapped to FL-158 via reviewer
+synthetic_FL-153_12,synthetic_FL-153_12,monosodium glu7amat3,monosodium_glutamate,FL-153,additive,false,reviewed,reviewer_1,OCR-noisy variant of monosodium glutamate,OCR variant mapped to FL-153 via reviewer
+synthetic_FL-124_05,synthetic_FL-124_05,lemon jui(e concentrat3,lemon_juice_concentrate,FL-124,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of lemon juice concentrate,OCR variant mapped to FL-124 via reviewer
+synthetic_FL-030_07,synthetic_FL-030_07,l4cto5e,lactose,FL-030,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of lactose,OCR variant mapped to FL-030 via reviewer
+synthetic_FL-174_12,synthetic_FL-174_12,acesulfame potassium,acesulfame_potassium,FL-174,additive,false,reviewed,reviewer_1,OCR-noisy variant of acesulfame potassium,OCR variant mapped to FL-174 via reviewer
+synthetic_FL-064_11,synthetic_FL-064_11,whole milk qowder,whole_milk_powder,FL-064,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of whole milk powder,OCR variant mapped to FL-064 via reviewer
+manual_FL-051_02,manual_FL-051_02,sesame oil,sesame_oil,FL-051,ingredient,false,reviewed,reviewer_3,Clean reference annotation for sesame oil,Exact canonical match to FL-051
+synthetic_FL-022_15,synthetic_FL-022_15,sugar,cane_sugar,FL-022,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of sugar,OCR variant mapped to FL-022 via reviewer
+synthetic_FL-100_10,synthetic_FL-100_10,sesame protein,sesame_protein,FL-100,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of sesame protein,OCR variant mapped to FL-100 via reviewer
+synthetic_FL-137_06,synthetic_FL-137_06,9otatoflakes,potato_flakes,FL-137,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of potato flakes,OCR variant mapped to FL-137 via reviewer
+synthetic_FL-162_12,synthetic_FL-162_12,sodiumcarbonate,sodium_carbonate,FL-162,additive,false,reviewed,reviewer_1,OCR-noisy variant of sodium carbonate,OCR variant mapped to FL-162 via reviewer
+synthetic_FL-156_12,synthetic_FL-156_12,l0cust bean gum,locust_bean_gum,FL-156,additive,false,reviewed,reviewer_1,OCR-noisy variant of locust bean gum,OCR variant mapped to FL-156 via reviewer
+synthetic_FL-032_16,synthetic_FL-032_16,m4p1e5yrup,maple_syrup,FL-032,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of maple syrup,OCR variant mapped to FL-032 via reviewer
+synthetic_FL-030_05,synthetic_FL-030_05,lactose,lactose,FL-030,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of lactose,OCR variant mapped to FL-030 via reviewer
+synthetic_FL-103_04,synthetic_FL-103_04,black q3pper,black_pepper,FL-103,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of black pepper,OCR variant mapped to FL-103 via reviewer
+synthetic_FL-010_11,synthetic_FL-010_11,alm0nd flour,almond_flour,FL-010,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of almond flour,OCR variant mapped to FL-010 via reviewer
+synthetic_FL-049_12,synthetic_FL-049_12,r4p3seed oil,canola_oil,FL-049,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of rapeseed oil,OCR variant mapped to FL-049 via reviewer
+synthetic_FL-100_09,synthetic_FL-100_09,sesame prq73in,sesame_protein,FL-100,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of sesame protein,OCR variant mapped to FL-100 via reviewer
+synthetic_FL-131_10,synthetic_FL-131_10,carrot powder,carrot_powder,FL-131,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of carrot powder,OCR variant mapped to FL-131 via reviewer
+synthetic_FL-015_05,synthetic_FL-015_05,modifled corn starch,corn_starch,FL-015,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of modified corn starch,OCR variant mapped to FL-015 via reviewer
+manual_FL-105_01,manual_FL-105_01,paprika,paprika,FL-105,ingredient,false,reviewed,reviewer_2,Clean reference annotation for paprika,Exact canonical match to FL-105
+manual_FL-016_01,manual_FL-016_01,wheat starch,wheat_starch,FL-016,ingredient,false,reviewed,reviewer_2,Clean reference annotation for wheat starch,Exact canonical match to FL-016
+synthetic_FL-044_10,synthetic_FL-044_10,palm kern3l oil,palm_oil,FL-044,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of palm kernel oil,OCR variant mapped to FL-044 via reviewer
+synthetic_FL-070_11,synthetic_FL-070_11,buttermilk powder,buttermilk,FL-070,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of buttermilk powder,OCR variant mapped to FL-070 via reviewer
+manual_FL-175_02,manual_FL-175_02,steviol glycosides,steviol_glycosides,FL-175,additive,false,reviewed,reviewer_3,Clean reference annotation for steviol glycosides,Exact canonical match to FL-175
+synthetic_FL-008_04,synthetic_FL-008_04,buckwheat flour,almond_flour,FL-008,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of buckwheat flour,OCR variant mapped to FL-008 via reviewer
+synthetic_FL-176_11,synthetic_FL-176_11,silic0n dioxide,silicon_dioxide,FL-176,additive,false,reviewed,reviewer_3,OCR-noisy variant of silicon dioxide,OCR variant mapped to FL-176 via reviewer
+synthetic_FL-093_11,synthetic_FL-093_11,pumpkln 5eed protein,pumpkin_seed_protein,FL-093,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of pumpkin seed protein,OCR variant mapped to FL-093 via reviewer
+synthetic_FL-031_14,synthetic_FL-031_14,honey,honey,FL-031,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of honey,OCR variant mapped to FL-031 via reviewer
+synthetic_FL-131_14,synthetic_FL-131_14,carro7 powder,carrot_powder,FL-131,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of carrot powder,OCR variant mapped to FL-131 via reviewer
+synthetic_FL-165_08,synthetic_FL-165_08,sodiumcitr@te,sodium_citrate,FL-165,additive,false,reviewed,reviewer_3,OCR-noisy variant of sodium citrate,OCR variant mapped to FL-165 via reviewer
+synthetic_FL-044_08,synthetic_FL-044_08,palm kerneloil,palm_oil,FL-044,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of palm kernel oil,OCR variant mapped to FL-044 via reviewer
+synthetic_FL-141_04,synthetic_FL-141_04,citri( acid,citric_acid_anhydrous,FL-141,additive,false,reviewed,reviewer_2,OCR-noisy variant of citric acid,OCR variant mapped to FL-141 via reviewer
+synthetic_FL-020_16,synthetic_FL-020_16,wheatbran,wheat_bran,FL-020,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of wheat bran,OCR variant mapped to FL-020 via reviewer
+manual_FL-070_02,manual_FL-070_02,buttermilk powder,buttermilk,FL-070,ingredient,false,reviewed,reviewer_3,Clean reference annotation for buttermilk powder,Exact canonical match to FL-070
+synthetic_FL-153_14,synthetic_FL-153_14,monosodium glutamate,monosodium_glutamate,FL-153,additive,false,reviewed,reviewer_3,OCR-noisy variant of monosodium glutamate,OCR variant mapped to FL-153 via reviewer
+synthetic_FL-127_03,synthetic_FL-127_03,b@nana 9uree,banana_puree,FL-127,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of banana puree,OCR variant mapped to FL-127 via reviewer
+synthetic_FL-013_16,synthetic_FL-013_16,corn starch,corn_starch,FL-013,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of corn starch,OCR variant mapped to FL-013 via reviewer
+synthetic_FL-169_06,synthetic_FL-169_06,sor8ito1,sorbitol,FL-169,additive,false,reviewed,reviewer_1,OCR-noisy variant of sorbitol,OCR variant mapped to FL-169 via reviewer
+synthetic_FL-033_12,synthetic_FL-033_12,@gave 5yrup,agave_syrup,FL-033,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of agave syrup,OCR variant mapped to FL-033 via reviewer
+synthetic_FL-078_09,synthetic_FL-078_09,eg6 white powder,dried_egg_white,FL-078,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of egg white powder,OCR variant mapped to FL-078 via reviewer
+manual_FL-063_00,manual_FL-063_00,skimmed milk powder,skim_milk_powder,FL-063,ingredient,false,reviewed,reviewer_1,Clean reference annotation for skimmed milk powder,Exact canonical match to FL-063
+manual_FL-075_02,manual_FL-075_02,milk solids,milk_solids,FL-075,ingredient,false,reviewed,reviewer_3,Clean reference annotation for milk solids,Exact canonical match to FL-075
+synthetic_FL-174_16,synthetic_FL-174_16,@cesulf@me 9otassium,acesulfame_potassium,FL-174,additive,false,reviewed,reviewer_2,OCR-noisy variant of acesulfame potassium,OCR variant mapped to FL-174 via reviewer
+synthetic_FL-172_14,synthetic_FL-172_14,sucralose,sucralose,FL-172,additive,false,reviewed,reviewer_3,OCR-noisy variant of sucralose,OCR variant mapped to FL-172 via reviewer
+synthetic_FL-072_03,synthetic_FL-072_03,cheddar ch3ese,cheddar_cheese,FL-072,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of cheddar cheese,OCR variant mapped to FL-072 via reviewer
+synthetic_FL-135_03,synthetic_FL-135_03,onion flakes,onion_flakes,FL-135,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of onion flakes,OCR variant mapped to FL-135 via reviewer
+synthetic_FL-100_03,synthetic_FL-100_03,sesame protein,sesame_protein,FL-100,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of sesame protein,OCR variant mapped to FL-100 via reviewer
+manual_FL-133_00,manual_FL-133_00,spinach powder,spinach_powder,FL-133,ingredient,false,reviewed,reviewer_1,Clean reference annotation for spinach powder,Exact canonical match to FL-133
+manual_FL-031_01,manual_FL-031_01,honey,honey,FL-031,ingredient,false,reviewed,reviewer_2,Clean reference annotation for honey,Exact canonical match to FL-031
+synthetic_FL-040_13,synthetic_FL-040_13,maltextra(t,malt_extract,FL-040,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of malt extract,OCR variant mapped to FL-040 via reviewer
+synthetic_FL-080_12,synthetic_FL-080_12,liquid egg,whole_egg,FL-080,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of liquid egg,OCR variant mapped to FL-080 via reviewer
+synthetic_FL-177_15,synthetic_FL-177_15,tltaniumdioxide,titanium_dioxide,FL-177,additive,false,reviewed,reviewer_1,OCR-noisy variant of titanium dioxide,OCR variant mapped to FL-177 via reviewer
+synthetic_FL-130_06,synthetic_FL-130_06,pine4pple juice (oncentra7e,pineapple_juice_concentrate,FL-130,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of pineapple juice concentrate,OCR variant mapped to FL-130 via reviewer
+synthetic_FL-101_08,synthetic_FL-101_08,sait,salt,FL-101,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of salt,OCR variant mapped to FL-101 via reviewer
+synthetic_FL-151_08,synthetic_FL-151_08,5odium nitrit3,sodium_nitrite,FL-151,additive,false,reviewed,reviewer_3,OCR-noisy variant of sodium nitrite,OCR variant mapped to FL-151 via reviewer
+manual_FL-154_02,manual_FL-154_02,xanthan gum,xanthan_gum,FL-154,additive,false,reviewed,reviewer_3,Clean reference annotation for xanthan gum,Exact canonical match to FL-154
+manual_FL-038_02,manual_FL-038_02,date syrup,date_syrup,FL-038,ingredient,false,reviewed,reviewer_3,Clean reference annotation for date syrup,Exact canonical match to FL-038
+synthetic_FL-168_08,synthetic_FL-168_08,calcium la(ta7e,calcium_lactate,FL-168,additive,false,reviewed,reviewer_3,OCR-noisy variant of calcium lactate,OCR variant mapped to FL-168 via reviewer
+synthetic_FL-071_10,synthetic_FL-071_10,cr3am powder,cream,FL-071,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of cream powder,OCR variant mapped to FL-071 via reviewer
+synthetic_FL-132_07,synthetic_FL-132_07,beetrootpqwder,beetroot_powder,FL-132,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of beetroot powder,OCR variant mapped to FL-132 via reviewer
+synthetic_FL-109_16,synthetic_FL-109_16,cinn4mon,cinnamon,FL-109,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of cinnamon,OCR variant mapped to FL-109 via reviewer
+synthetic_FL-180_04,synthetic_FL-180_04,6lycerol,glycerol,FL-180,additive,false,reviewed,reviewer_2,OCR-noisy variant of glycerol,OCR variant mapped to FL-180 via reviewer
+manual_FL-140_00,manual_FL-140_00,desiccated coconut,desiccated_coconut,FL-140,ingredient,false,reviewed,reviewer_1,Clean reference annotation for desiccated coconut,Exact canonical match to FL-140
+synthetic_FL-128_06,synthetic_FL-128_06,5trawberry pure3,strawberry_puree,FL-128,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of strawberry puree,OCR variant mapped to FL-128 via reviewer
+manual_FL-173_00,manual_FL-173_00,aspartame,aspartame,FL-173,additive,false,reviewed,reviewer_1,Clean reference annotation for aspartame,Exact canonical match to FL-173
+manual_FL-048_00,manual_FL-048_00,canola oil,canola_oil,FL-048,ingredient,false,reviewed,reviewer_1,Clean reference annotation for canola oil,Exact canonical match to FL-048
+synthetic_FL-161_16,synthetic_FL-161_16,calcium (arbona7e,calcium_carbonate,FL-161,additive,false,reviewed,reviewer_2,OCR-noisy variant of calcium carbonate,OCR variant mapped to FL-161 via reviewer
+synthetic_FL-094_06,synthetic_FL-094_06,hemp protein,hemp_protein,FL-094,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of hemp protein,OCR variant mapped to FL-094 via reviewer
+synthetic_FL-115_13,synthetic_FL-115_13,clove,clove,FL-115,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of clove,OCR variant mapped to FL-115 via reviewer
+ml/data/raw/images/synthetic_13.jpg,ml/data/raw/images/synthetic_13.jpg,"4 b bl3nd o of c chedd@r a and m monterey j j4ck c ch3es (culturd p p@sturized m milk, salt, enzyms, annatto c colqr l ln c cheddar c chee5e)",milk_powder,FL-062,ingredient,false,reviewed,reviewer_1,Reviewed annotation for synthetic OCR sample 13,Matched to FL-062 based on keyword overlap
+synthetic_FL-056_11,synthetic_FL-056_11,avocadq oil,avocado_oil,FL-056,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of avocado oil,OCR variant mapped to FL-056 via reviewer
+synthetic_FL-165_04,synthetic_FL-165_04,sodium (i7rate,sodium_citrate,FL-165,additive,false,reviewed,reviewer_2,OCR-noisy variant of sodium citrate,OCR variant mapped to FL-165 via reviewer
+synthetic_FL-054_08,synthetic_FL-054_08,r1ce br4n oil,rice_bran_oil,FL-054,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of rice bran oil,OCR variant mapped to FL-054 via reviewer
+synthetic_FL-059_08,synthetic_FL-059_08,gh3e,ghee,FL-059,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of ghee,OCR variant mapped to FL-059 via reviewer
+synthetic_FL-176_09,synthetic_FL-176_09,siiicon di0xid3,silicon_dioxide,FL-176,additive,false,reviewed,reviewer_1,OCR-noisy variant of silicon dioxide,OCR variant mapped to FL-176 via reviewer
+manual_FL-179_00,manual_FL-179_00,tocopherol,tocopherol,FL-179,additive,false,reviewed,reviewer_1,Clean reference annotation for tocopherol,Exact canonical match to FL-179
+manual_FL-076_00,manual_FL-076_00,condensed milk,condensed_milk,FL-076,ingredient,false,reviewed,reviewer_1,Clean reference annotation for condensed milk,Exact canonical match to FL-076
+synthetic_FL-173_06,synthetic_FL-173_06,as9artame,aspartame,FL-173,additive,false,reviewed,reviewer_1,OCR-noisy variant of aspartame,OCR variant mapped to FL-173 via reviewer
+synthetic_FL-001_05,synthetic_FL-001_05,wheat fiour,wheat_flour,FL-001,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of wheat flour,OCR variant mapped to FL-001 via reviewer
+synthetic_FL-001_07,synthetic_FL-001_07,whe4t flour,wheat_flour,FL-001,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of wheat flour,OCR variant mapped to FL-001 via reviewer
+synthetic_FL-165_14,synthetic_FL-165_14,sod1um citrate,sodium_citrate,FL-165,additive,false,reviewed,reviewer_3,OCR-noisy variant of sodium citrate,OCR variant mapped to FL-165 via reviewer
+synthetic_FL-132_11,synthetic_FL-132_11,beetroot 9qwder,beetroot_powder,FL-132,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of beetroot powder,OCR variant mapped to FL-132 via reviewer
+synthetic_FL-078_06,synthetic_FL-078_06,eg9 white powder,dried_egg_white,FL-078,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of egg white powder,OCR variant mapped to FL-078 via reviewer
+synthetic_FL-061_12,synthetic_FL-061_12,vegetable fat,palm_olein,FL-061,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of vegetable fat,OCR variant mapped to FL-061 via reviewer
+synthetic_FL-169_15,synthetic_FL-169_15,sqr8itql,sorbitol,FL-169,additive,false,reviewed,reviewer_1,OCR-noisy variant of sorbitol,OCR variant mapped to FL-169 via reviewer
+synthetic_FL-084_15,synthetic_FL-084_15,pea pro7ein,pea_protein,FL-084,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of pea protein,OCR variant mapped to FL-084 via reviewer
+synthetic_FL-152_06,synthetic_FL-152_06,sodiumnitrate,sodium_nitrate,FL-152,additive,false,reviewed,reviewer_1,OCR-noisy variant of sodium nitrate,OCR variant mapped to FL-152 via reviewer
+synthetic_FL-073_13,synthetic_FL-073_13,mozzarella chees3,mozzarella_cheese,FL-073,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of mozzarella cheese,OCR variant mapped to FL-073 via reviewer
+manual_FL-020_01,manual_FL-020_01,wheat bran,wheat_bran,FL-020,ingredient,false,reviewed,reviewer_2,Clean reference annotation for wheat bran,Exact canonical match to FL-020
+synthetic_FL-153_08,synthetic_FL-153_08,monosodiumglutam473,monosodium_glutamate,FL-153,additive,false,reviewed,reviewer_3,OCR-noisy variant of monosodium glutamate,OCR variant mapped to FL-153 via reviewer
+synthetic_FL-018_07,synthetic_FL-018_07,53m0lina,semolina,FL-018,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of semolina,OCR variant mapped to FL-018 via reviewer
+synthetic_FL-055_04,synthetic_FL-055_04,saffloweroi1,safflower_oil,FL-055,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of safflower oil,OCR variant mapped to FL-055 via reviewer
+synthetic_FL-097_10,synthetic_FL-097_10,qotato protein,potato_protein,FL-097,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of potato protein,OCR variant mapped to FL-097 via reviewer
+synthetic_FL-136_04,synthetic_FL-136_04,garlic pure3,garlic_puree,FL-136,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of garlic puree,OCR variant mapped to FL-136 via reviewer
+synthetic_FL-164_05,synthetic_FL-164_05,calcium chioride,calcium_chloride,FL-164,additive,false,reviewed,reviewer_3,OCR-noisy variant of calcium chloride,OCR variant mapped to FL-164 via reviewer
+manual_FL-042_02,manual_FL-042_02,sunflower oil,sunflower_oil,FL-042,ingredient,false,reviewed,reviewer_3,Clean reference annotation for sunflower oil,Exact canonical match to FL-042
+manual_FL-005_01,manual_FL-005_01,oat flour,rice_flour,FL-005,ingredient,false,reviewed,reviewer_2,Clean reference annotation for oat flour,Exact canonical match to FL-005
+synthetic_FL-141_11,synthetic_FL-141_11,cltric acid,citric_acid_anhydrous,FL-141,additive,false,reviewed,reviewer_3,OCR-noisy variant of citric acid,OCR variant mapped to FL-141 via reviewer
+synthetic_FL-014_15,synthetic_FL-014_15,po7atostarch,potato_starch,FL-014,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of potato starch,OCR variant mapped to FL-014 via reviewer
+synthetic_FL-067_12,synthetic_FL-067_12,milk pro7ein concentr@te,milk_protein_concentrate,FL-067,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of milk protein concentrate,OCR variant mapped to FL-067 via reviewer
+manual_FL-127_02,manual_FL-127_02,banana puree,banana_puree,FL-127,ingredient,false,reviewed,reviewer_3,Clean reference annotation for banana puree,Exact canonical match to FL-127
+synthetic_FL-152_12,synthetic_FL-152_12,sod1um nltrate,sodium_nitrate,FL-152,additive,false,reviewed,reviewer_1,OCR-noisy variant of sodium nitrate,OCR variant mapped to FL-152 via reviewer
+synthetic_FL-177_03,synthetic_FL-177_03,titanium diox1d3,titanium_dioxide,FL-177,additive,false,reviewed,reviewer_1,OCR-noisy variant of titanium dioxide,OCR variant mapped to FL-177 via reviewer
+synthetic_FL-055_12,synthetic_FL-055_12,safflower oil,safflower_oil,FL-055,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of safflower oil,OCR variant mapped to FL-055 via reviewer
+synthetic_FL-085_07,synthetic_FL-085_07,ric3 pro7ein,rice_protein,FL-085,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of rice protein,OCR variant mapped to FL-085 via reviewer
+synthetic_FL-036_13,synthetic_FL-036_13,corn syrup,high_fructose_corn_syrup,FL-036,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of corn syrup,OCR variant mapped to FL-036 via reviewer
+synthetic_FL-045_11,synthetic_FL-045_11,coconuto1l,coconut_oil,FL-045,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of coconut oil,OCR variant mapped to FL-045 via reviewer
+synthetic_FL-086_09,synthetic_FL-086_09,whea7giuten,vital_wheat_gluten,FL-086,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of wheat gluten,OCR variant mapped to FL-086 via reviewer
+synthetic_FL-180_12,synthetic_FL-180_12,glycerol,glycerol,FL-180,additive,false,reviewed,reviewer_1,OCR-noisy variant of glycerol,OCR variant mapped to FL-180 via reviewer
+synthetic_FL-007_13,synthetic_FL-007_13,rye flour,rye,FL-007,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of rye flour,OCR variant mapped to FL-007 via reviewer
+synthetic_FL-084_03,synthetic_FL-084_03,pea protein,pea_protein,FL-084,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of pea protein,OCR variant mapped to FL-084 via reviewer
+synthetic_FL-026_14,synthetic_FL-026_14,glucose 5yrup,glucose_syrup,FL-026,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of glucose syrup,OCR variant mapped to FL-026 via reviewer
+synthetic_FL-122_07,synthetic_FL-122_07,toma7o powder,tomato_paste,FL-122,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of tomato powder,OCR variant mapped to FL-122 via reviewer
+synthetic_FL-108_11,synthetic_FL-108_11,corlander,coriander,FL-108,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of coriander,OCR variant mapped to FL-108 via reviewer
+synthetic_FL-180_11,synthetic_FL-180_11,gly(3rol,glycerol,FL-180,additive,false,reviewed,reviewer_3,OCR-noisy variant of glycerol,OCR variant mapped to FL-180 via reviewer
+manual_FL-150_00,manual_FL-150_00,calcium propionate,calcium_propionate,FL-150,additive,false,reviewed,reviewer_1,Clean reference annotation for calcium propionate,Exact canonical match to FL-150
+synthetic_FL-141_07,synthetic_FL-141_07,citri( acld,citric_acid_anhydrous,FL-141,additive,false,reviewed,reviewer_2,OCR-noisy variant of citric acid,OCR variant mapped to FL-141 via reviewer
+synthetic_FL-172_08,synthetic_FL-172_08,sucr4lose,sucralose,FL-172,additive,false,reviewed,reviewer_3,OCR-noisy variant of sucralose,OCR variant mapped to FL-172 via reviewer
+synthetic_FL-077_13,synthetic_FL-077_13,3gg powder,egg_powder,FL-077,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of egg powder,OCR variant mapped to FL-077 via reviewer
+synthetic_FL-051_12,synthetic_FL-051_12,se5ame oil,sesame_oil,FL-051,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of sesame oil,OCR variant mapped to FL-051 via reviewer
+synthetic_FL-114_05,synthetic_FL-114_05,cardamom,cardamom,FL-114,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of cardamom,OCR variant mapped to FL-114 via reviewer
+manual_FL-125_00,manual_FL-125_00,orange juice concentrate,orange_juice_concentrate,FL-125,ingredient,false,reviewed,reviewer_1,Clean reference annotation for orange juice concentrate,Exact canonical match to FL-125
+synthetic_FL-053_16,synthetic_FL-053_16,(ottonse3d oil,cottonseed_oil,FL-053,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of cottonseed oil,OCR variant mapped to FL-053 via reviewer
+synthetic_FL-152_15,synthetic_FL-152_15,sodium nitrate,sodium_nitrate,FL-152,additive,false,reviewed,reviewer_1,OCR-noisy variant of sodium nitrate,OCR variant mapped to FL-152 via reviewer
+synthetic_FL-017_05,synthetic_FL-017_05,ri(e 5tarch,rice_flour,FL-017,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of rice starch,OCR variant mapped to FL-017 via reviewer
+synthetic_FL-007_08,synthetic_FL-007_08,rye flqur,rye,FL-007,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of rye flour,OCR variant mapped to FL-007 via reviewer
+synthetic_FL-180_16,synthetic_FL-180_16,glyc3rol,glycerol,FL-180,additive,false,reviewed,reviewer_2,OCR-noisy variant of glycerol,OCR variant mapped to FL-180 via reviewer
+synthetic_FL-111_09,synthetic_FL-111_09,6arlicpowder,garlic,FL-111,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of garlic powder,OCR variant mapped to FL-111 via reviewer
+synthetic_FL-169_10,synthetic_FL-169_10,sorb1tql,sorbitol,FL-169,additive,false,reviewed,reviewer_2,OCR-noisy variant of sorbitol,OCR variant mapped to FL-169 via reviewer
+synthetic_FL-030_12,synthetic_FL-030_12,lactos3,lactose,FL-030,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of lactose,OCR variant mapped to FL-030 via reviewer
+manual_FL-120_02,manual_FL-120_02,rosemary,rosemary,FL-120,ingredient,false,reviewed,reviewer_3,Clean reference annotation for rosemary,Exact canonical match to FL-120
+manual_FL-049_02,manual_FL-049_02,rapeseed oil,canola_oil,FL-049,ingredient,false,reviewed,reviewer_3,Clean reference annotation for rapeseed oil,Exact canonical match to FL-049
+synthetic_FL-041_03,synthetic_FL-041_03,treacle,treacle,FL-041,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of treacle,OCR variant mapped to FL-041 via reviewer
+synthetic_FL-040_05,synthetic_FL-040_05,ma1t extract,malt_extract,FL-040,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of malt extract,OCR variant mapped to FL-040 via reviewer
+synthetic_FL-121_05,synthetic_FL-121_05,tomato p45te,tomato_paste,FL-121,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of tomato paste,OCR variant mapped to FL-121 via reviewer
+synthetic_FL-079_05,synthetic_FL-079_05,egg yqlk powder,dried_egg_yolk,FL-079,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of egg yolk powder,OCR variant mapped to FL-079 via reviewer
+synthetic_FL-164_12,synthetic_FL-164_12,caic1um chlorld3,calcium_chloride,FL-164,additive,false,reviewed,reviewer_1,OCR-noisy variant of calcium chloride,OCR variant mapped to FL-164 via reviewer
+synthetic_FL-130_08,synthetic_FL-130_08,p1neapp1e juice c0ncentr@te,pineapple_juice_concentrate,FL-130,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of pineapple juice concentrate,OCR variant mapped to FL-130 via reviewer
+synthetic_FL-022_08,synthetic_FL-022_08,sugar,cane_sugar,FL-022,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of sugar,OCR variant mapped to FL-022 via reviewer
+synthetic_FL-153_04,synthetic_FL-153_04,m0nosodium glutamate,monosodium_glutamate,FL-153,additive,false,reviewed,reviewer_2,OCR-noisy variant of monosodium glutamate,OCR variant mapped to FL-153 via reviewer
+synthetic_FL-084_13,synthetic_FL-084_13,pea qrotein,pea_protein,FL-084,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of pea protein,OCR variant mapped to FL-084 via reviewer
+synthetic_FL-081_08,synthetic_FL-081_08,soy qroteini5olate,soy_protein_isolate,FL-081,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of soy protein isolate,OCR variant mapped to FL-081 via reviewer
+synthetic_FL-168_09,synthetic_FL-168_09,(al(ium lactate,calcium_lactate,FL-168,additive,false,reviewed,reviewer_1,OCR-noisy variant of calcium lactate,OCR variant mapped to FL-168 via reviewer
+synthetic_FL-020_05,synthetic_FL-020_05,wheat bran,wheat_bran,FL-020,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of wheat bran,OCR variant mapped to FL-020 via reviewer
+synthetic_FL-165_16,synthetic_FL-165_16,sodium citr@te,sodium_citrate,FL-165,additive,false,reviewed,reviewer_2,OCR-noisy variant of sodium citrate,OCR variant mapped to FL-165 via reviewer
+synthetic_FL-090_06,synthetic_FL-090_06,sqy flqur,soy_flour,FL-090,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of soy flour,OCR variant mapped to FL-090 via reviewer
+synthetic_FL-049_14,synthetic_FL-049_14,raqese3d oil,canola_oil,FL-049,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of rapeseed oil,OCR variant mapped to FL-049 via reviewer
+manual_FL-029_02,manual_FL-029_02,maltose,maltose,FL-029,ingredient,false,reviewed,reviewer_3,Clean reference annotation for maltose,Exact canonical match to FL-029
+synthetic_FL-040_09,synthetic_FL-040_09,malt extract,malt_extract,FL-040,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of malt extract,OCR variant mapped to FL-040 via reviewer
+synthetic_FL-148_04,synthetic_FL-148_04,sqdium benz04te,sodium_benzoate,FL-148,additive,false,reviewed,reviewer_2,OCR-noisy variant of sodium benzoate,OCR variant mapped to FL-148 via reviewer
+synthetic_FL-097_05,synthetic_FL-097_05,po7ato qrotein,potato_protein,FL-097,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of potato protein,OCR variant mapped to FL-097 via reviewer
+synthetic_FL-028_13,synthetic_FL-028_13,dex7rqse,dextrose,FL-028,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of dextrose,OCR variant mapped to FL-028 via reviewer
+manual_FL-030_00,manual_FL-030_00,lactose,lactose,FL-030,ingredient,false,reviewed,reviewer_1,Clean reference annotation for lactose,Exact canonical match to FL-030
+synthetic_FL-151_14,synthetic_FL-151_14,sodium nitrite,sodium_nitrite,FL-151,additive,false,reviewed,reviewer_3,OCR-noisy variant of sodium nitrite,OCR variant mapped to FL-151 via reviewer
+synthetic_FL-021_03,synthetic_FL-021_03,rice br@n,rice_bran,FL-021,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of rice bran,OCR variant mapped to FL-021 via reviewer
+synthetic_FL-124_11,synthetic_FL-124_11,lemon juice concentrate,lemon_juice_concentrate,FL-124,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of lemon juice concentrate,OCR variant mapped to FL-124 via reviewer
+synthetic_FL-163_07,synthetic_FL-163_07,potassium carbonate,potassium_carbonate,FL-163,additive,false,reviewed,reviewer_2,OCR-noisy variant of potassium carbonate,OCR variant mapped to FL-163 via reviewer
+synthetic_FL-157_07,synthetic_FL-157_07,pectln,pectin,FL-157,additive,false,reviewed,reviewer_2,OCR-noisy variant of pectin,OCR variant mapped to FL-157 via reviewer
+synthetic_FL-106_05,synthetic_FL-106_05,turmeri(,turmeric,FL-106,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of turmeric,OCR variant mapped to FL-106 via reviewer
+synthetic_FL-001_09,synthetic_FL-001_09,wh3at flour,wheat_flour,FL-001,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of wheat flour,OCR variant mapped to FL-001 via reviewer
+synthetic_FL-104_07,synthetic_FL-104_07,wh1t3 p3pper,black_pepper,FL-104,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of white pepper,OCR variant mapped to FL-104 via reviewer
+synthetic_FL-008_15,synthetic_FL-008_15,8uckwheat flour,almond_flour,FL-008,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of buckwheat flour,OCR variant mapped to FL-008 via reviewer
+synthetic_FL-103_11,synthetic_FL-103_11,black p3qper,black_pepper,FL-103,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of black pepper,OCR variant mapped to FL-103 via reviewer
+synthetic_FL-111_13,synthetic_FL-111_13,9arlic qowder,garlic,FL-111,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of garlic powder,OCR variant mapped to FL-111 via reviewer
+synthetic_FL-121_03,synthetic_FL-121_03,tomato paste,tomato_paste,FL-121,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of tomato paste,OCR variant mapped to FL-121 via reviewer
+synthetic_FL-125_08,synthetic_FL-125_08,orange juic3 concentr@t3,orange_juice_concentrate,FL-125,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of orange juice concentrate,OCR variant mapped to FL-125 via reviewer
+synthetic_FL-077_16,synthetic_FL-077_16,3ggqowd3r,egg_powder,FL-077,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of egg powder,OCR variant mapped to FL-077 via reviewer
+synthetic_FL-153_05,synthetic_FL-153_05,monosqdium 6lutamate,monosodium_glutamate,FL-153,additive,false,reviewed,reviewer_3,OCR-noisy variant of monosodium glutamate,OCR variant mapped to FL-153 via reviewer
+synthetic_FL-085_14,synthetic_FL-085_14,ric3 prqt3in,rice_protein,FL-085,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of rice protein,OCR variant mapped to FL-085 via reviewer
+synthetic_FL-065_03,synthetic_FL-065_03,whey powd3r,whey,FL-065,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of whey powder,OCR variant mapped to FL-065 via reviewer
+synthetic_FL-041_13,synthetic_FL-041_13,treacle,treacle,FL-041,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of treacle,OCR variant mapped to FL-041 via reviewer
+manual_FL-025_01,manual_FL-025_01,icing sugar,cane_sugar,FL-025,ingredient,false,reviewed,reviewer_2,Clean reference annotation for icing sugar,Exact canonical match to FL-025
+synthetic_FL-170_07,synthetic_FL-170_07,xyli7q1,xylitol,FL-170,additive,false,reviewed,reviewer_2,OCR-noisy variant of xylitol,OCR variant mapped to FL-170 via reviewer
+synthetic_FL-155_04,synthetic_FL-155_04,guar gum,guar_gum,FL-155,additive,false,reviewed,reviewer_2,OCR-noisy variant of guar gum,OCR variant mapped to FL-155 via reviewer
+synthetic_FL-054_14,synthetic_FL-054_14,rice bran oil,rice_bran_oil,FL-054,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of rice bran oil,OCR variant mapped to FL-054 via reviewer
+synthetic_FL-022_05,synthetic_FL-022_05,sugar,cane_sugar,FL-022,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of sugar,OCR variant mapped to FL-022 via reviewer
+synthetic_FL-039_16,synthetic_FL-039_16,coconut5ugar,coconut_sugar,FL-039,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of coconut sugar,OCR variant mapped to FL-039 via reviewer
+synthetic_FL-117_11,synthetic_FL-117_11,oreg@no,oregano,FL-117,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of oregano,OCR variant mapped to FL-117 via reviewer
+synthetic_FL-079_04,synthetic_FL-079_04,eg6 yolk powd3r,dried_egg_yolk,FL-079,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of egg yolk powder,OCR variant mapped to FL-079 via reviewer
+synthetic_FL-025_12,synthetic_FL-025_12,i(ing sug@r,cane_sugar,FL-025,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of icing sugar,OCR variant mapped to FL-025 via reviewer
+synthetic_FL-013_15,synthetic_FL-013_15,(orn starch,corn_starch,FL-013,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of corn starch,OCR variant mapped to FL-013 via reviewer
+synthetic_FL-056_08,synthetic_FL-056_08,avocadq oii,avocado_oil,FL-056,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of avocado oil,OCR variant mapped to FL-056 via reviewer
+manual_FL-111_00,manual_FL-111_00,garlic powder,garlic,FL-111,ingredient,false,reviewed,reviewer_1,Clean reference annotation for garlic powder,Exact canonical match to FL-111
+synthetic_FL-149_15,synthetic_FL-149_15,pota5s1um sorbate,potassium_sorbate,FL-149,additive,false,reviewed,reviewer_1,OCR-noisy variant of potassium sorbate,OCR variant mapped to FL-149 via reviewer
+synthetic_FL-081_13,synthetic_FL-081_13,5oy pro7e1n lso1ate,soy_protein_isolate,FL-081,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of soy protein isolate,OCR variant mapped to FL-081 via reviewer
+synthetic_FL-165_06,synthetic_FL-165_06,5od1um citrate,sodium_citrate,FL-165,additive,false,reviewed,reviewer_1,OCR-noisy variant of sodium citrate,OCR variant mapped to FL-165 via reviewer
+manual_FL-112_02,manual_FL-112_02,onion powder,onion,FL-112,ingredient,false,reviewed,reviewer_3,Clean reference annotation for onion powder,Exact canonical match to FL-112
+synthetic_FL-152_16,synthetic_FL-152_16,sod1um nitrat3,sodium_nitrate,FL-152,additive,false,reviewed,reviewer_2,OCR-noisy variant of sodium nitrate,OCR variant mapped to FL-152 via reviewer
+synthetic_FL-108_13,synthetic_FL-108_13,coriander,coriander,FL-108,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of coriander,OCR variant mapped to FL-108 via reviewer
+manual_FL-009_02,manual_FL-009_02,chickpea flour,chickpea_flour,FL-009,ingredient,false,reviewed,reviewer_3,Clean reference annotation for chickpea flour,Exact canonical match to FL-009
+synthetic_FL-106_13,synthetic_FL-106_13,turmerlc,turmeric,FL-106,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of turmeric,OCR variant mapped to FL-106 via reviewer
+manual_FL-131_02,manual_FL-131_02,carrot powder,carrot_powder,FL-131,ingredient,false,reviewed,reviewer_3,Clean reference annotation for carrot powder,Exact canonical match to FL-131
+synthetic_FL-162_15,synthetic_FL-162_15,s0dium carb0na7e,sodium_carbonate,FL-162,additive,false,reviewed,reviewer_1,OCR-noisy variant of sodium carbonate,OCR variant mapped to FL-162 via reviewer
+synthetic_FL-078_14,synthetic_FL-078_14,egg white powd3r,dried_egg_white,FL-078,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of egg white powder,OCR variant mapped to FL-078 via reviewer
+synthetic_FL-077_12,synthetic_FL-077_12,eg9 powd3r,egg_powder,FL-077,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of egg powder,OCR variant mapped to FL-077 via reviewer
+synthetic_FL-149_12,synthetic_FL-149_12,po7assium s0rbate,potassium_sorbate,FL-149,additive,false,reviewed,reviewer_1,OCR-noisy variant of potassium sorbate,OCR variant mapped to FL-149 via reviewer
+synthetic_FL-154_16,synthetic_FL-154_16,xanthan gum,xanthan_gum,FL-154,additive,false,reviewed,reviewer_2,OCR-noisy variant of xanthan gum,OCR variant mapped to FL-154 via reviewer
+synthetic_FL-107_04,synthetic_FL-107_04,cumin,cumin,FL-107,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of cumin,OCR variant mapped to FL-107 via reviewer
+manual_FL-151_02,manual_FL-151_02,sodium nitrite,sodium_nitrite,FL-151,additive,false,reviewed,reviewer_3,Clean reference annotation for sodium nitrite,Exact canonical match to FL-151
+manual_FL-141_01,manual_FL-141_01,citric acid,citric_acid_anhydrous,FL-141,additive,false,reviewed,reviewer_2,Clean reference annotation for citric acid,Exact canonical match to FL-141
+manual_FL-015_02,manual_FL-015_02,modified corn starch,corn_starch,FL-015,ingredient,false,reviewed,reviewer_3,Clean reference annotation for modified corn starch,Exact canonical match to FL-015
+manual_FL-083_02,manual_FL-083_02,textured soy protein,textured_vegetable_protein,FL-083,ingredient,false,reviewed,reviewer_3,Clean reference annotation for textured soy protein,Exact canonical match to FL-083
+synthetic_FL-127_06,synthetic_FL-127_06,banana puree,banana_puree,FL-127,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of banana puree,OCR variant mapped to FL-127 via reviewer
+synthetic_FL-095_15,synthetic_FL-095_15,fava 6ean protein,fava_bean_protein,FL-095,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of fava bean protein,OCR variant mapped to FL-095 via reviewer
+synthetic_FL-147_11,synthetic_FL-147_11,qhosphoric acid,phosphoric_acid,FL-147,additive,false,reviewed,reviewer_3,OCR-noisy variant of phosphoric acid,OCR variant mapped to FL-147 via reviewer
+synthetic_FL-142_05,synthetic_FL-142_05,ascorbicacid,ascorbic_acid,FL-142,additive,false,reviewed,reviewer_3,OCR-noisy variant of ascorbic acid,OCR variant mapped to FL-142 via reviewer
+manual_FL-140_01,manual_FL-140_01,desiccated coconut,desiccated_coconut,FL-140,ingredient,false,reviewed,reviewer_2,Clean reference annotation for desiccated coconut,Exact canonical match to FL-140
+synthetic_FL-072_05,synthetic_FL-072_05,cheddarch3ese,cheddar_cheese,FL-072,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of cheddar cheese,OCR variant mapped to FL-072 via reviewer
+synthetic_FL-133_08,synthetic_FL-133_08,spina(hpowder,spinach_powder,FL-133,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of spinach powder,OCR variant mapped to FL-133 via reviewer
+manual_FL-012_00,manual_FL-012_00,tapioca starch,tapioca_starch,FL-012,ingredient,false,reviewed,reviewer_1,Clean reference annotation for tapioca starch,Exact canonical match to FL-012
+manual_FL-073_02,manual_FL-073_02,mozzarella cheese,mozzarella_cheese,FL-073,ingredient,false,reviewed,reviewer_3,Clean reference annotation for mozzarella cheese,Exact canonical match to FL-073
+synthetic_FL-157_11,synthetic_FL-157_11,pectin,pectin,FL-157,additive,false,reviewed,reviewer_3,OCR-noisy variant of pectin,OCR variant mapped to FL-157 via reviewer
+synthetic_FL-037_11,synthetic_FL-037_11,rice 5yrup,rice_syrup,FL-037,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of rice syrup,OCR variant mapped to FL-037 via reviewer
+synthetic_FL-034_07,synthetic_FL-034_07,mol4ss35,molasses,FL-034,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of molasses,OCR variant mapped to FL-034 via reviewer
+synthetic_FL-023_04,synthetic_FL-023_04,brown su6ar,brown_sugar,FL-023,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of brown sugar,OCR variant mapped to FL-023 via reviewer
+synthetic_FL-083_14,synthetic_FL-083_14,textured soy protein,textured_vegetable_protein,FL-083,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of textured soy protein,OCR variant mapped to FL-083 via reviewer
+synthetic_FL-142_04,synthetic_FL-142_04,a5corbi( @(ld,ascorbic_acid,FL-142,additive,false,reviewed,reviewer_2,OCR-noisy variant of ascorbic acid,OCR variant mapped to FL-142 via reviewer
+synthetic_FL-108_08,synthetic_FL-108_08,coriander,coriander,FL-108,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of coriander,OCR variant mapped to FL-108 via reviewer
+synthetic_FL-161_11,synthetic_FL-161_11,calcium carbonate,calcium_carbonate,FL-161,additive,false,reviewed,reviewer_3,OCR-noisy variant of calcium carbonate,OCR variant mapped to FL-161 via reviewer
+synthetic_FL-075_14,synthetic_FL-075_14,milk5olids,milk_solids,FL-075,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of milk solids,OCR variant mapped to FL-075 via reviewer
+synthetic_FL-079_03,synthetic_FL-079_03,egg yolk powder,dried_egg_yolk,FL-079,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of egg yolk powder,OCR variant mapped to FL-079 via reviewer
+synthetic_FL-010_12,synthetic_FL-010_12,@lmond flour,almond_flour,FL-010,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of almond flour,OCR variant mapped to FL-010 via reviewer
+synthetic_FL-029_14,synthetic_FL-029_14,maltose,maltose,FL-029,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of maltose,OCR variant mapped to FL-029 via reviewer
+synthetic_FL-157_06,synthetic_FL-157_06,qectin,pectin,FL-157,additive,false,reviewed,reviewer_1,OCR-noisy variant of pectin,OCR variant mapped to FL-157 via reviewer
+synthetic_FL-016_04,synthetic_FL-016_04,wheat starch,wheat_starch,FL-016,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of wheat starch,OCR variant mapped to FL-016 via reviewer
+synthetic_FL-068_13,synthetic_FL-068_13,casein,casein,FL-068,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of casein,OCR variant mapped to FL-068 via reviewer
+synthetic_FL-064_13,synthetic_FL-064_13,wh0l3 milk powder,whole_milk_powder,FL-064,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of whole milk powder,OCR variant mapped to FL-064 via reviewer
+synthetic_FL-097_07,synthetic_FL-097_07,potato protein,potato_protein,FL-097,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of potato protein,OCR variant mapped to FL-097 via reviewer
+synthetic_FL-047_11,synthetic_FL-047_11,soybean oil,soybean_oil,FL-047,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of soybean oil,OCR variant mapped to FL-047 via reviewer
+synthetic_FL-025_07,synthetic_FL-025_07,icingsugar,cane_sugar,FL-025,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of icing sugar,OCR variant mapped to FL-025 via reviewer
+manual_FL-061_02,manual_FL-061_02,vegetable fat,palm_olein,FL-061,ingredient,false,reviewed,reviewer_3,Clean reference annotation for vegetable fat,Exact canonical match to FL-061
+synthetic_FL-007_11,synthetic_FL-007_11,ryeflour,rye,FL-007,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of rye flour,OCR variant mapped to FL-007 via reviewer
+synthetic_FL-175_03,synthetic_FL-175_03,steviol glycosides,steviol_glycosides,FL-175,additive,false,reviewed,reviewer_1,OCR-noisy variant of steviol glycosides,OCR variant mapped to FL-175 via reviewer
+synthetic_FL-180_03,synthetic_FL-180_03,glycerol,glycerol,FL-180,additive,false,reviewed,reviewer_1,OCR-noisy variant of glycerol,OCR variant mapped to FL-180 via reviewer
+synthetic_FL-110_08,synthetic_FL-110_08,gin63r,ginger,FL-110,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of ginger,OCR variant mapped to FL-110 via reviewer
+manual_FL-048_01,manual_FL-048_01,canola oil,canola_oil,FL-048,ingredient,false,reviewed,reviewer_2,Clean reference annotation for canola oil,Exact canonical match to FL-048
+synthetic_FL-112_12,synthetic_FL-112_12,onion powder,onion,FL-112,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of onion powder,OCR variant mapped to FL-112 via reviewer
+synthetic_FL-146_11,synthetic_FL-146_11,7@rtaric acid,tartaric_acid,FL-146,additive,false,reviewed,reviewer_3,OCR-noisy variant of tartaric acid,OCR variant mapped to FL-146 via reviewer
+synthetic_FL-047_07,synthetic_FL-047_07,soy6e@n oil,soybean_oil,FL-047,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of soybean oil,OCR variant mapped to FL-047 via reviewer
+synthetic_FL-010_15,synthetic_FL-010_15,almondflour,almond_flour,FL-010,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of almond flour,OCR variant mapped to FL-010 via reviewer
+synthetic_FL-166_04,synthetic_FL-166_04,po7a5sium citrate,potassium_citrate,FL-166,additive,false,reviewed,reviewer_2,OCR-noisy variant of potassium citrate,OCR variant mapped to FL-166 via reviewer
+synthetic_FL-045_06,synthetic_FL-045_06,coconutqll,coconut_oil,FL-045,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of coconut oil,OCR variant mapped to FL-045 via reviewer
+ml/data/raw/images/synthetic_15.jpg,ml/data/raw/images/synthetic_15.jpg,A blend of dried red chlle flake5 stor3 airtight,corn_starch,FL-015,ingredient,false,reviewed,reviewer_3,Reviewed annotation for synthetic OCR sample 15,Matched to FL-015 based on keyword overlap
+synthetic_FL-116_11,synthetic_FL-116_11,nutmeg,nutmeg,FL-116,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of nutmeg,OCR variant mapped to FL-116 via reviewer
+synthetic_FL-027_12,synthetic_FL-027_12,fruc7ose,fructose,FL-027,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of fructose,OCR variant mapped to FL-027 via reviewer
+synthetic_FL-079_09,synthetic_FL-079_09,eggyolk powder,dried_egg_yolk,FL-079,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of egg yolk powder,OCR variant mapped to FL-079 via reviewer
+synthetic_FL-118_07,synthetic_FL-118_07,basil,basil,FL-118,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of basil,OCR variant mapped to FL-118 via reviewer
+synthetic_FL-115_08,synthetic_FL-115_08,clov3,clove,FL-115,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of clove,OCR variant mapped to FL-115 via reviewer
+synthetic_FL-006_13,synthetic_FL-006_13,bariey fiour,barley,FL-006,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of barley flour,OCR variant mapped to FL-006 via reviewer
+synthetic_FL-092_08,synthetic_FL-092_08,sunflower protein,sunflower_protein,FL-092,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of sunflower protein,OCR variant mapped to FL-092 via reviewer
+synthetic_FL-059_05,synthetic_FL-059_05,gh3e,ghee,FL-059,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of ghee,OCR variant mapped to FL-059 via reviewer
+synthetic_FL-045_10,synthetic_FL-045_10,coconu7 qil,coconut_oil,FL-045,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of coconut oil,OCR variant mapped to FL-045 via reviewer
+synthetic_FL-008_16,synthetic_FL-008_16,bu(kwheatflour,almond_flour,FL-008,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of buckwheat flour,OCR variant mapped to FL-008 via reviewer
+manual_FL-088_00,manual_FL-088_00,lentil flour,lentil_flour,FL-088,ingredient,false,reviewed,reviewer_1,Clean reference annotation for lentil flour,Exact canonical match to FL-088
+synthetic_FL-066_08,synthetic_FL-066_08,whey protein conc3ntrate,whey_protein_concentrate,FL-066,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of whey protein concentrate,OCR variant mapped to FL-066 via reviewer
+manual_FL-167_01,manual_FL-167_01,sodium lactate,sodium_lactate,FL-167,additive,false,reviewed,reviewer_2,Clean reference annotation for sodium lactate,Exact canonical match to FL-167
+synthetic_FL-156_11,synthetic_FL-156_11,1ocust bean 6um,locust_bean_gum,FL-156,additive,false,reviewed,reviewer_3,OCR-noisy variant of locust bean gum,OCR variant mapped to FL-156 via reviewer
+synthetic_FL-015_07,synthetic_FL-015_07,modified cqrn starch,corn_starch,FL-015,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of modified corn starch,OCR variant mapped to FL-015 via reviewer
+synthetic_FL-014_05,synthetic_FL-014_05,potato star(h,potato_starch,FL-014,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of potato starch,OCR variant mapped to FL-014 via reviewer
+synthetic_FL-127_10,synthetic_FL-127_10,banana puree,banana_puree,FL-127,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of banana puree,OCR variant mapped to FL-127 via reviewer
+synthetic_FL-012_07,synthetic_FL-012_07,tapioca starch,tapioca_starch,FL-012,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of tapioca starch,OCR variant mapped to FL-012 via reviewer
+synthetic_FL-066_04,synthetic_FL-066_04,whey protein(oncen7r@7e,whey_protein_concentrate,FL-066,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of whey protein concentrate,OCR variant mapped to FL-066 via reviewer
+synthetic_FL-103_06,synthetic_FL-103_06,black peqp3r,black_pepper,FL-103,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of black pepper,OCR variant mapped to FL-103 via reviewer
+synthetic_FL-006_08,synthetic_FL-006_08,barleyflour,barley,FL-006,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of barley flour,OCR variant mapped to FL-006 via reviewer
+synthetic_FL-096_03,synthetic_FL-096_03,(hickpeaprot3in,chickpea_protein,FL-096,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of chickpea protein,OCR variant mapped to FL-096 via reviewer
+manual_FL-141_00,manual_FL-141_00,citric acid,citric_acid_anhydrous,FL-141,additive,false,reviewed,reviewer_1,Clean reference annotation for citric acid,Exact canonical match to FL-141
+synthetic_FL-151_04,synthetic_FL-151_04,sodium nitri7e,sodium_nitrite,FL-151,additive,false,reviewed,reviewer_2,OCR-noisy variant of sodium nitrite,OCR variant mapped to FL-151 via reviewer
+manual_FL-010_02,manual_FL-010_02,almond flour,almond_flour,FL-010,ingredient,false,reviewed,reviewer_3,Clean reference annotation for almond flour,Exact canonical match to FL-010
+manual_FL-017_01,manual_FL-017_01,rice starch,rice_flour,FL-017,ingredient,false,reviewed,reviewer_2,Clean reference annotation for rice starch,Exact canonical match to FL-017
+synthetic_FL-031_16,synthetic_FL-031_16,h0ney,honey,FL-031,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of honey,OCR variant mapped to FL-031 via reviewer
+synthetic_FL-072_04,synthetic_FL-072_04,chedd@r cheese,cheddar_cheese,FL-072,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of cheddar cheese,OCR variant mapped to FL-072 via reviewer
+synthetic_FL-137_15,synthetic_FL-137_15,qot4tq fiakes,potato_flakes,FL-137,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of potato flakes,OCR variant mapped to FL-137 via reviewer
+manual_FL-028_00,manual_FL-028_00,dextrose,dextrose,FL-028,ingredient,false,reviewed,reviewer_1,Clean reference annotation for dextrose,Exact canonical match to FL-028
+manual_FL-100_02,manual_FL-100_02,sesame protein,sesame_protein,FL-100,ingredient,false,reviewed,reviewer_3,Clean reference annotation for sesame protein,Exact canonical match to FL-100
+synthetic_FL-038_09,synthetic_FL-038_09,date syrup,date_syrup,FL-038,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of date syrup,OCR variant mapped to FL-038 via reviewer
+manual_FL-036_02,manual_FL-036_02,corn syrup,high_fructose_corn_syrup,FL-036,ingredient,false,reviewed,reviewer_3,Clean reference annotation for corn syrup,Exact canonical match to FL-036
+synthetic_FL-178_15,synthetic_FL-178_15,riboflavin,riboflavin,FL-178,additive,false,reviewed,reviewer_1,OCR-noisy variant of riboflavin,OCR variant mapped to FL-178 via reviewer
+synthetic_FL-057_16,synthetic_FL-057_16,cocoabutter,cocoa_butter,FL-057,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of cocoa butter,OCR variant mapped to FL-057 via reviewer
+synthetic_FL-143_15,synthetic_FL-143_15,lactic 4cid,lactic_acid,FL-143,additive,false,reviewed,reviewer_1,OCR-noisy variant of lactic acid,OCR variant mapped to FL-143 via reviewer
+synthetic_FL-071_06,synthetic_FL-071_06,cream powder,cream,FL-071,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of cream powder,OCR variant mapped to FL-071 via reviewer
+manual_FL-072_01,manual_FL-072_01,cheddar cheese,cheddar_cheese,FL-072,ingredient,false,reviewed,reviewer_2,Clean reference annotation for cheddar cheese,Exact canonical match to FL-072
+synthetic_FL-051_03,synthetic_FL-051_03,s3same o1l,sesame_oil,FL-051,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of sesame oil,OCR variant mapped to FL-051 via reviewer
+synthetic_FL-040_03,synthetic_FL-040_03,maltextra(t,malt_extract,FL-040,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of malt extract,OCR variant mapped to FL-040 via reviewer
+synthetic_FL-146_13,synthetic_FL-146_13,7artaric acid,tartaric_acid,FL-146,additive,false,reviewed,reviewer_2,OCR-noisy variant of tartaric acid,OCR variant mapped to FL-146 via reviewer
+synthetic_FL-095_07,synthetic_FL-095_07,fava bean pro7ein,fava_bean_protein,FL-095,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of fava bean protein,OCR variant mapped to FL-095 via reviewer
+synthetic_FL-040_06,synthetic_FL-040_06,mal7 ex7r4c7,malt_extract,FL-040,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of malt extract,OCR variant mapped to FL-040 via reviewer
+ml/data/raw/images/synthetic_08.jpg,ml/data/raw/images/synthetic_08.jpg,a b vitamln 812. bht add3d to packaglng material to help prserve fr3shness,almond_flour,FL-008,ingredient,false,reviewed,reviewer_2,Reviewed annotation for synthetic OCR sample 8,Matched to FL-008 based on keyword overlap
+manual_FL-079_01,manual_FL-079_01,egg yolk powder,dried_egg_yolk,FL-079,ingredient,false,reviewed,reviewer_2,Clean reference annotation for egg yolk powder,Exact canonical match to FL-079
+manual_FL-111_01,manual_FL-111_01,garlic powder,garlic,FL-111,ingredient,false,reviewed,reviewer_2,Clean reference annotation for garlic powder,Exact canonical match to FL-111
+manual_FL-180_02,manual_FL-180_02,glycerol,glycerol,FL-180,additive,false,reviewed,reviewer_3,Clean reference annotation for glycerol,Exact canonical match to FL-180
+synthetic_FL-085_06,synthetic_FL-085_06,rice pro7ein,rice_protein,FL-085,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of rice protein,OCR variant mapped to FL-085 via reviewer
+manual_FL-072_00,manual_FL-072_00,cheddar cheese,cheddar_cheese,FL-072,ingredient,false,reviewed,reviewer_1,Clean reference annotation for cheddar cheese,Exact canonical match to FL-072
+synthetic_FL-157_04,synthetic_FL-157_04,pectin,pectin,FL-157,additive,false,reviewed,reviewer_2,OCR-noisy variant of pectin,OCR variant mapped to FL-157 via reviewer
+synthetic_FL-159_16,synthetic_FL-159_16,1ecithin,lecithin,FL-159,additive,false,reviewed,reviewer_2,OCR-noisy variant of lecithin,OCR variant mapped to FL-159 via reviewer
+synthetic_FL-142_16,synthetic_FL-142_16,ascorbi( acid,ascorbic_acid,FL-142,additive,false,reviewed,reviewer_2,OCR-noisy variant of ascorbic acid,OCR variant mapped to FL-142 via reviewer
+synthetic_FL-058_15,synthetic_FL-058_15,but7er,butter,FL-058,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of butter,OCR variant mapped to FL-058 via reviewer
+synthetic_FL-162_09,synthetic_FL-162_09,sodium carbonate,sodium_carbonate,FL-162,additive,false,reviewed,reviewer_1,OCR-noisy variant of sodium carbonate,OCR variant mapped to FL-162 via reviewer
+synthetic_FL-095_08,synthetic_FL-095_08,fav4bean protein,fava_bean_protein,FL-095,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of fava bean protein,OCR variant mapped to FL-095 via reviewer
+manual_FL-176_01,manual_FL-176_01,silicon dioxide,silicon_dioxide,FL-176,additive,false,reviewed,reviewer_2,Clean reference annotation for silicon dioxide,Exact canonical match to FL-176
+synthetic_FL-033_15,synthetic_FL-033_15,@gav3 syru9,agave_syrup,FL-033,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of agave syrup,OCR variant mapped to FL-033 via reviewer
+synthetic_FL-045_05,synthetic_FL-045_05,(oconut oil,coconut_oil,FL-045,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of coconut oil,OCR variant mapped to FL-045 via reviewer
+synthetic_FL-048_07,synthetic_FL-048_07,canoia oi1,canola_oil,FL-048,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of canola oil,OCR variant mapped to FL-048 via reviewer
+synthetic_FL-055_11,synthetic_FL-055_11,5afflower oil,safflower_oil,FL-055,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of safflower oil,OCR variant mapped to FL-055 via reviewer
+synthetic_FL-144_04,synthetic_FL-144_04,ac3tic 4c1d,acetic_acid,FL-144,additive,false,reviewed,reviewer_2,OCR-noisy variant of acetic acid,OCR variant mapped to FL-144 via reviewer
+synthetic_FL-055_15,synthetic_FL-055_15,safflower oi1,safflower_oil,FL-055,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of safflower oil,OCR variant mapped to FL-055 via reviewer
+synthetic_FL-060_08,synthetic_FL-060_08,shortening,shortening,FL-060,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of shortening,OCR variant mapped to FL-060 via reviewer
+synthetic_FL-094_16,synthetic_FL-094_16,hemp protein,hemp_protein,FL-094,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of hemp protein,OCR variant mapped to FL-094 via reviewer
+synthetic_FL-022_13,synthetic_FL-022_13,su9ar,cane_sugar,FL-022,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of sugar,OCR variant mapped to FL-022 via reviewer
+synthetic_FL-131_15,synthetic_FL-131_15,carrqt pqwder,carrot_powder,FL-131,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of carrot powder,OCR variant mapped to FL-131 via reviewer
+synthetic_FL-057_12,synthetic_FL-057_12,co(oa 8u7t3r,cocoa_butter,FL-057,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of cocoa butter,OCR variant mapped to FL-057 via reviewer
+synthetic_FL-180_06,synthetic_FL-180_06,glycerql,glycerol,FL-180,additive,false,reviewed,reviewer_1,OCR-noisy variant of glycerol,OCR variant mapped to FL-180 via reviewer
+synthetic_FL-019_13,synthetic_FL-019_13,roll3d oats,rolled_oats,FL-019,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of rolled oats,OCR variant mapped to FL-019 via reviewer
+synthetic_FL-015_06,synthetic_FL-015_06,modified corn starch,corn_starch,FL-015,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of modified corn starch,OCR variant mapped to FL-015 via reviewer
+synthetic_FL-122_13,synthetic_FL-122_13,7omato powder,tomato_paste,FL-122,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of tomato powder,OCR variant mapped to FL-122 via reviewer
+synthetic_FL-153_09,synthetic_FL-153_09,mono5odium 6lu7amate,monosodium_glutamate,FL-153,additive,false,reviewed,reviewer_1,OCR-noisy variant of monosodium glutamate,OCR variant mapped to FL-153 via reviewer
+synthetic_FL-112_05,synthetic_FL-112_05,onion pqwder,onion,FL-112,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of onion powder,OCR variant mapped to FL-112 via reviewer
+synthetic_FL-014_12,synthetic_FL-014_12,pq7@to starch,potato_starch,FL-014,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of potato starch,OCR variant mapped to FL-014 via reviewer
+synthetic_FL-101_15,synthetic_FL-101_15,salt,salt,FL-101,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of salt,OCR variant mapped to FL-101 via reviewer
+synthetic_FL-067_05,synthetic_FL-067_05,milk qrotein (oncentr@t3,milk_protein_concentrate,FL-067,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of milk protein concentrate,OCR variant mapped to FL-067 via reviewer
+synthetic_FL-092_09,synthetic_FL-092_09,5unf1ower pro7ein,sunflower_protein,FL-092,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of sunflower protein,OCR variant mapped to FL-092 via reviewer
+synthetic_FL-028_14,synthetic_FL-028_14,dextro5e,dextrose,FL-028,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of dextrose,OCR variant mapped to FL-028 via reviewer
+synthetic_FL-078_03,synthetic_FL-078_03,e96 whlte powder,dried_egg_white,FL-078,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of egg white powder,OCR variant mapped to FL-078 via reviewer
+manual_FL-110_02,manual_FL-110_02,ginger,ginger,FL-110,ingredient,false,reviewed,reviewer_3,Clean reference annotation for ginger,Exact canonical match to FL-110
+synthetic_FL-065_16,synthetic_FL-065_16,whey pqwder,whey,FL-065,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of whey powder,OCR variant mapped to FL-065 via reviewer
+synthetic_FL-053_08,synthetic_FL-053_08,cotton5e3d oil,cottonseed_oil,FL-053,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of cottonseed oil,OCR variant mapped to FL-053 via reviewer
+synthetic_FL-137_14,synthetic_FL-137_14,pot47o flakes,potato_flakes,FL-137,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of potato flakes,OCR variant mapped to FL-137 via reviewer
+synthetic_FL-087_08,synthetic_FL-087_08,vital wh3at gluten,vital_wheat_gluten,FL-087,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of vital wheat gluten,OCR variant mapped to FL-087 via reviewer
+manual_FL-073_01,manual_FL-073_01,mozzarella cheese,mozzarella_cheese,FL-073,ingredient,false,reviewed,reviewer_2,Clean reference annotation for mozzarella cheese,Exact canonical match to FL-073
+manual_FL-139_00,manual_FL-139_00,cocoa mass,cocoa_mass,FL-139,ingredient,false,reviewed,reviewer_1,Clean reference annotation for cocoa mass,Exact canonical match to FL-139
+manual_FL-024_02,manual_FL-024_02,cane sugar,cane_sugar,FL-024,ingredient,false,reviewed,reviewer_3,Clean reference annotation for cane sugar,Exact canonical match to FL-024
+synthetic_FL-096_07,synthetic_FL-096_07,chickpea protein,chickpea_protein,FL-096,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of chickpea protein,OCR variant mapped to FL-096 via reviewer
+synthetic_FL-158_08,synthetic_FL-158_08,carrageenan,carrageenan,FL-158,additive,false,reviewed,reviewer_3,OCR-noisy variant of carrageenan,OCR variant mapped to FL-158 via reviewer
+synthetic_FL-081_16,synthetic_FL-081_16,50y protein isolate,soy_protein_isolate,FL-081,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of soy protein isolate,OCR variant mapped to FL-081 via reviewer
+synthetic_FL-011_14,synthetic_FL-011_14,(qconut flour,coconut_flour,FL-011,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of coconut flour,OCR variant mapped to FL-011 via reviewer
+synthetic_FL-133_07,synthetic_FL-133_07,sqinach powd3r,spinach_powder,FL-133,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of spinach powder,OCR variant mapped to FL-133 via reviewer
+synthetic_FL-161_15,synthetic_FL-161_15,calc1um carbonat3,calcium_carbonate,FL-161,additive,false,reviewed,reviewer_1,OCR-noisy variant of calcium carbonate,OCR variant mapped to FL-161 via reviewer
+synthetic_FL-109_13,synthetic_FL-109_13,cinnamon,cinnamon,FL-109,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of cinnamon,OCR variant mapped to FL-109 via reviewer
+synthetic_FL-159_14,synthetic_FL-159_14,lecithin,lecithin,FL-159,additive,false,reviewed,reviewer_3,OCR-noisy variant of lecithin,OCR variant mapped to FL-159 via reviewer
+synthetic_FL-165_03,synthetic_FL-165_03,sodium (itra73,sodium_citrate,FL-165,additive,false,reviewed,reviewer_1,OCR-noisy variant of sodium citrate,OCR variant mapped to FL-165 via reviewer
+synthetic_FL-060_03,synthetic_FL-060_03,5hqr7ening,shortening,FL-060,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of shortening,OCR variant mapped to FL-060 via reviewer
+synthetic_FL-045_04,synthetic_FL-045_04,c0conut oi1,coconut_oil,FL-045,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of coconut oil,OCR variant mapped to FL-045 via reviewer
+synthetic_FL-097_15,synthetic_FL-097_15,qota70 proteln,potato_protein,FL-097,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of potato protein,OCR variant mapped to FL-097 via reviewer
+synthetic_FL-089_07,synthetic_FL-089_07,pea flour,pea_flour,FL-089,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of pea flour,OCR variant mapped to FL-089 via reviewer
+manual_FL-165_01,manual_FL-165_01,sodium citrate,sodium_citrate,FL-165,additive,false,reviewed,reviewer_2,Clean reference annotation for sodium citrate,Exact canonical match to FL-165
+synthetic_FL-098_14,synthetic_FL-098_14,oatprotein,oat_protein,FL-098,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of oat protein,OCR variant mapped to FL-098 via reviewer
+synthetic_FL-079_08,synthetic_FL-079_08,egg yolk qowder,dried_egg_yolk,FL-079,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of egg yolk powder,OCR variant mapped to FL-079 via reviewer
+synthetic_FL-091_12,synthetic_FL-091_12,peanut flour,peanut_flour,FL-091,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of peanut flour,OCR variant mapped to FL-091 via reviewer
+synthetic_FL-104_03,synthetic_FL-104_03,white pepper,black_pepper,FL-104,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of white pepper,OCR variant mapped to FL-104 via reviewer
+synthetic_FL-081_07,synthetic_FL-081_07,soy pr0tein isolate,soy_protein_isolate,FL-081,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of soy protein isolate,OCR variant mapped to FL-081 via reviewer
+synthetic_FL-084_05,synthetic_FL-084_05,pea proteln,pea_protein,FL-084,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of pea protein,OCR variant mapped to FL-084 via reviewer
+synthetic_FL-031_06,synthetic_FL-031_06,h0ney,honey,FL-031,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of honey,OCR variant mapped to FL-031 via reviewer
+manual_FL-125_01,manual_FL-125_01,orange juice concentrate,orange_juice_concentrate,FL-125,ingredient,false,reviewed,reviewer_2,Clean reference annotation for orange juice concentrate,Exact canonical match to FL-125
+synthetic_FL-020_15,synthetic_FL-020_15,wheat bran,wheat_bran,FL-020,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of wheat bran,OCR variant mapped to FL-020 via reviewer
+synthetic_FL-020_06,synthetic_FL-020_06,wh3@t bran,wheat_bran,FL-020,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of wheat bran,OCR variant mapped to FL-020 via reviewer
+synthetic_FL-110_05,synthetic_FL-110_05,g1nger,ginger,FL-110,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of ginger,OCR variant mapped to FL-110 via reviewer
+manual_FL-086_02,manual_FL-086_02,wheat gluten,vital_wheat_gluten,FL-086,ingredient,false,reviewed,reviewer_3,Clean reference annotation for wheat gluten,Exact canonical match to FL-086
+synthetic_FL-066_13,synthetic_FL-066_13,whey protein conc3ntrate,whey_protein_concentrate,FL-066,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of whey protein concentrate,OCR variant mapped to FL-066 via reviewer
+synthetic_FL-152_04,synthetic_FL-152_04,s0dlum nitrate,sodium_nitrate,FL-152,additive,false,reviewed,reviewer_2,OCR-noisy variant of sodium nitrate,OCR variant mapped to FL-152 via reviewer
+synthetic_FL-011_11,synthetic_FL-011_11,co(onut flour,coconut_flour,FL-011,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of coconut flour,OCR variant mapped to FL-011 via reviewer
+manual_FL-128_00,manual_FL-128_00,strawberry puree,strawberry_puree,FL-128,ingredient,false,reviewed,reviewer_1,Clean reference annotation for strawberry puree,Exact canonical match to FL-128
+synthetic_FL-064_15,synthetic_FL-064_15,whole miik powder,whole_milk_powder,FL-064,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of whole milk powder,OCR variant mapped to FL-064 via reviewer
+synthetic_FL-101_05,synthetic_FL-101_05,s4lt,salt,FL-101,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of salt,OCR variant mapped to FL-101 via reviewer
+synthetic_FL-165_13,synthetic_FL-165_13,5odium citr@te,sodium_citrate,FL-165,additive,false,reviewed,reviewer_2,OCR-noisy variant of sodium citrate,OCR variant mapped to FL-165 via reviewer
+synthetic_FL-036_06,synthetic_FL-036_06,corn syrup,high_fructose_corn_syrup,FL-036,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of corn syrup,OCR variant mapped to FL-036 via reviewer
+synthetic_FL-031_09,synthetic_FL-031_09,honey,honey,FL-031,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of honey,OCR variant mapped to FL-031 via reviewer
+synthetic_FL-011_13,synthetic_FL-011_13,(oconut flour,coconut_flour,FL-011,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of coconut flour,OCR variant mapped to FL-011 via reviewer
+synthetic_FL-006_09,synthetic_FL-006_09,barley f1our,barley,FL-006,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of barley flour,OCR variant mapped to FL-006 via reviewer
+synthetic_FL-120_15,synthetic_FL-120_15,rosemary,rosemary,FL-120,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of rosemary,OCR variant mapped to FL-120 via reviewer
+synthetic_FL-051_07,synthetic_FL-051_07,sesame 0il,sesame_oil,FL-051,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of sesame oil,OCR variant mapped to FL-051 via reviewer
+synthetic_FL-025_16,synthetic_FL-025_16,icing sug@r,cane_sugar,FL-025,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of icing sugar,OCR variant mapped to FL-025 via reviewer
+synthetic_FL-150_09,synthetic_FL-150_09,calcium propionat3,calcium_propionate,FL-150,additive,false,reviewed,reviewer_1,OCR-noisy variant of calcium propionate,OCR variant mapped to FL-150 via reviewer
+manual_FL-091_02,manual_FL-091_02,peanut flour,peanut_flour,FL-091,ingredient,false,reviewed,reviewer_3,Clean reference annotation for peanut flour,Exact canonical match to FL-091
+synthetic_FL-075_13,synthetic_FL-075_13,milk solids,milk_solids,FL-075,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of milk solids,OCR variant mapped to FL-075 via reviewer
+synthetic_FL-094_14,synthetic_FL-094_14,hemp qrotein,hemp_protein,FL-094,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of hemp protein,OCR variant mapped to FL-094 via reviewer
+synthetic_FL-150_13,synthetic_FL-150_13,calclum pr09ionate,calcium_propionate,FL-150,additive,false,reviewed,reviewer_2,OCR-noisy variant of calcium propionate,OCR variant mapped to FL-150 via reviewer
+synthetic_FL-084_12,synthetic_FL-084_12,pea protein,pea_protein,FL-084,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of pea protein,OCR variant mapped to FL-084 via reviewer
+synthetic_FL-074_05,synthetic_FL-074_05,yogurt9owder,yogurt,FL-074,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of yogurt powder,OCR variant mapped to FL-074 via reviewer
+synthetic_FL-091_14,synthetic_FL-091_14,peanut flour,peanut_flour,FL-091,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of peanut flour,OCR variant mapped to FL-091 via reviewer
+synthetic_FL-026_07,synthetic_FL-026_07,glucose 5yrup,glucose_syrup,FL-026,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of glucose syrup,OCR variant mapped to FL-026 via reviewer
+synthetic_FL-159_12,synthetic_FL-159_12,lecithin,lecithin,FL-159,additive,false,reviewed,reviewer_1,OCR-noisy variant of lecithin,OCR variant mapped to FL-159 via reviewer
+synthetic_FL-105_10,synthetic_FL-105_10,paprika,paprika,FL-105,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of paprika,OCR variant mapped to FL-105 via reviewer
+manual_FL-108_02,manual_FL-108_02,coriander,coriander,FL-108,ingredient,false,reviewed,reviewer_3,Clean reference annotation for coriander,Exact canonical match to FL-108
+synthetic_FL-027_16,synthetic_FL-027_16,fruc7ose,fructose,FL-027,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of fructose,OCR variant mapped to FL-027 via reviewer
+synthetic_FL-102_08,synthetic_FL-102_08,5ea salt,salt,FL-102,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of sea salt,OCR variant mapped to FL-102 via reviewer
+synthetic_FL-032_13,synthetic_FL-032_13,maple syrup,maple_syrup,FL-032,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of maple syrup,OCR variant mapped to FL-032 via reviewer
+synthetic_FL-148_06,synthetic_FL-148_06,s0diumb3nzoate,sodium_benzoate,FL-148,additive,false,reviewed,reviewer_1,OCR-noisy variant of sodium benzoate,OCR variant mapped to FL-148 via reviewer
+synthetic_FL-153_16,synthetic_FL-153_16,monos0dlum glutamat3,monosodium_glutamate,FL-153,additive,false,reviewed,reviewer_2,OCR-noisy variant of monosodium glutamate,OCR variant mapped to FL-153 via reviewer
+synthetic_FL-100_14,synthetic_FL-100_14,sesame 9ro7ein,sesame_protein,FL-100,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of sesame protein,OCR variant mapped to FL-100 via reviewer
+synthetic_FL-062_16,synthetic_FL-062_16,milk powder,milk_powder,FL-062,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of milk powder,OCR variant mapped to FL-062 via reviewer
+synthetic_FL-002_16,synthetic_FL-002_16,wh0l3 wheat flour,all_purpose_flour,FL-002,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of whole wheat flour,OCR variant mapped to FL-002 via reviewer
+synthetic_FL-042_13,synthetic_FL-042_13,sunfl0wer qil,sunflower_oil,FL-042,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of sunflower oil,OCR variant mapped to FL-042 via reviewer
+synthetic_FL-119_05,synthetic_FL-119_05,thym3,thyme,FL-119,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of thyme,OCR variant mapped to FL-119 via reviewer
+synthetic_FL-078_10,synthetic_FL-078_10,egg white powder,dried_egg_white,FL-078,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of egg white powder,OCR variant mapped to FL-078 via reviewer
+synthetic_FL-152_13,synthetic_FL-152_13,s0diumnitr4te,sodium_nitrate,FL-152,additive,false,reviewed,reviewer_2,OCR-noisy variant of sodium nitrate,OCR variant mapped to FL-152 via reviewer
+synthetic_FL-111_11,synthetic_FL-111_11,9arlic powder,garlic,FL-111,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of garlic powder,OCR variant mapped to FL-111 via reviewer
+synthetic_FL-127_08,synthetic_FL-127_08,ban4napuree,banana_puree,FL-127,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of banana puree,OCR variant mapped to FL-127 via reviewer
+synthetic_FL-088_03,synthetic_FL-088_03,lentii flour,lentil_flour,FL-088,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of lentil flour,OCR variant mapped to FL-088 via reviewer
+manual_FL-144_01,manual_FL-144_01,acetic acid,acetic_acid,FL-144,additive,false,reviewed,reviewer_2,Clean reference annotation for acetic acid,Exact canonical match to FL-144
+manual_FL-032_01,manual_FL-032_01,maple syrup,maple_syrup,FL-032,ingredient,false,reviewed,reviewer_2,Clean reference annotation for maple syrup,Exact canonical match to FL-032
+synthetic_FL-157_14,synthetic_FL-157_14,qectin,pectin,FL-157,additive,false,reviewed,reviewer_3,OCR-noisy variant of pectin,OCR variant mapped to FL-157 via reviewer
+synthetic_FL-141_06,synthetic_FL-141_06,(1tric acid,citric_acid_anhydrous,FL-141,additive,false,reviewed,reviewer_1,OCR-noisy variant of citric acid,OCR variant mapped to FL-141 via reviewer
+manual_FL-085_00,manual_FL-085_00,rice protein,rice_protein,FL-085,ingredient,false,reviewed,reviewer_1,Clean reference annotation for rice protein,Exact canonical match to FL-085
+synthetic_FL-041_12,synthetic_FL-041_12,tre4cle,treacle,FL-041,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of treacle,OCR variant mapped to FL-041 via reviewer
+synthetic_FL-021_16,synthetic_FL-021_16,rice bran,rice_bran,FL-021,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of rice bran,OCR variant mapped to FL-021 via reviewer
+synthetic_FL-076_13,synthetic_FL-076_13,conden5ed milk,condensed_milk,FL-076,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of condensed milk,OCR variant mapped to FL-076 via reviewer
+synthetic_FL-122_12,synthetic_FL-122_12,tomato powder,tomato_paste,FL-122,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of tomato powder,OCR variant mapped to FL-122 via reviewer
+synthetic_FL-029_13,synthetic_FL-029_13,maltose,maltose,FL-029,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of maltose,OCR variant mapped to FL-029 via reviewer
+synthetic_FL-026_04,synthetic_FL-026_04,glucose syrup,glucose_syrup,FL-026,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of glucose syrup,OCR variant mapped to FL-026 via reviewer
+synthetic_FL-129_14,synthetic_FL-129_14,rasp8erry puree,raspberry_puree,FL-129,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of raspberry puree,OCR variant mapped to FL-129 via reviewer
+synthetic_FL-177_09,synthetic_FL-177_09,titanium dioxide,titanium_dioxide,FL-177,additive,false,reviewed,reviewer_1,OCR-noisy variant of titanium dioxide,OCR variant mapped to FL-177 via reviewer
+synthetic_FL-116_16,synthetic_FL-116_16,nutmeg,nutmeg,FL-116,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of nutmeg,OCR variant mapped to FL-116 via reviewer
+synthetic_FL-150_10,synthetic_FL-150_10,calcium propionate,calcium_propionate,FL-150,additive,false,reviewed,reviewer_2,OCR-noisy variant of calcium propionate,OCR variant mapped to FL-150 via reviewer
+synthetic_FL-015_14,synthetic_FL-015_14,modifi3d corn s7arch,corn_starch,FL-015,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of modified corn starch,OCR variant mapped to FL-015 via reviewer
+manual_FL-006_00,manual_FL-006_00,barley flour,barley,FL-006,ingredient,false,reviewed,reviewer_1,Clean reference annotation for barley flour,Exact canonical match to FL-006
+synthetic_FL-009_15,synthetic_FL-009_15,chlckpe@fiour,chickpea_flour,FL-009,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of chickpea flour,OCR variant mapped to FL-009 via reviewer
+synthetic_FL-037_15,synthetic_FL-037_15,rice syrup,rice_syrup,FL-037,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of rice syrup,OCR variant mapped to FL-037 via reviewer
+synthetic_FL-023_10,synthetic_FL-023_10,brown sugar,brown_sugar,FL-023,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of brown sugar,OCR variant mapped to FL-023 via reviewer
+synthetic_FL-134_13,synthetic_FL-134_13,pumpk1n pur3e,pumpkin_puree,FL-134,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of pumpkin puree,OCR variant mapped to FL-134 via reviewer
+synthetic_FL-024_15,synthetic_FL-024_15,cane sugar,cane_sugar,FL-024,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of cane sugar,OCR variant mapped to FL-024 via reviewer
+manual_FL-029_01,manual_FL-029_01,maltose,maltose,FL-029,ingredient,false,reviewed,reviewer_2,Clean reference annotation for maltose,Exact canonical match to FL-029
+manual_FL-104_00,manual_FL-104_00,white pepper,black_pepper,FL-104,ingredient,false,reviewed,reviewer_1,Clean reference annotation for white pepper,Exact canonical match to FL-104
+synthetic_FL-065_07,synthetic_FL-065_07,whey powd3r,whey,FL-065,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of whey powder,OCR variant mapped to FL-065 via reviewer
+synthetic_FL-116_09,synthetic_FL-116_09,nutmeg,nutmeg,FL-116,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of nutmeg,OCR variant mapped to FL-116 via reviewer
+synthetic_FL-016_13,synthetic_FL-016_13,wh34t57@rch,wheat_starch,FL-016,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of wheat starch,OCR variant mapped to FL-016 via reviewer
+manual_FL-110_01,manual_FL-110_01,ginger,ginger,FL-110,ingredient,false,reviewed,reviewer_2,Clean reference annotation for ginger,Exact canonical match to FL-110
+synthetic_FL-120_12,synthetic_FL-120_12,rosem4ry,rosemary,FL-120,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of rosemary,OCR variant mapped to FL-120 via reviewer
+synthetic_FL-010_05,synthetic_FL-010_05,almond flour,almond_flour,FL-010,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of almond flour,OCR variant mapped to FL-010 via reviewer
+synthetic_FL-131_05,synthetic_FL-131_05,(@rr0tpowder,carrot_powder,FL-131,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of carrot powder,OCR variant mapped to FL-131 via reviewer
+manual_FL-120_01,manual_FL-120_01,rosemary,rosemary,FL-120,ingredient,false,reviewed,reviewer_2,Clean reference annotation for rosemary,Exact canonical match to FL-120
+synthetic_FL-163_03,synthetic_FL-163_03,potas5ium c@rb0nate,potassium_carbonate,FL-163,additive,false,reviewed,reviewer_1,OCR-noisy variant of potassium carbonate,OCR variant mapped to FL-163 via reviewer
+synthetic_FL-113_12,synthetic_FL-113_12,chili powder,chili_powder,FL-113,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of chili powder,OCR variant mapped to FL-113 via reviewer
+synthetic_FL-140_09,synthetic_FL-140_09,desiccated coconut,desiccated_coconut,FL-140,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of desiccated coconut,OCR variant mapped to FL-140 via reviewer
+manual_FL-003_01,manual_FL-003_01,rice flour,rice_flour,FL-003,ingredient,false,reviewed,reviewer_2,Clean reference annotation for rice flour,Exact canonical match to FL-003
+synthetic_FL-026_05,synthetic_FL-026_05,glucose syruq,glucose_syrup,FL-026,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of glucose syrup,OCR variant mapped to FL-026 via reviewer
+synthetic_FL-152_14,synthetic_FL-152_14,sodium nitrate,sodium_nitrate,FL-152,additive,false,reviewed,reviewer_3,OCR-noisy variant of sodium nitrate,OCR variant mapped to FL-152 via reviewer
+manual_FL-017_00,manual_FL-017_00,rice starch,rice_flour,FL-017,ingredient,false,reviewed,reviewer_1,Clean reference annotation for rice starch,Exact canonical match to FL-017
+manual_FL-033_01,manual_FL-033_01,agave syrup,agave_syrup,FL-033,ingredient,false,reviewed,reviewer_2,Clean reference annotation for agave syrup,Exact canonical match to FL-033
+manual_FL-021_02,manual_FL-021_02,rice bran,rice_bran,FL-021,ingredient,false,reviewed,reviewer_3,Clean reference annotation for rice bran,Exact canonical match to FL-021
+synthetic_FL-159_06,synthetic_FL-159_06,lecithin,lecithin,FL-159,additive,false,reviewed,reviewer_1,OCR-noisy variant of lecithin,OCR variant mapped to FL-159 via reviewer
+synthetic_FL-155_12,synthetic_FL-155_12,guar gum,guar_gum,FL-155,additive,false,reviewed,reviewer_1,OCR-noisy variant of guar gum,OCR variant mapped to FL-155 via reviewer
+synthetic_FL-131_09,synthetic_FL-131_09,c@rrot powder,carrot_powder,FL-131,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of carrot powder,OCR variant mapped to FL-131 via reviewer
+manual_FL-041_00,manual_FL-041_00,treacle,treacle,FL-041,ingredient,false,reviewed,reviewer_1,Clean reference annotation for treacle,Exact canonical match to FL-041
+synthetic_FL-136_14,synthetic_FL-136_14,garlic puree,garlic_puree,FL-136,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of garlic puree,OCR variant mapped to FL-136 via reviewer
+synthetic_FL-067_08,synthetic_FL-067_08,milk prqtein cqncentr@te,milk_protein_concentrate,FL-067,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of milk protein concentrate,OCR variant mapped to FL-067 via reviewer
+manual_FL-081_01,manual_FL-081_01,soy protein isolate,soy_protein_isolate,FL-081,ingredient,false,reviewed,reviewer_2,Clean reference annotation for soy protein isolate,Exact canonical match to FL-081
+synthetic_FL-017_15,synthetic_FL-017_15,ri(e 5tarch,rice_flour,FL-017,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of rice starch,OCR variant mapped to FL-017 via reviewer
+synthetic_FL-001_10,synthetic_FL-001_10,wheat flour,wheat_flour,FL-001,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of wheat flour,OCR variant mapped to FL-001 via reviewer
+synthetic_FL-010_04,synthetic_FL-010_04,almqnd f1our,almond_flour,FL-010,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of almond flour,OCR variant mapped to FL-010 via reviewer
+synthetic_FL-155_06,synthetic_FL-155_06,guar gum,guar_gum,FL-155,additive,false,reviewed,reviewer_1,OCR-noisy variant of guar gum,OCR variant mapped to FL-155 via reviewer
+synthetic_FL-108_12,synthetic_FL-108_12,cori@nder,coriander,FL-108,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of coriander,OCR variant mapped to FL-108 via reviewer
+manual_FL-101_00,manual_FL-101_00,salt,salt,FL-101,ingredient,false,reviewed,reviewer_1,Clean reference annotation for salt,Exact canonical match to FL-101
+manual_FL-118_00,manual_FL-118_00,basil,basil,FL-118,ingredient,false,reviewed,reviewer_1,Clean reference annotation for basil,Exact canonical match to FL-118
+synthetic_FL-048_11,synthetic_FL-048_11,canola oil,canola_oil,FL-048,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of canola oil,OCR variant mapped to FL-048 via reviewer
+synthetic_FL-068_04,synthetic_FL-068_04,cas3ln,casein,FL-068,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of casein,OCR variant mapped to FL-068 via reviewer
+synthetic_FL-156_10,synthetic_FL-156_10,lo(ust bean gum,locust_bean_gum,FL-156,additive,false,reviewed,reviewer_2,OCR-noisy variant of locust bean gum,OCR variant mapped to FL-156 via reviewer
+synthetic_FL-147_09,synthetic_FL-147_09,phosphoric acid,phosphoric_acid,FL-147,additive,false,reviewed,reviewer_1,OCR-noisy variant of phosphoric acid,OCR variant mapped to FL-147 via reviewer
+synthetic_FL-144_06,synthetic_FL-144_06,aceticacid,acetic_acid,FL-144,additive,false,reviewed,reviewer_1,OCR-noisy variant of acetic acid,OCR variant mapped to FL-144 via reviewer
+synthetic_FL-078_12,synthetic_FL-078_12,egg whi7e qowder,dried_egg_white,FL-078,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of egg white powder,OCR variant mapped to FL-078 via reviewer
+synthetic_FL-015_10,synthetic_FL-015_10,modifledcorn starch,corn_starch,FL-015,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of modified corn starch,OCR variant mapped to FL-015 via reviewer
+manual_FL-100_01,manual_FL-100_01,sesame protein,sesame_protein,FL-100,ingredient,false,reviewed,reviewer_2,Clean reference annotation for sesame protein,Exact canonical match to FL-100
+synthetic_FL-074_14,synthetic_FL-074_14,yogurt powd3r,yogurt,FL-074,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of yogurt powder,OCR variant mapped to FL-074 via reviewer
+synthetic_FL-084_10,synthetic_FL-084_10,pe@ qrotein,pea_protein,FL-084,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of pea protein,OCR variant mapped to FL-084 via reviewer
+synthetic_FL-114_14,synthetic_FL-114_14,cardam0m,cardamom,FL-114,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of cardamom,OCR variant mapped to FL-114 via reviewer
+synthetic_FL-120_03,synthetic_FL-120_03,ro5emary,rosemary,FL-120,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of rosemary,OCR variant mapped to FL-120 via reviewer
+synthetic_FL-118_10,synthetic_FL-118_10,8asil,basil,FL-118,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of basil,OCR variant mapped to FL-118 via reviewer
+synthetic_FL-173_05,synthetic_FL-173_05,aspartam3,aspartame,FL-173,additive,false,reviewed,reviewer_3,OCR-noisy variant of aspartame,OCR variant mapped to FL-173 via reviewer
+synthetic_FL-170_10,synthetic_FL-170_10,xyi1tql,xylitol,FL-170,additive,false,reviewed,reviewer_2,OCR-noisy variant of xylitol,OCR variant mapped to FL-170 via reviewer
+synthetic_FL-177_05,synthetic_FL-177_05,ti7anium dioxide,titanium_dioxide,FL-177,additive,false,reviewed,reviewer_3,OCR-noisy variant of titanium dioxide,OCR variant mapped to FL-177 via reviewer
+synthetic_FL-175_15,synthetic_FL-175_15,steviol glyc0sides,steviol_glycosides,FL-175,additive,false,reviewed,reviewer_1,OCR-noisy variant of steviol glycosides,OCR variant mapped to FL-175 via reviewer
+manual_FL-115_01,manual_FL-115_01,clove,clove,FL-115,ingredient,false,reviewed,reviewer_2,Clean reference annotation for clove,Exact canonical match to FL-115
+synthetic_FL-100_13,synthetic_FL-100_13,sesame qrot3in,sesame_protein,FL-100,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of sesame protein,OCR variant mapped to FL-100 via reviewer
+synthetic_FL-054_10,synthetic_FL-054_10,ri(e bran oil,rice_bran_oil,FL-054,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of rice bran oil,OCR variant mapped to FL-054 via reviewer
+synthetic_FL-053_04,synthetic_FL-053_04,cotton5e3d oil,cottonseed_oil,FL-053,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of cottonseed oil,OCR variant mapped to FL-053 via reviewer
+synthetic_FL-102_11,synthetic_FL-102_11,sea sait,salt,FL-102,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of sea salt,OCR variant mapped to FL-102 via reviewer
+synthetic_FL-067_16,synthetic_FL-067_16,milk prot3ln concentrat3,milk_protein_concentrate,FL-067,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of milk protein concentrate,OCR variant mapped to FL-067 via reviewer
+manual_FL-034_02,manual_FL-034_02,molasses,molasses,FL-034,ingredient,false,reviewed,reviewer_3,Clean reference annotation for molasses,Exact canonical match to FL-034
+synthetic_FL-173_16,synthetic_FL-173_16,aspartame,aspartame,FL-173,additive,false,reviewed,reviewer_2,OCR-noisy variant of aspartame,OCR variant mapped to FL-173 via reviewer
+synthetic_FL-137_08,synthetic_FL-137_08,qot@tq fiake5,potato_flakes,FL-137,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of potato flakes,OCR variant mapped to FL-137 via reviewer
+synthetic_FL-156_08,synthetic_FL-156_08,locus7b3an 6um,locust_bean_gum,FL-156,additive,false,reviewed,reviewer_3,OCR-noisy variant of locust bean gum,OCR variant mapped to FL-156 via reviewer
+synthetic_FL-062_06,synthetic_FL-062_06,milk 9owder,milk_powder,FL-062,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of milk powder,OCR variant mapped to FL-062 via reviewer
+synthetic_FL-031_10,synthetic_FL-031_10,honey,honey,FL-031,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of honey,OCR variant mapped to FL-031 via reviewer
+synthetic_FL-143_11,synthetic_FL-143_11,lactic acid,lactic_acid,FL-143,additive,false,reviewed,reviewer_3,OCR-noisy variant of lactic acid,OCR variant mapped to FL-143 via reviewer
+manual_FL-064_01,manual_FL-064_01,whole milk powder,whole_milk_powder,FL-064,ingredient,false,reviewed,reviewer_2,Clean reference annotation for whole milk powder,Exact canonical match to FL-064
+manual_FL-013_01,manual_FL-013_01,corn starch,corn_starch,FL-013,ingredient,false,reviewed,reviewer_2,Clean reference annotation for corn starch,Exact canonical match to FL-013
+synthetic_FL-045_15,synthetic_FL-045_15,coconut 0ii,coconut_oil,FL-045,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of coconut oil,OCR variant mapped to FL-045 via reviewer
+synthetic_FL-012_16,synthetic_FL-012_16,7apioca s7arch,tapioca_starch,FL-012,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of tapioca starch,OCR variant mapped to FL-012 via reviewer
+synthetic_FL-024_08,synthetic_FL-024_08,cane sug@r,cane_sugar,FL-024,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of cane sugar,OCR variant mapped to FL-024 via reviewer
+synthetic_FL-052_05,synthetic_FL-052_05,peanut oil,peanut_oil,FL-052,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of peanut oil,OCR variant mapped to FL-052 via reviewer
+synthetic_FL-040_10,synthetic_FL-040_10,malt extra(t,malt_extract,FL-040,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of malt extract,OCR variant mapped to FL-040 via reviewer
+synthetic_FL-095_13,synthetic_FL-095_13,f@v4 b3an prote1n,fava_bean_protein,FL-095,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of fava bean protein,OCR variant mapped to FL-095 via reviewer
+synthetic_FL-150_14,synthetic_FL-150_14,calcium qropionat3,calcium_propionate,FL-150,additive,false,reviewed,reviewer_3,OCR-noisy variant of calcium propionate,OCR variant mapped to FL-150 via reviewer
+synthetic_FL-129_04,synthetic_FL-129_04,rasqberry puree,raspberry_puree,FL-129,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of raspberry puree,OCR variant mapped to FL-129 via reviewer
+synthetic_FL-050_06,synthetic_FL-050_06,corn oil,corn_oil,FL-050,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of corn oil,OCR variant mapped to FL-050 via reviewer
+manual_FL-011_02,manual_FL-011_02,coconut flour,coconut_flour,FL-011,ingredient,false,reviewed,reviewer_3,Clean reference annotation for coconut flour,Exact canonical match to FL-011
+manual_FL-032_00,manual_FL-032_00,maple syrup,maple_syrup,FL-032,ingredient,false,reviewed,reviewer_1,Clean reference annotation for maple syrup,Exact canonical match to FL-032
+synthetic_FL-062_07,synthetic_FL-062_07,milk powder,milk_powder,FL-062,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of milk powder,OCR variant mapped to FL-062 via reviewer
+synthetic_FL-089_15,synthetic_FL-089_15,peaflour,pea_flour,FL-089,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of pea flour,OCR variant mapped to FL-089 via reviewer
+manual_FL-171_02,manual_FL-171_02,erythritol,erythritol,FL-171,additive,false,reviewed,reviewer_3,Clean reference annotation for erythritol,Exact canonical match to FL-171
+synthetic_FL-003_07,synthetic_FL-003_07,rice fiour,rice_flour,FL-003,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of rice flour,OCR variant mapped to FL-003 via reviewer
+synthetic_FL-024_13,synthetic_FL-024_13,can3 sugar,cane_sugar,FL-024,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of cane sugar,OCR variant mapped to FL-024 via reviewer
+synthetic_FL-168_13,synthetic_FL-168_13,caicium la(7ate,calcium_lactate,FL-168,additive,false,reviewed,reviewer_2,OCR-noisy variant of calcium lactate,OCR variant mapped to FL-168 via reviewer
+synthetic_FL-023_09,synthetic_FL-023_09,brown 5ugar,brown_sugar,FL-023,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of brown sugar,OCR variant mapped to FL-023 via reviewer
+synthetic_FL-044_12,synthetic_FL-044_12,9alm kerneloil,palm_oil,FL-044,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of palm kernel oil,OCR variant mapped to FL-044 via reviewer
+synthetic_FL-076_05,synthetic_FL-076_05,condensed milk,condensed_milk,FL-076,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of condensed milk,OCR variant mapped to FL-076 via reviewer
+synthetic_FL-162_08,synthetic_FL-162_08,5odium carb0nate,sodium_carbonate,FL-162,additive,false,reviewed,reviewer_3,OCR-noisy variant of sodium carbonate,OCR variant mapped to FL-162 via reviewer
+synthetic_FL-158_07,synthetic_FL-158_07,c@rrageenan,carrageenan,FL-158,additive,false,reviewed,reviewer_2,OCR-noisy variant of carrageenan,OCR variant mapped to FL-158 via reviewer
+synthetic_FL-002_09,synthetic_FL-002_09,whqle whea7 flour,all_purpose_flour,FL-002,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of whole wheat flour,OCR variant mapped to FL-002 via reviewer
+synthetic_FL-083_03,synthetic_FL-083_03,textured 5oy protein,textured_vegetable_protein,FL-083,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of textured soy protein,OCR variant mapped to FL-083 via reviewer
+synthetic_FL-040_15,synthetic_FL-040_15,malt extract,malt_extract,FL-040,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of malt extract,OCR variant mapped to FL-040 via reviewer
+synthetic_FL-125_06,synthetic_FL-125_06,orange juice c0ncentrate,orange_juice_concentrate,FL-125,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of orange juice concentrate,OCR variant mapped to FL-125 via reviewer
+synthetic_FL-007_15,synthetic_FL-007_15,rye flour,rye,FL-007,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of rye flour,OCR variant mapped to FL-007 via reviewer
+manual_FL-171_01,manual_FL-171_01,erythritol,erythritol,FL-171,additive,false,reviewed,reviewer_2,Clean reference annotation for erythritol,Exact canonical match to FL-171
+synthetic_FL-122_05,synthetic_FL-122_05,tomato qowd3r,tomato_paste,FL-122,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of tomato powder,OCR variant mapped to FL-122 via reviewer
+manual_FL-155_01,manual_FL-155_01,guar gum,guar_gum,FL-155,additive,false,reviewed,reviewer_2,Clean reference annotation for guar gum,Exact canonical match to FL-155
+synthetic_FL-166_05,synthetic_FL-166_05,potassium citra7e,potassium_citrate,FL-166,additive,false,reviewed,reviewer_3,OCR-noisy variant of potassium citrate,OCR variant mapped to FL-166 via reviewer
+synthetic_FL-022_06,synthetic_FL-022_06,5ugar,cane_sugar,FL-022,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of sugar,OCR variant mapped to FL-022 via reviewer
+manual_FL-174_02,manual_FL-174_02,acesulfame potassium,acesulfame_potassium,FL-174,additive,false,reviewed,reviewer_3,Clean reference annotation for acesulfame potassium,Exact canonical match to FL-174
+synthetic_FL-082_11,synthetic_FL-082_11,soy protein concentra7e,soy_protein_concentrate,FL-082,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of soy protein concentrate,OCR variant mapped to FL-082 via reviewer
+manual_FL-028_01,manual_FL-028_01,dextrose,dextrose,FL-028,ingredient,false,reviewed,reviewer_2,Clean reference annotation for dextrose,Exact canonical match to FL-028
+synthetic_FL-002_11,synthetic_FL-002_11,whoie wh3at flour,all_purpose_flour,FL-002,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of whole wheat flour,OCR variant mapped to FL-002 via reviewer
+synthetic_FL-081_14,synthetic_FL-081_14,soy pro7ein 1solate,soy_protein_isolate,FL-081,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of soy protein isolate,OCR variant mapped to FL-081 via reviewer
+synthetic_FL-177_12,synthetic_FL-177_12,titanium di0xide,titanium_dioxide,FL-177,additive,false,reviewed,reviewer_1,OCR-noisy variant of titanium dioxide,OCR variant mapped to FL-177 via reviewer
+synthetic_FL-160_05,synthetic_FL-160_05,5odium bicarbonat3,baking_powder,FL-160,additive,false,reviewed,reviewer_3,OCR-noisy variant of sodium bicarbonate,OCR variant mapped to FL-160 via reviewer
+synthetic_FL-029_05,synthetic_FL-029_05,maltose,maltose,FL-029,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of maltose,OCR variant mapped to FL-029 via reviewer
+synthetic_FL-063_04,synthetic_FL-063_04,skimmed milk powder,skim_milk_powder,FL-063,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of skimmed milk powder,OCR variant mapped to FL-063 via reviewer
+synthetic_FL-086_03,synthetic_FL-086_03,wh3a7gluten,vital_wheat_gluten,FL-086,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of wheat gluten,OCR variant mapped to FL-086 via reviewer
+synthetic_FL-027_11,synthetic_FL-027_11,fructose,fructose,FL-027,ingredient,false,reviewed,reviewer_3,OCR-noisy variant of fructose,OCR variant mapped to FL-027 via reviewer
+synthetic_FL-140_13,synthetic_FL-140_13,desiccated co(onut,desiccated_coconut,FL-140,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of desiccated coconut,OCR variant mapped to FL-140 via reviewer
+synthetic_FL-142_13,synthetic_FL-142_13,a5corb1c acid,ascorbic_acid,FL-142,additive,false,reviewed,reviewer_2,OCR-noisy variant of ascorbic acid,OCR variant mapped to FL-142 via reviewer
+synthetic_FL-045_07,synthetic_FL-045_07,c0conut oil,coconut_oil,FL-045,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of coconut oil,OCR variant mapped to FL-045 via reviewer
+synthetic_FL-112_04,synthetic_FL-112_04,onion powd3r,onion,FL-112,ingredient,false,reviewed,reviewer_2,OCR-noisy variant of onion powder,OCR variant mapped to FL-112 via reviewer
+synthetic_FL-070_03,synthetic_FL-070_03,bu7termilk powder,buttermilk,FL-070,ingredient,false,reviewed,reviewer_1,OCR-noisy variant of buttermilk powder,OCR variant mapped to FL-070 via reviewer

@@ -1,0 +1,6968 @@
+{
+  "title": "FoodLence canonical entity coverage and crosswalk audit",
+  "source_files": {
+    "raw_ocr_samples": {
+      "path": "ml/data/raw/ocr_samples.csv",
+      "sha256": "61489fbac0530a4c51e13c58a3b6806fc29f9b83ccb9475ade24bc33003dbaaf",
+      "rows": 760
+    },
+    "annotation_csv_sha256_before_and_after": "3fc2c05d6289222f4a17cf155d562cb36e9df0ed5ed126df8f1418ec9bdfea3f",
+    "seed_sql_sha256": {
+      "seed_ingredients.sql": "942486d2c94cf342d67adf498b3a4246791647cf4a3f36106ebdb31b6e4e7f14",
+      "seed_additives.sql": "479a656e67b2565f55695f2dd0ef65fdb57c7f274528d2772901f4513fc296dd",
+      "seed_mappings.sql": "a7dffca461ba88d8cdbed03ffdc1a7a41b6ba02af6cae2c55f1ed0e18fc456cd",
+      "seed_allergens.sql": "501f71268180cd3f9dab798195a263cb4bc818099c54aefe1a2af1f6715becb9"
+    },
+    "crosswalk_sha256_before": "dbcb421a4500dca62ea0783d1b0ee7f3588456deff2ca0a0672638c91061ea63"
+  },
+  "method": {
+    "segmenter": "ml.inference.segment (production implementation)",
+    "text_matching": "NFKC/casefold, underscore and punctuation normalization, exact token-boundary phrase matches",
+    "additive_codes": "Seed E-numbers matched as E### or INS ### with optional spacing/hyphen",
+    "frequency_definition": "Distinct OCR capture rows with a match; literal segment occurrences are counted separately.",
+    "crosswalk_rule": "Only exact taxonomy canonical-name/alias matches to seed canonical names, slug spellings, or explicit SQL aliases are activated."
+  },
+  "seed_counts": {
+    "core_ingredient_rows": 186,
+    "unique_core_slugs": 186,
+    "curated_alias_rows": 97,
+    "unique_alias_entities": 67,
+    "additive_rows": 137,
+    "unique_additive_slugs": 137,
+    "distinct_seed_entity_slugs": 323,
+    "allergen_mapping_rows": 165,
+    "allergen_groups": 10,
+    "additive_categories": 10,
+    "entity_types": {
+      "allergen_source": 150,
+      "neutral": 36,
+      "additive": 137
+    },
+    "seed_additives_with_e_number": 137
+  },
+  "ocr_counts": {
+    "capture_rows": 760,
+    "nonempty_ocr_rows": 729,
+    "empty_ocr_rows": 31,
+    "segments_from_production_segmenter": 13702,
+    "seed_entities_seen": 173,
+    "e_or_ins_code_occurrences": 367,
+    "ambiguous_seed_surface_forms": 0,
+    "missing_seed_classes_seen_in_ocr": 42
+  },
+  "crosswalk_alignment": {
+    "taxonomy_class_count": 180,
+    "input_crosswalk_rows": 180,
+    "safe_seed_mappings": 79,
+    "corrected_slug_mappings": 32,
+    "missing_slug_classes_after_32_known_prefix_repairs": 72,
+    "seed_slug_present_but_semantic_conflict": 29,
+    "unresolved_class_count": 101,
+    "ambiguous_alias_collision_classes": 0,
+    "expected_71_missing_slugs_confirmed": false,
+    "original_crosswalk_slugs_absent_from_seed": 103,
+    "corrected_mappings_from_absent_slugs": 31,
+    "corrected_mappings_replacing_existing_semantic_conflicts": 1,
+    "reconciliation_note": "The source crosswalk had 103 slugs absent from the seed. Of 32 corrections, 31 replaced absent slugs; FL-141 replaced the present but semantically incompatible citric_acid_anhydrous with e330_citric_acid. Therefore 72 missing-slug classes remain (103 - 31), rather than the brief expected 71."
+  },
+  "corrected_crosswalk_mappings": [
+    {
+      "fl_class_id": "FL-141",
+      "canonical_name": "citric acid",
+      "old_slug": "citric_acid_anhydrous",
+      "new_slug": "e330_citric_acid"
+    },
+    {
+      "fl_class_id": "FL-142",
+      "canonical_name": "ascorbic acid",
+      "old_slug": "ascorbic_acid",
+      "new_slug": "e300_ascorbic_acid"
+    },
+    {
+      "fl_class_id": "FL-143",
+      "canonical_name": "lactic acid",
+      "old_slug": "lactic_acid",
+      "new_slug": "e270_lactic_acid"
+    },
+    {
+      "fl_class_id": "FL-144",
+      "canonical_name": "acetic acid",
+      "old_slug": "acetic_acid",
+      "new_slug": "e260_acetic_acid"
+    },
+    {
+      "fl_class_id": "FL-146",
+      "canonical_name": "tartaric acid",
+      "old_slug": "tartaric_acid",
+      "new_slug": "e334_tartaric_acid"
+    },
+    {
+      "fl_class_id": "FL-147",
+      "canonical_name": "phosphoric acid",
+      "old_slug": "phosphoric_acid",
+      "new_slug": "e338_phosphoric_acid"
+    },
+    {
+      "fl_class_id": "FL-148",
+      "canonical_name": "sodium benzoate",
+      "old_slug": "sodium_benzoate",
+      "new_slug": "e211_sodium_benzoate"
+    },
+    {
+      "fl_class_id": "FL-149",
+      "canonical_name": "potassium sorbate",
+      "old_slug": "potassium_sorbate",
+      "new_slug": "e202_potassium_sorbate"
+    },
+    {
+      "fl_class_id": "FL-150",
+      "canonical_name": "calcium propionate",
+      "old_slug": "calcium_propionate",
+      "new_slug": "e282_calcium_propionate"
+    },
+    {
+      "fl_class_id": "FL-151",
+      "canonical_name": "sodium nitrite",
+      "old_slug": "sodium_nitrite",
+      "new_slug": "e250_sodium_nitrite"
+    },
+    {
+      "fl_class_id": "FL-152",
+      "canonical_name": "sodium nitrate",
+      "old_slug": "sodium_nitrate",
+      "new_slug": "e251_sodium_nitrate"
+    },
+    {
+      "fl_class_id": "FL-153",
+      "canonical_name": "monosodium glutamate",
+      "old_slug": "monosodium_glutamate",
+      "new_slug": "e621_monosodium_glutamate"
+    },
+    {
+      "fl_class_id": "FL-154",
+      "canonical_name": "xanthan gum",
+      "old_slug": "xanthan_gum",
+      "new_slug": "e415_xanthan_gum"
+    },
+    {
+      "fl_class_id": "FL-155",
+      "canonical_name": "guar gum",
+      "old_slug": "guar_gum",
+      "new_slug": "e412_guar_gum"
+    },
+    {
+      "fl_class_id": "FL-156",
+      "canonical_name": "locust bean gum",
+      "old_slug": "locust_bean_gum",
+      "new_slug": "e410_locust_bean_gum"
+    },
+    {
+      "fl_class_id": "FL-157",
+      "canonical_name": "pectin",
+      "old_slug": "pectin",
+      "new_slug": "e440_pectin"
+    },
+    {
+      "fl_class_id": "FL-158",
+      "canonical_name": "carrageenan",
+      "old_slug": "carrageenan",
+      "new_slug": "e407_carrageenan"
+    },
+    {
+      "fl_class_id": "FL-159",
+      "canonical_name": "lecithin",
+      "old_slug": "lecithin",
+      "new_slug": "e322_lecithin"
+    },
+    {
+      "fl_class_id": "FL-161",
+      "canonical_name": "calcium carbonate",
+      "old_slug": "calcium_carbonate",
+      "new_slug": "e170_calcium_carbonate"
+    },
+    {
+      "fl_class_id": "FL-164",
+      "canonical_name": "calcium chloride",
+      "old_slug": "calcium_chloride",
+      "new_slug": "e509_calcium_chloride"
+    },
+    {
+      "fl_class_id": "FL-165",
+      "canonical_name": "sodium citrate",
+      "old_slug": "sodium_citrate",
+      "new_slug": "e331_sodium_citrate"
+    },
+    {
+      "fl_class_id": "FL-166",
+      "canonical_name": "potassium citrate",
+      "old_slug": "potassium_citrate",
+      "new_slug": "e332_potassium_citrate"
+    },
+    {
+      "fl_class_id": "FL-169",
+      "canonical_name": "sorbitol",
+      "old_slug": "sorbitol",
+      "new_slug": "e420_sorbitol"
+    },
+    {
+      "fl_class_id": "FL-170",
+      "canonical_name": "xylitol",
+      "old_slug": "xylitol",
+      "new_slug": "e967_xylitol"
+    },
+    {
+      "fl_class_id": "FL-171",
+      "canonical_name": "erythritol",
+      "old_slug": "erythritol",
+      "new_slug": "e968_erythritol"
+    },
+    {
+      "fl_class_id": "FL-172",
+      "canonical_name": "sucralose",
+      "old_slug": "sucralose",
+      "new_slug": "e955_sucralose"
+    },
+    {
+      "fl_class_id": "FL-173",
+      "canonical_name": "aspartame",
+      "old_slug": "aspartame",
+      "new_slug": "e951_aspartame"
+    },
+    {
+      "fl_class_id": "FL-175",
+      "canonical_name": "steviol glycosides",
+      "old_slug": "steviol_glycosides",
+      "new_slug": "e960_steviol_glycosides"
+    },
+    {
+      "fl_class_id": "FL-176",
+      "canonical_name": "silicon dioxide",
+      "old_slug": "silicon_dioxide",
+      "new_slug": "e551_silicon_dioxide"
+    },
+    {
+      "fl_class_id": "FL-177",
+      "canonical_name": "titanium dioxide",
+      "old_slug": "titanium_dioxide",
+      "new_slug": "e171_titanium_dioxide"
+    },
+    {
+      "fl_class_id": "FL-178",
+      "canonical_name": "riboflavin",
+      "old_slug": "riboflavin",
+      "new_slug": "e101_riboflavin"
+    },
+    {
+      "fl_class_id": "FL-180",
+      "canonical_name": "glycerol",
+      "old_slug": "glycerol",
+      "new_slug": "e422_glycerol"
+    }
+  ],
+  "missing_seed_slug_classes": [
+    {
+      "fl_class_id": "FL-004",
+      "canonical_name": "corn flour",
+      "old_slug": "corn_flour",
+      "proposed_slug": "corn_flour",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "16",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-009",
+      "canonical_name": "chickpea flour",
+      "old_slug": "chickpea_flour",
+      "proposed_slug": "chickpea_flour",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "6",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-011",
+      "canonical_name": "coconut flour",
+      "old_slug": "coconut_flour",
+      "proposed_slug": "coconut_flour",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-019",
+      "canonical_name": "rolled oats",
+      "old_slug": "rolled_oats",
+      "proposed_slug": "rolled_oats",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "11",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-021",
+      "canonical_name": "rice bran",
+      "old_slug": "rice_bran",
+      "proposed_slug": "rice_bran",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "14",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-027",
+      "canonical_name": "fructose",
+      "old_slug": "fructose",
+      "proposed_slug": "fructose",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "10",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-029",
+      "canonical_name": "maltose",
+      "old_slug": "maltose",
+      "proposed_slug": "maltose",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "3",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-031",
+      "canonical_name": "honey",
+      "old_slug": "honey",
+      "proposed_slug": "honey",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "30",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-032",
+      "canonical_name": "maple syrup",
+      "old_slug": "maple_syrup",
+      "proposed_slug": "maple_syrup",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-033",
+      "canonical_name": "agave syrup",
+      "old_slug": "agave_syrup",
+      "proposed_slug": "agave_syrup",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-034",
+      "canonical_name": "molasses",
+      "old_slug": "molasses",
+      "proposed_slug": "molasses",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "10",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-035",
+      "canonical_name": "invert sugar syrup",
+      "old_slug": "invert_sugar_syrup",
+      "proposed_slug": "invert_sugar_syrup",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "6",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-037",
+      "canonical_name": "rice syrup",
+      "old_slug": "rice_syrup",
+      "proposed_slug": "rice_syrup",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-038",
+      "canonical_name": "date syrup",
+      "old_slug": "date_syrup",
+      "proposed_slug": "date_syrup",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-039",
+      "canonical_name": "coconut sugar",
+      "old_slug": "coconut_sugar",
+      "proposed_slug": "coconut_sugar",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-041",
+      "canonical_name": "treacle",
+      "old_slug": "treacle",
+      "proposed_slug": "treacle",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-046",
+      "canonical_name": "olive oil",
+      "old_slug": "olive_oil",
+      "proposed_slug": "olive_oil",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "5",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-047",
+      "canonical_name": "soybean oil",
+      "old_slug": "soybean_oil",
+      "proposed_slug": "soybean_oil",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "18",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-050",
+      "canonical_name": "corn oil",
+      "old_slug": "corn_oil",
+      "proposed_slug": "corn_oil",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-053",
+      "canonical_name": "cottonseed oil",
+      "old_slug": "cottonseed_oil",
+      "proposed_slug": "cottonseed_oil",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "1",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-054",
+      "canonical_name": "rice bran oil",
+      "old_slug": "rice_bran_oil",
+      "proposed_slug": "rice_bran_oil",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "9",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-055",
+      "canonical_name": "safflower oil",
+      "old_slug": "safflower_oil",
+      "proposed_slug": "safflower_oil",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-056",
+      "canonical_name": "avocado oil",
+      "old_slug": "avocado_oil",
+      "proposed_slug": "avocado_oil",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-060",
+      "canonical_name": "shortening",
+      "old_slug": "shortening",
+      "proposed_slug": "shortening",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "10",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-067",
+      "canonical_name": "milk protein concentrate",
+      "old_slug": "milk_protein_concentrate",
+      "proposed_slug": "milk_protein_concentrate",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "5",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-075",
+      "canonical_name": "milk solids",
+      "old_slug": "milk_solids",
+      "proposed_slug": "milk_solids",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "97",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-084",
+      "canonical_name": "pea protein",
+      "old_slug": "pea_protein",
+      "proposed_slug": "pea_protein",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "6",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-085",
+      "canonical_name": "rice protein",
+      "old_slug": "rice_protein",
+      "proposed_slug": "rice_protein",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "3",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-088",
+      "canonical_name": "lentil flour",
+      "old_slug": "lentil_flour",
+      "proposed_slug": "lentil_flour",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-089",
+      "canonical_name": "pea flour",
+      "old_slug": "pea_flour",
+      "proposed_slug": "pea_flour",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-092",
+      "canonical_name": "sunflower protein",
+      "old_slug": "sunflower_protein",
+      "proposed_slug": "sunflower_protein",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-093",
+      "canonical_name": "pumpkin seed protein",
+      "old_slug": "pumpkin_seed_protein",
+      "proposed_slug": "pumpkin_seed_protein",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-094",
+      "canonical_name": "hemp protein",
+      "old_slug": "hemp_protein",
+      "proposed_slug": "hemp_protein",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-095",
+      "canonical_name": "fava bean protein",
+      "old_slug": "fava_bean_protein",
+      "proposed_slug": "fava_bean_protein",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-096",
+      "canonical_name": "chickpea protein",
+      "old_slug": "chickpea_protein",
+      "proposed_slug": "chickpea_protein",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-097",
+      "canonical_name": "potato protein",
+      "old_slug": "potato_protein",
+      "proposed_slug": "potato_protein",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "3",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-098",
+      "canonical_name": "oat protein",
+      "old_slug": "oat_protein",
+      "proposed_slug": "oat_protein",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-099",
+      "canonical_name": "almond protein",
+      "old_slug": "almond_protein",
+      "proposed_slug": "almond_protein",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-100",
+      "canonical_name": "sesame protein",
+      "old_slug": "sesame_protein",
+      "proposed_slug": "sesame_protein",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-105",
+      "canonical_name": "paprika",
+      "old_slug": "paprika",
+      "proposed_slug": "paprika",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "35",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-107",
+      "canonical_name": "cumin",
+      "old_slug": "cumin",
+      "proposed_slug": "cumin",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "20",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-108",
+      "canonical_name": "coriander",
+      "old_slug": "coriander",
+      "proposed_slug": "coriander",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "16",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-113",
+      "canonical_name": "chili powder",
+      "old_slug": "chili_powder",
+      "proposed_slug": "chili_powder",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "2",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-115",
+      "canonical_name": "clove",
+      "old_slug": "clove",
+      "proposed_slug": "clove",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "11",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-116",
+      "canonical_name": "nutmeg",
+      "old_slug": "nutmeg",
+      "proposed_slug": "nutmeg",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "14",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-117",
+      "canonical_name": "oregano",
+      "old_slug": "oregano",
+      "proposed_slug": "oregano",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "2",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-118",
+      "canonical_name": "basil",
+      "old_slug": "basil",
+      "proposed_slug": "basil",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "6",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-119",
+      "canonical_name": "thyme",
+      "old_slug": "thyme",
+      "proposed_slug": "thyme",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "4",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-120",
+      "canonical_name": "rosemary",
+      "old_slug": "rosemary",
+      "proposed_slug": "rosemary",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "6",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-123",
+      "canonical_name": "apple juice concentrate",
+      "old_slug": "apple_juice_concentrate",
+      "proposed_slug": "apple_juice_concentrate",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-124",
+      "canonical_name": "lemon juice concentrate",
+      "old_slug": "lemon_juice_concentrate",
+      "proposed_slug": "lemon_juice_concentrate",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "2",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-125",
+      "canonical_name": "orange juice concentrate",
+      "old_slug": "orange_juice_concentrate",
+      "proposed_slug": "orange_juice_concentrate",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-126",
+      "canonical_name": "mango puree",
+      "old_slug": "mango_puree",
+      "proposed_slug": "mango_puree",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-127",
+      "canonical_name": "banana puree",
+      "old_slug": "banana_puree",
+      "proposed_slug": "banana_puree",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "5",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-128",
+      "canonical_name": "strawberry puree",
+      "old_slug": "strawberry_puree",
+      "proposed_slug": "strawberry_puree",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "4",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-129",
+      "canonical_name": "raspberry puree",
+      "old_slug": "raspberry_puree",
+      "proposed_slug": "raspberry_puree",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "3",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-130",
+      "canonical_name": "pineapple juice concentrate",
+      "old_slug": "pineapple_juice_concentrate",
+      "proposed_slug": "pineapple_juice_concentrate",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-131",
+      "canonical_name": "carrot powder",
+      "old_slug": "carrot_powder",
+      "proposed_slug": "carrot_powder",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-132",
+      "canonical_name": "beetroot powder",
+      "old_slug": "beetroot_powder",
+      "proposed_slug": "beetroot_powder",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-133",
+      "canonical_name": "spinach powder",
+      "old_slug": "spinach_powder",
+      "proposed_slug": "spinach_powder",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-134",
+      "canonical_name": "pumpkin puree",
+      "old_slug": "pumpkin_puree",
+      "proposed_slug": "pumpkin_puree",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-135",
+      "canonical_name": "onion flakes",
+      "old_slug": "onion_flakes",
+      "proposed_slug": "onion_flakes",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "3",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-136",
+      "canonical_name": "garlic puree",
+      "old_slug": "garlic_puree",
+      "proposed_slug": "garlic_puree",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-137",
+      "canonical_name": "potato flakes",
+      "old_slug": "potato_flakes",
+      "proposed_slug": "potato_flakes",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "3",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-140",
+      "canonical_name": "desiccated coconut",
+      "old_slug": "desiccated_coconut",
+      "proposed_slug": "desiccated_coconut",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "3",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-145",
+      "canonical_name": "malic acid",
+      "old_slug": "malic_acid",
+      "proposed_slug": "malic_acid",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "4",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-162",
+      "canonical_name": "sodium carbonate",
+      "old_slug": "sodium_carbonate",
+      "proposed_slug": "sodium_carbonate",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "6",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-163",
+      "canonical_name": "potassium carbonate",
+      "old_slug": "potassium_carbonate",
+      "proposed_slug": "potassium_carbonate",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "3",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-167",
+      "canonical_name": "sodium lactate",
+      "old_slug": "sodium_lactate",
+      "proposed_slug": "sodium_lactate",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-168",
+      "canonical_name": "calcium lactate",
+      "old_slug": "calcium_lactate",
+      "proposed_slug": "calcium_lactate",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "3",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-174",
+      "canonical_name": "acesulfame potassium",
+      "old_slug": "acesulfame_potassium",
+      "proposed_slug": "acesulfame_potassium",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "1",
+      "recommendation": "review_seed_addition"
+    },
+    {
+      "fl_class_id": "FL-179",
+      "canonical_name": "tocopherol",
+      "old_slug": "tocopherol",
+      "proposed_slug": "tocopherol",
+      "mapping_status": "missing_seed_entity",
+      "ocr_frequency": "5",
+      "recommendation": "review_seed_addition"
+    }
+  ],
+  "existing_slug_semantic_conflicts": [
+    {
+      "fl_class_id": "FL-002",
+      "canonical_name": "whole wheat flour",
+      "old_slug": "all_purpose_flour",
+      "proposed_slug": "whole_wheat_flour",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "13",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-005",
+      "canonical_name": "oat flour",
+      "old_slug": "rice_flour",
+      "proposed_slug": "oat_flour",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "4",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-006",
+      "canonical_name": "barley flour",
+      "old_slug": "barley",
+      "proposed_slug": "barley_flour",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "15",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-007",
+      "canonical_name": "rye flour",
+      "old_slug": "rye",
+      "proposed_slug": "rye_flour",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-008",
+      "canonical_name": "buckwheat flour",
+      "old_slug": "almond_flour",
+      "proposed_slug": "buckwheat_flour",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-015",
+      "canonical_name": "modified corn starch",
+      "old_slug": "corn_starch",
+      "proposed_slug": "modified_corn_starch",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-017",
+      "canonical_name": "rice starch",
+      "old_slug": "rice_flour",
+      "proposed_slug": "rice_starch",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-022",
+      "canonical_name": "sugar",
+      "old_slug": "cane_sugar",
+      "proposed_slug": "sugar",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "373",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-025",
+      "canonical_name": "icing sugar",
+      "old_slug": "cane_sugar",
+      "proposed_slug": "icing_sugar",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-036",
+      "canonical_name": "corn syrup",
+      "old_slug": "high_fructose_corn_syrup",
+      "proposed_slug": "corn_syrup",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "11",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-044",
+      "canonical_name": "palm kernel oil",
+      "old_slug": "palm_oil",
+      "proposed_slug": "palm_kernel_oil",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "3",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-049",
+      "canonical_name": "rapeseed oil",
+      "old_slug": "canola_oil",
+      "proposed_slug": "rapeseed_oil",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "12",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-061",
+      "canonical_name": "vegetable fat",
+      "old_slug": "palm_olein",
+      "proposed_slug": "vegetable_fat",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "52",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-063",
+      "canonical_name": "skimmed milk powder",
+      "old_slug": "skim_milk_powder",
+      "proposed_slug": "skimmed_milk_powder",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "16",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-065",
+      "canonical_name": "whey powder",
+      "old_slug": "whey",
+      "proposed_slug": "whey_powder",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "15",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-070",
+      "canonical_name": "buttermilk powder",
+      "old_slug": "buttermilk",
+      "proposed_slug": "buttermilk_powder",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-071",
+      "canonical_name": "cream powder",
+      "old_slug": "cream",
+      "proposed_slug": "cream_powder",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-074",
+      "canonical_name": "yogurt powder",
+      "old_slug": "yogurt",
+      "proposed_slug": "yogurt_powder",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-078",
+      "canonical_name": "egg white powder",
+      "old_slug": "dried_egg_white",
+      "proposed_slug": "egg_white_powder",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-079",
+      "canonical_name": "egg yolk powder",
+      "old_slug": "dried_egg_yolk",
+      "proposed_slug": "egg_yolk_powder",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "2",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-080",
+      "canonical_name": "liquid egg",
+      "old_slug": "whole_egg",
+      "proposed_slug": "liquid_egg",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-083",
+      "canonical_name": "textured soy protein",
+      "old_slug": "textured_vegetable_protein",
+      "proposed_slug": "textured_soy_protein",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "0",
+      "recommendation": "defer_or_drop_unobserved"
+    },
+    {
+      "fl_class_id": "FL-086",
+      "canonical_name": "wheat gluten",
+      "old_slug": "vital_wheat_gluten",
+      "proposed_slug": "wheat_gluten",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "5",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-102",
+      "canonical_name": "sea salt",
+      "old_slug": "salt",
+      "proposed_slug": "sea_salt",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "18",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-104",
+      "canonical_name": "white pepper",
+      "old_slug": "black_pepper",
+      "proposed_slug": "white_pepper",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "3",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-111",
+      "canonical_name": "garlic powder",
+      "old_slug": "garlic",
+      "proposed_slug": "garlic_powder",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "27",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-112",
+      "canonical_name": "onion powder",
+      "old_slug": "onion",
+      "proposed_slug": "onion_powder",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "23",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-122",
+      "canonical_name": "tomato powder",
+      "old_slug": "tomato_paste",
+      "proposed_slug": "tomato_powder",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "10",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    },
+    {
+      "fl_class_id": "FL-160",
+      "canonical_name": "sodium bicarbonate",
+      "old_slug": "baking_powder",
+      "proposed_slug": "sodium_bicarbonate",
+      "mapping_status": "existing_slug_semantic_conflict",
+      "ocr_frequency": "14",
+      "recommendation": "review_seed_mapping_or_add_entity"
+    }
+  ],
+  "ambiguous_surface_forms": {},
+  "entity_frequency": [
+    {
+      "slug": "all_purpose_flour",
+      "canonical_name": "All-Purpose Flour",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 3,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "All-Purpose Flour": 3,
+        "all_purpose_flour": 3
+      }
+    },
+    {
+      "slug": "almond",
+      "canonical_name": "Almond",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 23,
+      "segment_occurrences": 45,
+      "matched_terms": {
+        "Almond": 22,
+        "almond": 22,
+        "Badam": 1
+      }
+    },
+    {
+      "slug": "almond_flour",
+      "canonical_name": "Almond Flour",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "Almond Meal": 1
+      }
+    },
+    {
+      "slug": "almond_paste",
+      "canonical_name": "Almond Paste",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "anchovy",
+      "canonical_name": "Anchovy",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "anchovy_paste",
+      "canonical_name": "Anchovy Paste",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "baking_powder",
+      "canonical_name": "Baking Powder",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 17,
+      "segment_occurrences": 34,
+      "matched_terms": {
+        "Baking Powder": 17,
+        "baking_powder": 17
+      }
+    },
+    {
+      "slug": "barley",
+      "canonical_name": "Barley",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 46,
+      "segment_occurrences": 102,
+      "matched_terms": {
+        "Barley": 51,
+        "barley": 51
+      }
+    },
+    {
+      "slug": "beet_sugar",
+      "canonical_name": "Beet Sugar",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "black_pepper",
+      "canonical_name": "Black Pepper",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 15,
+      "segment_occurrences": 30,
+      "matched_terms": {
+        "Black Pepper": 15,
+        "black_pepper": 15
+      }
+    },
+    {
+      "slug": "black_sesame_seed",
+      "canonical_name": "Black Sesame Seed",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SESAME",
+          "allergen_group_name": "Sesame",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "black_walnut",
+      "canonical_name": "Black Walnut",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "blue_crab",
+      "canonical_name": "Blue Crab",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "bovine_colostrum",
+      "canonical_name": "Bovine Colostrum",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "brazil_nut",
+      "canonical_name": "Brazil Nut",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "bread_flour",
+      "canonical_name": "Bread Flour",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "brown_sugar",
+      "canonical_name": "Brown Sugar",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 17,
+      "segment_occurrences": 34,
+      "matched_terms": {
+        "Brown Sugar": 17,
+        "brown_sugar": 17
+      }
+    },
+    {
+      "slug": "bulgur",
+      "canonical_name": "Bulgur",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "butter",
+      "canonical_name": "Butter",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 118,
+      "segment_occurrences": 266,
+      "matched_terms": {
+        "butter": 133,
+        "Butter": 133
+      }
+    },
+    {
+      "slug": "butter_oil",
+      "canonical_name": "Butter Oil",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 1,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "Butter Oil": 1,
+        "butter_oil": 1
+      }
+    },
+    {
+      "slug": "buttermilk",
+      "canonical_name": "Buttermilk",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 5,
+      "segment_occurrences": 10,
+      "matched_terms": {
+        "Buttermilk": 5,
+        "buttermilk": 5
+      }
+    },
+    {
+      "slug": "calcium_caseinate",
+      "canonical_name": "Calcium Caseinate",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "cane_sugar",
+      "canonical_name": "Cane Sugar",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 4,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "Cane Sugar": 2,
+        "cane_sugar": 2,
+        "Refined Sugar": 2
+      }
+    },
+    {
+      "slug": "canola_oil",
+      "canonical_name": "Canola Oil",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 17,
+      "segment_occurrences": 38,
+      "matched_terms": {
+        "Canola Oil": 19,
+        "canola_oil": 19
+      }
+    },
+    {
+      "slug": "cardamom",
+      "canonical_name": "Cardamom",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 10,
+      "segment_occurrences": 26,
+      "matched_terms": {
+        "Cardamom": 13,
+        "cardamom": 13
+      }
+    },
+    {
+      "slug": "casein",
+      "canonical_name": "Casein",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "cashew",
+      "canonical_name": "Cashew",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 14,
+      "segment_occurrences": 29,
+      "matched_terms": {
+        "Cashew": 14,
+        "cashew": 14,
+        "Cashew Nut": 1
+      }
+    },
+    {
+      "slug": "cashew_butter",
+      "canonical_name": "Cashew Butter",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "cheddar_cheese",
+      "canonical_name": "Cheddar Cheese",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 15,
+      "segment_occurrences": 36,
+      "matched_terms": {
+        "Cheddar Cheese": 18,
+        "cheddar_cheese": 18
+      }
+    },
+    {
+      "slug": "cheese",
+      "canonical_name": "Cheese",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 55,
+      "segment_occurrences": 202,
+      "matched_terms": {
+        "cheese": 101,
+        "Cheese": 101
+      }
+    },
+    {
+      "slug": "chestnut",
+      "canonical_name": "Chestnut",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "cinnamon",
+      "canonical_name": "Cinnamon",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 25,
+      "segment_occurrences": 50,
+      "matched_terms": {
+        "Cinnamon": 25,
+        "cinnamon": 25
+      }
+    },
+    {
+      "slug": "citric_acid_anhydrous",
+      "canonical_name": "Citric Acid Anhydrous",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "clam",
+      "canonical_name": "Clam",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "cocoa_butter",
+      "canonical_name": "Cocoa Butter",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 50,
+      "segment_occurrences": 112,
+      "matched_terms": {
+        "Cocoa Butter": 56,
+        "cocoa_butter": 56
+      }
+    },
+    {
+      "slug": "cocoa_mass",
+      "canonical_name": "Cocoa Mass",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 4,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Cocoa Mass": 4,
+        "cocoa_mass": 4
+      }
+    },
+    {
+      "slug": "cocoa_powder",
+      "canonical_name": "Cocoa Powder",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 31,
+      "segment_occurrences": 62,
+      "matched_terms": {
+        "Cocoa Powder": 31,
+        "cocoa_powder": 31
+      }
+    },
+    {
+      "slug": "coconut_milk",
+      "canonical_name": "Coconut Milk",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "coconut_oil",
+      "canonical_name": "Coconut Oil",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 17,
+      "segment_occurrences": 34,
+      "matched_terms": {
+        "Coconut Oil": 17,
+        "coconut_oil": 17
+      }
+    },
+    {
+      "slug": "cod",
+      "canonical_name": "Cod",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 1,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "Cod": 1,
+        "cod": 1
+      }
+    },
+    {
+      "slug": "condensed_milk",
+      "canonical_name": "Condensed Milk",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 3,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "Condensed Milk": 3,
+        "condensed_milk": 3
+      }
+    },
+    {
+      "slug": "corn_starch",
+      "canonical_name": "Corn Starch",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 32,
+      "segment_occurrences": 50,
+      "matched_terms": {
+        "Corn Starch": 18,
+        "corn_starch": 18,
+        "Cornflour": 12,
+        "Maize Starch": 2
+      }
+    },
+    {
+      "slug": "couscous",
+      "canonical_name": "Couscous",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "cow_milk",
+      "canonical_name": "Cow Milk",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "crab",
+      "canonical_name": "Crab",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "crayfish",
+      "canonical_name": "Crayfish",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "cream",
+      "canonical_name": "Cream",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 41,
+      "segment_occurrences": 94,
+      "matched_terms": {
+        "Cream": 47,
+        "cream": 47
+      }
+    },
+    {
+      "slug": "curd",
+      "canonical_name": "Curd",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "demineralized_whey",
+      "canonical_name": "Demineralized Whey",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "dextrose",
+      "canonical_name": "Dextrose",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 51,
+      "segment_occurrences": 110,
+      "matched_terms": {
+        "Dextrose": 55,
+        "dextrose": 55
+      }
+    },
+    {
+      "slug": "dried_egg_white",
+      "canonical_name": "Dried Egg White",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "dried_egg_yolk",
+      "canonical_name": "Dried Egg Yolk",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "durum_wheat",
+      "canonical_name": "Durum Wheat",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 4,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Durum Wheat": 4,
+        "durum_wheat": 4
+      }
+    },
+    {
+      "slug": "e100_curcumin",
+      "canonical_name": "Curcumin",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E100",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "E/INS E100": 1
+      }
+    },
+    {
+      "slug": "e101_riboflavin",
+      "canonical_name": "Riboflavin",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E101",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 39,
+      "segment_occurrences": 39,
+      "matched_terms": {
+        "Riboflavin": 39
+      }
+    },
+    {
+      "slug": "e102_tartrazine",
+      "canonical_name": "Tartrazine",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E102",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "E/INS E102": 1
+      }
+    },
+    {
+      "slug": "e104_quinoline_yellow",
+      "canonical_name": "Quinoline Yellow",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E104",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e1105_lysozyme",
+      "canonical_name": "Lysozyme",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E1105",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "3",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "E/INS E1105": 1
+      }
+    },
+    {
+      "slug": "e110_sunset_yellow",
+      "canonical_name": "Sunset Yellow FCF",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E110",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 6,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Sunset Yellow FCF": 3,
+        "E/INS E110": 5
+      }
+    },
+    {
+      "slug": "e120_carmine",
+      "canonical_name": "Carmine",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E120",
+      "additive_category": "COLOUR",
+      "concern_level": "3",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 4,
+      "matched_terms": {
+        "Carmine": 4
+      }
+    },
+    {
+      "slug": "e122_carmoisine",
+      "canonical_name": "Carmoisine",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E122",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 2,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "E/INS E122": 2
+      }
+    },
+    {
+      "slug": "e123_amaranth",
+      "canonical_name": "Amaranth",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E123",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 10,
+      "segment_occurrences": 10,
+      "matched_terms": {
+        "Amaranth": 10
+      }
+    },
+    {
+      "slug": "e124_ponceau_4r",
+      "canonical_name": "Ponceau 4R",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E124",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 2,
+      "segment_occurrences": 4,
+      "matched_terms": {
+        "Ponceau 4R": 2,
+        "E/INS E124": 2
+      }
+    },
+    {
+      "slug": "e127_erythrosine",
+      "canonical_name": "Erythrosine",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E127",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e129_allura_red",
+      "canonical_name": "Allura Red AC",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E129",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "E/INS E129": 2,
+        "Allura Red AC": 1
+      }
+    },
+    {
+      "slug": "e131_patent_blue_v",
+      "canonical_name": "Patent Blue V",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E131",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e132_indigotine",
+      "canonical_name": "Indigotine",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E132",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "E/INS E132": 1
+      }
+    },
+    {
+      "slug": "e133_brilliant_blue",
+      "canonical_name": "Brilliant Blue FCF",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E133",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "E/INS E133": 1
+      }
+    },
+    {
+      "slug": "e140_chlorophyll",
+      "canonical_name": "Chlorophyll",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E140",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e141_copper_chlorophyll",
+      "canonical_name": "Copper Chlorophyll",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E141",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e150a_plain_caramel",
+      "canonical_name": "Plain Caramel",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E150a",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "Plain Caramel": 3,
+        "E/INS E150a": 3
+      }
+    },
+    {
+      "slug": "e150b_caustic_sulfite_caramel",
+      "canonical_name": "Caustic Sulfite Caramel",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E150b",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e150c_ammonia_caramel",
+      "canonical_name": "Ammonia Caramel",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E150c",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 2,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "E/INS E150c": 2
+      }
+    },
+    {
+      "slug": "e150d_sulfite_ammonia_caramel",
+      "canonical_name": "Sulfite Ammonia Caramel",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E150d",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 9,
+      "segment_occurrences": 9,
+      "matched_terms": {
+        "E/INS E150d": 9
+      }
+    },
+    {
+      "slug": "e151_brilliant_black",
+      "canonical_name": "Brilliant Black BN",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E151",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e1520_propylene_glycol",
+      "canonical_name": "Propylene Glycol",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E1520",
+      "additive_category": "EMULSIFIER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 5,
+      "segment_occurrences": 5,
+      "matched_terms": {
+        "Propylene Glycol": 5
+      }
+    },
+    {
+      "slug": "e153_vegetable_carbon",
+      "canonical_name": "Vegetable Carbon",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E153",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e160a_beta_carotene",
+      "canonical_name": "Beta-carotene",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E160a",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 4,
+      "segment_occurrences": 4,
+      "matched_terms": {
+        "Beta-carotene": 4
+      }
+    },
+    {
+      "slug": "e160b_annatto",
+      "canonical_name": "Annatto",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E160b",
+      "additive_category": "COLOUR",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 11,
+      "segment_occurrences": 14,
+      "matched_terms": {
+        "Annatto": 14
+      }
+    },
+    {
+      "slug": "e160c_paprika_extract",
+      "canonical_name": "Paprika Extract",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E160c",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 11,
+      "segment_occurrences": 12,
+      "matched_terms": {
+        "Paprika Extract": 11,
+        "E/INS E160c": 1
+      }
+    },
+    {
+      "slug": "e160d_lycopene",
+      "canonical_name": "Lycopene",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E160d",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "Lycopene": 1
+      }
+    },
+    {
+      "slug": "e160e_beta_apo_8_carotenal",
+      "canonical_name": "Beta-apo-8-carotenal",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E160e",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e161b_lutein",
+      "canonical_name": "Lutein",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E161b",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e162_beetroot_red",
+      "canonical_name": "Beetroot Red",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E162",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e163_anthocyanins",
+      "canonical_name": "Anthocyanins",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E163",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "Anthocyanins": 3
+      }
+    },
+    {
+      "slug": "e170_calcium_carbonate",
+      "canonical_name": "Calcium Carbonate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E170",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 28,
+      "segment_occurrences": 29,
+      "matched_terms": {
+        "Calcium Carbonate": 28,
+        "E/INS E170": 1
+      }
+    },
+    {
+      "slug": "e171_titanium_dioxide",
+      "canonical_name": "Titanium Dioxide",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E171",
+      "additive_category": "COLOUR",
+      "concern_level": "3",
+      "allergen_mappings": [],
+      "ocr_frequency": 6,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "E/INS E171": 6
+      }
+    },
+    {
+      "slug": "e172_iron_oxides",
+      "canonical_name": "Iron Oxides",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E172",
+      "additive_category": "COLOUR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e200_sorbic_acid",
+      "canonical_name": "Sorbic Acid",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E200",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 9,
+      "segment_occurrences": 9,
+      "matched_terms": {
+        "Sorbic Acid": 5,
+        "E/INS E200": 4
+      }
+    },
+    {
+      "slug": "e202_potassium_sorbate",
+      "canonical_name": "Potassium Sorbate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E202",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 14,
+      "segment_occurrences": 14,
+      "matched_terms": {
+        "Potassium Sorbate": 8,
+        "E/INS E202": 6
+      }
+    },
+    {
+      "slug": "e203_calcium_sorbate",
+      "canonical_name": "Calcium Sorbate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E203",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e210_benzoic_acid",
+      "canonical_name": "Benzoic Acid",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E210",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e211_sodium_benzoate",
+      "canonical_name": "Sodium Benzoate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E211",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 21,
+      "segment_occurrences": 21,
+      "matched_terms": {
+        "E/INS E211": 18,
+        "Sodium Benzoate": 3
+      }
+    },
+    {
+      "slug": "e212_potassium_benzoate",
+      "canonical_name": "Potassium Benzoate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E212",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e213_calcium_benzoate",
+      "canonical_name": "Calcium Benzoate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E213",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e220_sulfur_dioxide",
+      "canonical_name": "Sulfur Dioxide",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E220",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "3",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e221_sodium_sulfite",
+      "canonical_name": "Sodium Sulfite",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E221",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "3",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e222_sodium_hydrogen_sulfite",
+      "canonical_name": "Sodium Hydrogen Sulfite",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E222",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "3",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "E/INS E222": 1
+      }
+    },
+    {
+      "slug": "e223_sodium_metabisulfite",
+      "canonical_name": "Sodium Metabisulfite",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E223",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "3",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 3,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "E/INS E223": 3
+      }
+    },
+    {
+      "slug": "e224_potassium_metabisulfite",
+      "canonical_name": "Potassium Metabisulfite",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E224",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "3",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "E/INS E224": 1
+      }
+    },
+    {
+      "slug": "e226_calcium_sulfite",
+      "canonical_name": "Calcium Sulfite",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E226",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "3",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e227_calcium_hydrogen_sulfite",
+      "canonical_name": "Calcium Hydrogen Sulfite",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E227",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "3",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e228_potassium_hydrogen_sulfite",
+      "canonical_name": "Potassium Hydrogen Sulfite",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E228",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "3",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e234_nisin",
+      "canonical_name": "Nisin",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E234",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 5,
+      "segment_occurrences": 5,
+      "matched_terms": {
+        "Nisin": 2,
+        "E/INS E234": 3
+      }
+    },
+    {
+      "slug": "e235_natamycin",
+      "canonical_name": "Natamycin",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E235",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "Natamycin": 1
+      }
+    },
+    {
+      "slug": "e249_potassium_nitrite",
+      "canonical_name": "Potassium Nitrite",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E249",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e250_sodium_nitrite",
+      "canonical_name": "Sodium Nitrite",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E250",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 11,
+      "segment_occurrences": 14,
+      "matched_terms": {
+        "Sodium Nitrite": 13,
+        "E/INS E250": 1
+      }
+    },
+    {
+      "slug": "e251_sodium_nitrate",
+      "canonical_name": "Sodium Nitrate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E251",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "Sodium Nitrate": 3
+      }
+    },
+    {
+      "slug": "e252_potassium_nitrate",
+      "canonical_name": "Potassium Nitrate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E252",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e260_acetic_acid",
+      "canonical_name": "Acetic Acid",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E260",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 15,
+      "segment_occurrences": 18,
+      "matched_terms": {
+        "E/INS E260": 15,
+        "Acetic Acid": 3
+      }
+    },
+    {
+      "slug": "e261_potassium_acetate",
+      "canonical_name": "Potassium Acetate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E261",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e262_sodium_acetate",
+      "canonical_name": "Sodium Acetate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E262",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "Sodium Acetate": 1
+      }
+    },
+    {
+      "slug": "e270_lactic_acid",
+      "canonical_name": "Lactic Acid",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E270",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 30,
+      "segment_occurrences": 30,
+      "matched_terms": {
+        "Lactic Acid": 29,
+        "E/INS E270": 1
+      }
+    },
+    {
+      "slug": "e280_propionic_acid",
+      "canonical_name": "Propionic Acid",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E280",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e281_sodium_propionate",
+      "canonical_name": "Sodium Propionate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E281",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e282_calcium_propionate",
+      "canonical_name": "Calcium Propionate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E282",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 7,
+      "segment_occurrences": 7,
+      "matched_terms": {
+        "E/INS E282": 6,
+        "Calcium Propionate": 1
+      }
+    },
+    {
+      "slug": "e283_potassium_propionate",
+      "canonical_name": "Potassium Propionate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E283",
+      "additive_category": "PRESERVATIVE",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e300_ascorbic_acid",
+      "canonical_name": "Ascorbic Acid",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E300",
+      "additive_category": "ANTIOXIDANT",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 27,
+      "segment_occurrences": 30,
+      "matched_terms": {
+        "E/INS E300": 12,
+        "Ascorbic Acid": 18
+      }
+    },
+    {
+      "slug": "e301_sodium_ascorbate",
+      "canonical_name": "Sodium Ascorbate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E301",
+      "additive_category": "ANTIOXIDANT",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 7,
+      "segment_occurrences": 7,
+      "matched_terms": {
+        "Sodium Ascorbate": 7
+      }
+    },
+    {
+      "slug": "e302_calcium_ascorbate",
+      "canonical_name": "Calcium Ascorbate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E302",
+      "additive_category": "ANTIOXIDANT",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e304_ascorbyl_palmitate",
+      "canonical_name": "Ascorbyl Palmitate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E304",
+      "additive_category": "ANTIOXIDANT",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e306_tocopherol_extract",
+      "canonical_name": "Tocopherol-rich Extract",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E306",
+      "additive_category": "ANTIOXIDANT",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e307_alpha_tocopherol",
+      "canonical_name": "Alpha-tocopherol",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E307",
+      "additive_category": "ANTIOXIDANT",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 2,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "Alpha-tocopherol": 2
+      }
+    },
+    {
+      "slug": "e310_propyl_gallate",
+      "canonical_name": "Propyl Gallate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E310",
+      "additive_category": "ANTIOXIDANT",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 5,
+      "segment_occurrences": 5,
+      "matched_terms": {
+        "Propyl Gallate": 5
+      }
+    },
+    {
+      "slug": "e319_tbhq",
+      "canonical_name": "TBHQ",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E319",
+      "additive_category": "ANTIOXIDANT",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 5,
+      "segment_occurrences": 5,
+      "matched_terms": {
+        "E/INS E319": 4,
+        "TBHQ": 1
+      }
+    },
+    {
+      "slug": "e320_bha",
+      "canonical_name": "BHA",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E320",
+      "additive_category": "ANTIOXIDANT",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 20,
+      "segment_occurrences": 23,
+      "matched_terms": {
+        "E/INS E320": 12,
+        "BHA": 11
+      }
+    },
+    {
+      "slug": "e321_bht",
+      "canonical_name": "BHT",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E321",
+      "additive_category": "ANTIOXIDANT",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 12,
+      "segment_occurrences": 12,
+      "matched_terms": {
+        "BHT": 12
+      }
+    },
+    {
+      "slug": "e322_lecithin",
+      "canonical_name": "Lecithin",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E322",
+      "additive_category": "EMULSIFIER",
+      "concern_level": "2",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "possible"
+        },
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 107,
+      "segment_occurrences": 144,
+      "matched_terms": {
+        "Lecithin": 95,
+        "E/INS E322": 49
+      }
+    },
+    {
+      "slug": "e330_citric_acid",
+      "canonical_name": "Citric Acid",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E330",
+      "additive_category": "ACIDITY_REGULATOR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 85,
+      "segment_occurrences": 92,
+      "matched_terms": {
+        "E/INS E330": 34,
+        "Citric Acid": 58
+      }
+    },
+    {
+      "slug": "e331_sodium_citrate",
+      "canonical_name": "Sodium Citrate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E331",
+      "additive_category": "ACIDITY_REGULATOR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 11,
+      "segment_occurrences": 11,
+      "matched_terms": {
+        "E/INS E331": 4,
+        "Sodium Citrate": 7
+      }
+    },
+    {
+      "slug": "e332_potassium_citrate",
+      "canonical_name": "Potassium Citrate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E332",
+      "additive_category": "ACIDITY_REGULATOR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 5,
+      "segment_occurrences": 5,
+      "matched_terms": {
+        "Potassium Citrate": 2,
+        "E/INS E332": 3
+      }
+    },
+    {
+      "slug": "e334_tartaric_acid",
+      "canonical_name": "Tartaric Acid",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E334",
+      "additive_category": "ACIDITY_REGULATOR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 8,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "E/INS E334": 2,
+        "Tartaric Acid": 6
+      }
+    },
+    {
+      "slug": "e338_phosphoric_acid",
+      "canonical_name": "Phosphoric Acid",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E338",
+      "additive_category": "ACIDITY_REGULATOR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e400_alginic_acid",
+      "canonical_name": "Alginic Acid",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E400",
+      "additive_category": "THICKENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e401_sodium_alginate",
+      "canonical_name": "Sodium Alginate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E401",
+      "additive_category": "THICKENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 2,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "Sodium Alginate": 2
+      }
+    },
+    {
+      "slug": "e406_agar",
+      "canonical_name": "Agar",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E406",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e407_carrageenan",
+      "canonical_name": "Carrageenan",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E407",
+      "additive_category": "STABILISER",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 7,
+      "segment_occurrences": 7,
+      "matched_terms": {
+        "Carrageenan": 7
+      }
+    },
+    {
+      "slug": "e410_locust_bean_gum",
+      "canonical_name": "Locust Bean Gum",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E410",
+      "additive_category": "THICKENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e412_guar_gum",
+      "canonical_name": "Guar Gum",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E412",
+      "additive_category": "THICKENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 5,
+      "segment_occurrences": 5,
+      "matched_terms": {
+        "Guar Gum": 3,
+        "E/INS E412": 2
+      }
+    },
+    {
+      "slug": "e414_gum_arabic",
+      "canonical_name": "Gum Arabic",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E414",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 7,
+      "segment_occurrences": 7,
+      "matched_terms": {
+        "Gum Arabic": 7
+      }
+    },
+    {
+      "slug": "e415_xanthan_gum",
+      "canonical_name": "Xanthan Gum",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E415",
+      "additive_category": "THICKENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 32,
+      "segment_occurrences": 33,
+      "matched_terms": {
+        "Xanthan Gum": 16,
+        "E/INS E415": 17
+      }
+    },
+    {
+      "slug": "e416_karaya_gum",
+      "canonical_name": "Karaya Gum",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E416",
+      "additive_category": "THICKENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e417_tara_gum",
+      "canonical_name": "Tara Gum",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E417",
+      "additive_category": "THICKENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 1,
+      "segment_occurrences": 1,
+      "matched_terms": {
+        "E/INS E417": 1
+      }
+    },
+    {
+      "slug": "e418_gellan_gum",
+      "canonical_name": "Gellan Gum",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E418",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e420_sorbitol",
+      "canonical_name": "Sorbitol",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E420",
+      "additive_category": "SWEETENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 15,
+      "segment_occurrences": 15,
+      "matched_terms": {
+        "Sorbitol": 15
+      }
+    },
+    {
+      "slug": "e421_mannitol",
+      "canonical_name": "Mannitol",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E421",
+      "additive_category": "SWEETENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "Mannitol": 3
+      }
+    },
+    {
+      "slug": "e422_glycerol",
+      "canonical_name": "Glycerol",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E422",
+      "additive_category": "EMULSIFIER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 7,
+      "segment_occurrences": 7,
+      "matched_terms": {
+        "E/INS E422": 7
+      }
+    },
+    {
+      "slug": "e440_pectin",
+      "canonical_name": "Pectin",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E440",
+      "additive_category": "THICKENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 16,
+      "segment_occurrences": 19,
+      "matched_terms": {
+        "E/INS E440": 10,
+        "Pectin": 9
+      }
+    },
+    {
+      "slug": "e450_diphosphates",
+      "canonical_name": "Diphosphates",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E450",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 6,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "E/INS E450": 6
+      }
+    },
+    {
+      "slug": "e451_triphosphates",
+      "canonical_name": "Triphosphates",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E451",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 6,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "E/INS E451": 6
+      }
+    },
+    {
+      "slug": "e452_polyphosphates",
+      "canonical_name": "Polyphosphates",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E452",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 2,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "E/INS E452": 1,
+        "Polyphosphates": 1
+      }
+    },
+    {
+      "slug": "e460_cellulose",
+      "canonical_name": "Cellulose",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E460",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 8,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Cellulose": 6,
+        "E/INS E460": 2
+      }
+    },
+    {
+      "slug": "e461_methyl_cellulose",
+      "canonical_name": "Methyl Cellulose",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E461",
+      "additive_category": "THICKENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e466_carboxymethyl_cellulose",
+      "canonical_name": "Carboxymethyl Cellulose",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E466",
+      "additive_category": "THICKENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 5,
+      "segment_occurrences": 5,
+      "matched_terms": {
+        "E/INS E466": 5
+      }
+    },
+    {
+      "slug": "e471_mono_and_diglycerides",
+      "canonical_name": "Mono- and Diglycerides of Fatty Acids",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E471",
+      "additive_category": "EMULSIFIER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 12,
+      "segment_occurrences": 13,
+      "matched_terms": {
+        "E/INS E471": 12,
+        "Mono- and Diglycerides of Fatty Acids": 1
+      }
+    },
+    {
+      "slug": "e472e_datem",
+      "canonical_name": "DATEM",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E472e",
+      "additive_category": "EMULSIFIER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 8,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "E/INS E472e": 7,
+        "DATEM": 1
+      }
+    },
+    {
+      "slug": "e475_polyglycerol_esters",
+      "canonical_name": "Polyglycerol Esters of Fatty Acids",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E475",
+      "additive_category": "EMULSIFIER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e476_pgpr",
+      "canonical_name": "Polyglycerol Polyricinoleate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E476",
+      "additive_category": "EMULSIFIER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 7,
+      "segment_occurrences": 7,
+      "matched_terms": {
+        "E/INS E476": 7
+      }
+    },
+    {
+      "slug": "e481_sodium_stearoyl_lactylate",
+      "canonical_name": "Sodium Stearoyl Lactylate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E481",
+      "additive_category": "EMULSIFIER",
+      "concern_level": "1",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "possible"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e482_calcium_stearoyl_lactylate",
+      "canonical_name": "Calcium Stearoyl Lactylate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E482",
+      "additive_category": "EMULSIFIER",
+      "concern_level": "1",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "possible"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e491_sorbitan_monostearate",
+      "canonical_name": "Sorbitan Monostearate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E491",
+      "additive_category": "EMULSIFIER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "E/INS E491": 3
+      }
+    },
+    {
+      "slug": "e500_sodium_carbonates",
+      "canonical_name": "Sodium Carbonates",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E500",
+      "additive_category": "RAISING_AGENT",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 30,
+      "segment_occurrences": 30,
+      "matched_terms": {
+        "E/INS E500": 30
+      }
+    },
+    {
+      "slug": "e501_potassium_carbonates",
+      "canonical_name": "Potassium Carbonates",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E501",
+      "additive_category": "RAISING_AGENT",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e503_ammonium_carbonates",
+      "canonical_name": "Ammonium Carbonates",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E503",
+      "additive_category": "RAISING_AGENT",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 14,
+      "segment_occurrences": 14,
+      "matched_terms": {
+        "E/INS E503": 14
+      }
+    },
+    {
+      "slug": "e504_magnesium_carbonates",
+      "canonical_name": "Magnesium Carbonates",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E504",
+      "additive_category": "ACIDITY_REGULATOR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e508_potassium_chloride",
+      "canonical_name": "Potassium Chloride",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E508",
+      "additive_category": "FLAVOUR_ENHANCER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 8,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Potassium Chloride": 8
+      }
+    },
+    {
+      "slug": "e509_calcium_chloride",
+      "canonical_name": "Calcium Chloride",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E509",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e516_calcium_sulfate",
+      "canonical_name": "Calcium Sulfate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E516",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e524_sodium_hydroxide",
+      "canonical_name": "Sodium Hydroxide",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E524",
+      "additive_category": "ACIDITY_REGULATOR",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e541_sodium_aluminium_phosphate",
+      "canonical_name": "Sodium Aluminium Phosphate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E541",
+      "additive_category": "RAISING_AGENT",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e551_silicon_dioxide",
+      "canonical_name": "Silicon Dioxide",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E551",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 9,
+      "segment_occurrences": 9,
+      "matched_terms": {
+        "E/INS E551": 6,
+        "Silicon Dioxide": 3
+      }
+    },
+    {
+      "slug": "e553b_talc",
+      "canonical_name": "Talc",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E553b",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e620_glutamic_acid",
+      "canonical_name": "Glutamic Acid",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E620",
+      "additive_category": "FLAVOUR_ENHANCER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e621_monosodium_glutamate",
+      "canonical_name": "Monosodium Glutamate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E621",
+      "additive_category": "FLAVOUR_ENHANCER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 19,
+      "segment_occurrences": 21,
+      "matched_terms": {
+        "Monosodium Glutamate": 19,
+        "E/INS E621": 2
+      }
+    },
+    {
+      "slug": "e627_disodium_guanylate",
+      "canonical_name": "Disodium Guanylate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E627",
+      "additive_category": "FLAVOUR_ENHANCER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "E/INS E627": 1,
+        "Disodium Guanylate": 2
+      }
+    },
+    {
+      "slug": "e631_disodium_inosinate",
+      "canonical_name": "Disodium Inosinate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E631",
+      "additive_category": "FLAVOUR_ENHANCER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 4,
+      "segment_occurrences": 4,
+      "matched_terms": {
+        "E/INS E631": 2,
+        "Disodium Inosinate": 2
+      }
+    },
+    {
+      "slug": "e635_disodium_5_ribonucleotides",
+      "canonical_name": "Disodium 5-ribonucleotides",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E635",
+      "additive_category": "FLAVOUR_ENHANCER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 2,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "Disodium 5-ribonucleotides": 1,
+        "E/INS E635": 2
+      }
+    },
+    {
+      "slug": "e901_beeswax",
+      "canonical_name": "Beeswax",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E901",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "Beeswax": 3
+      }
+    },
+    {
+      "slug": "e903_carnauba_wax",
+      "canonical_name": "Carnauba Wax",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E903",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 9,
+      "segment_occurrences": 9,
+      "matched_terms": {
+        "E/INS E903": 3,
+        "Carnauba Wax": 6
+      }
+    },
+    {
+      "slug": "e904_shellac",
+      "canonical_name": "Shellac",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E904",
+      "additive_category": "STABILISER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "Shellac": 3
+      }
+    },
+    {
+      "slug": "e950_acesulfame_k",
+      "canonical_name": "Acesulfame K",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E950",
+      "additive_category": "SWEETENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 5,
+      "matched_terms": {
+        "Acesulfame K": 5
+      }
+    },
+    {
+      "slug": "e951_aspartame",
+      "canonical_name": "Aspartame",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E951",
+      "additive_category": "SWEETENER",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 6,
+      "segment_occurrences": 10,
+      "matched_terms": {
+        "Aspartame": 9,
+        "E/INS E951": 1
+      }
+    },
+    {
+      "slug": "e952_cyclamate",
+      "canonical_name": "Cyclamate",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E952",
+      "additive_category": "SWEETENER",
+      "concern_level": "2",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e953_isomalt",
+      "canonical_name": "Isomalt",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E953",
+      "additive_category": "SWEETENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e954_saccharin",
+      "canonical_name": "Saccharin",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E954",
+      "additive_category": "SWEETENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "e955_sucralose",
+      "canonical_name": "Sucralose",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E955",
+      "additive_category": "SWEETENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 15,
+      "segment_occurrences": 15,
+      "matched_terms": {
+        "Sucralose": 15
+      }
+    },
+    {
+      "slug": "e960_steviol_glycosides",
+      "canonical_name": "Steviol Glycosides",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E960",
+      "additive_category": "SWEETENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "Steviol Glycosides": 3
+      }
+    },
+    {
+      "slug": "e965_maltitol",
+      "canonical_name": "Maltitol",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E965",
+      "additive_category": "SWEETENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 12,
+      "segment_occurrences": 15,
+      "matched_terms": {
+        "Maltitol": 12,
+        "E/INS E965": 3
+      }
+    },
+    {
+      "slug": "e967_xylitol",
+      "canonical_name": "Xylitol",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E967",
+      "additive_category": "SWEETENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 2,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "Xylitol": 2
+      }
+    },
+    {
+      "slug": "e968_erythritol",
+      "canonical_name": "Erythritol",
+      "entity_type": "additive",
+      "ingredient_type": "additive",
+      "e_number": "E968",
+      "additive_category": "SWEETENER",
+      "concern_level": "1",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "edamame",
+      "canonical_name": "Edamame",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "egg_powder",
+      "canonical_name": "Egg Powder",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 4,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Egg Powder": 4,
+        "egg_powder": 4
+      }
+    },
+    {
+      "slug": "egg_white",
+      "canonical_name": "Egg White",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "egg_yolk",
+      "canonical_name": "Egg Yolk",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 5,
+      "segment_occurrences": 10,
+      "matched_terms": {
+        "Egg Yolk": 5,
+        "egg_yolk": 5
+      }
+    },
+    {
+      "slug": "einkorn",
+      "canonical_name": "Einkorn",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "emmer",
+      "canonical_name": "Emmer",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "evaporated_milk",
+      "canonical_name": "Evaporated Milk",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "farina",
+      "canonical_name": "Farina",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "filbert",
+      "canonical_name": "Filbert",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "fish_gelatin",
+      "canonical_name": "Fish Gelatin",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "fish_oil",
+      "canonical_name": "Fish Oil",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "fish_sauce",
+      "canonical_name": "Fish Sauce",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "garlic",
+      "canonical_name": "Garlic",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 64,
+      "segment_occurrences": 140,
+      "matched_terms": {
+        "Garlic": 70,
+        "garlic": 70
+      }
+    },
+    {
+      "slug": "ghee",
+      "canonical_name": "Ghee",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 8,
+      "segment_occurrences": 14,
+      "matched_terms": {
+        "Clarified Butter": 2,
+        "ghee": 6,
+        "Ghee": 6
+      }
+    },
+    {
+      "slug": "gianduja",
+      "canonical_name": "Gianduja",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "ginger",
+      "canonical_name": "Ginger",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 31,
+      "segment_occurrences": 66,
+      "matched_terms": {
+        "Ginger": 33,
+        "ginger": 33
+      }
+    },
+    {
+      "slug": "glucose_syrup",
+      "canonical_name": "Glucose Syrup",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 14,
+      "segment_occurrences": 28,
+      "matched_terms": {
+        "Glucose Syrup": 14,
+        "glucose_syrup": 14
+      }
+    },
+    {
+      "slug": "haddock",
+      "canonical_name": "Haddock",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "halva",
+      "canonical_name": "Halva",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SESAME",
+          "allergen_group_name": "Sesame",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "hazelnut",
+      "canonical_name": "Hazelnut",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 3,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "Hazelnut": 3,
+        "hazelnut": 3
+      }
+    },
+    {
+      "slug": "high_fructose_corn_syrup",
+      "canonical_name": "High Fructose Corn Syrup",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "hydrolyzed_peanut_protein",
+      "canonical_name": "Hydrolyzed Peanut Protein",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "PEANUT",
+          "allergen_group_name": "Peanut",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "hydrolyzed_soy_protein",
+      "canonical_name": "Hydrolyzed Soy Protein",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "isinglass",
+      "canonical_name": "Isinglass",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "kamut",
+      "canonical_name": "Kamut",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "krill",
+      "canonical_name": "Krill",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "lactalbumin",
+      "canonical_name": "Lactalbumin",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "lactoglobulin",
+      "canonical_name": "Lactoglobulin",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "lactose",
+      "canonical_name": "Lactose",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 15,
+      "segment_occurrences": 28,
+      "matched_terms": {
+        "lactose": 13,
+        "Lactose": 13,
+        "Milk Sugar": 2
+      }
+    },
+    {
+      "slug": "livetin",
+      "canonical_name": "Livetin",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "lobster",
+      "canonical_name": "Lobster",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "macadamia",
+      "canonical_name": "Macadamia Nut",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "mackerel",
+      "canonical_name": "Mackerel",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 3,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "Mackerel": 3,
+        "mackerel": 3
+      }
+    },
+    {
+      "slug": "malt",
+      "canonical_name": "Malt",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 37,
+      "segment_occurrences": 74,
+      "matched_terms": {
+        "Malt": 37,
+        "malt": 37
+      }
+    },
+    {
+      "slug": "malt_extract",
+      "canonical_name": "Malt Extract",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 20,
+      "segment_occurrences": 47,
+      "matched_terms": {
+        "Malt Extract": 20,
+        "malt_extract": 20,
+        "Barley Malt Extract": 7
+      }
+    },
+    {
+      "slug": "maltodextrin",
+      "canonical_name": "Maltodextrin",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 52,
+      "segment_occurrences": 118,
+      "matched_terms": {
+        "Maltodextrin": 59,
+        "maltodextrin": 59
+      }
+    },
+    {
+      "slug": "marzipan",
+      "canonical_name": "Marzipan",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "meringue_powder",
+      "canonical_name": "Meringue Powder",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "micellar_casein",
+      "canonical_name": "Micellar Casein",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "milk_powder",
+      "canonical_name": "Milk Powder",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 30,
+      "segment_occurrences": 62,
+      "matched_terms": {
+        "Milk Powder": 31,
+        "milk_powder": 31
+      }
+    },
+    {
+      "slug": "miso",
+      "canonical_name": "Miso",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "mozzarella_cheese",
+      "canonical_name": "Mozzarella Cheese",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 1,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "Mozzarella Cheese": 1,
+        "mozzarella_cheese": 1
+      }
+    },
+    {
+      "slug": "mussel",
+      "canonical_name": "Mussel",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "natto",
+      "canonical_name": "Natto",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "octopus",
+      "canonical_name": "Octopus",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "onion",
+      "canonical_name": "Onion",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 60,
+      "segment_occurrences": 134,
+      "matched_terms": {
+        "Onion": 67,
+        "onion": 67
+      }
+    },
+    {
+      "slug": "ovalbumin",
+      "canonical_name": "Ovalbumin",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "ovomucin",
+      "canonical_name": "Ovomucin",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "ovomucoid",
+      "canonical_name": "Ovomucoid",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "ovotransferrin",
+      "canonical_name": "Ovotransferrin",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "oyster",
+      "canonical_name": "Oyster",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "palm_oil",
+      "canonical_name": "Palm Oil",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 54,
+      "segment_occurrences": 118,
+      "matched_terms": {
+        "Palm Oil": 59,
+        "palm_oil": 59
+      }
+    },
+    {
+      "slug": "palm_olein",
+      "canonical_name": "Palm Olein",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 3,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Palm Olein": 3,
+        "palm_olein": 3,
+        "Refined Palm Olein": 2
+      }
+    },
+    {
+      "slug": "paneer",
+      "canonical_name": "Paneer",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "parmesan_cheese",
+      "canonical_name": "Parmesan Cheese",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 2,
+      "segment_occurrences": 4,
+      "matched_terms": {
+        "Parmesan Cheese": 2,
+        "parmesan_cheese": 2
+      }
+    },
+    {
+      "slug": "peanut",
+      "canonical_name": "Peanut",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "PEANUT",
+          "allergen_group_name": "Peanut",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 18,
+      "segment_occurrences": 33,
+      "matched_terms": {
+        "peanut": 15,
+        "Peanut": 15,
+        "Groundnut": 3
+      }
+    },
+    {
+      "slug": "peanut_butter",
+      "canonical_name": "Peanut Butter",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "PEANUT",
+          "allergen_group_name": "Peanut",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 3,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "Peanut Butter": 3,
+        "peanut_butter": 3
+      }
+    },
+    {
+      "slug": "peanut_flour",
+      "canonical_name": "Peanut Flour",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "PEANUT",
+          "allergen_group_name": "Peanut",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 4,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Peanut Flour": 4,
+        "peanut_flour": 4
+      }
+    },
+    {
+      "slug": "peanut_meal",
+      "canonical_name": "Peanut Meal",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "PEANUT",
+          "allergen_group_name": "Peanut",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "peanut_oil",
+      "canonical_name": "Peanut Oil",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "PEANUT",
+          "allergen_group_name": "Peanut",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 8,
+      "segment_occurrences": 13,
+      "matched_terms": {
+        "Peanut Oil": 5,
+        "peanut_oil": 5,
+        "Groundnut Oil": 3
+      }
+    },
+    {
+      "slug": "pecan",
+      "canonical_name": "Pecan",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 1,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "pecan": 1,
+        "Pecan": 1
+      }
+    },
+    {
+      "slug": "pine_nut",
+      "canonical_name": "Pine Nut",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "pistachio",
+      "canonical_name": "Pistachio",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "pollock",
+      "canonical_name": "Pollock",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "potassium_caseinate",
+      "canonical_name": "Potassium Caseinate",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "potassium_metabisulfite_compound",
+      "canonical_name": "Potassium Metabisulfite Compound",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "potato_starch",
+      "canonical_name": "Potato Starch",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 4,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Potato Starch": 4,
+        "potato_starch": 4
+      }
+    },
+    {
+      "slug": "praline",
+      "canonical_name": "Praline",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "prawn",
+      "canonical_name": "Prawn",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "rice_flour",
+      "canonical_name": "Rice Flour",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 29,
+      "segment_occurrences": 58,
+      "matched_terms": {
+        "Rice Flour": 29,
+        "rice_flour": 29
+      }
+    },
+    {
+      "slug": "roasted_peanut",
+      "canonical_name": "Roasted Peanut",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "PEANUT",
+          "allergen_group_name": "Peanut",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "rye",
+      "canonical_name": "Rye",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 3,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "Rye": 3,
+        "rye": 3
+      }
+    },
+    {
+      "slug": "salmon",
+      "canonical_name": "Salmon",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 3,
+      "segment_occurrences": 12,
+      "matched_terms": {
+        "salmon": 6,
+        "Salmon": 6
+      }
+    },
+    {
+      "slug": "salt",
+      "canonical_name": "Salt",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 404,
+      "segment_occurrences": 1072,
+      "matched_terms": {
+        "salt": 533,
+        "Salt": 533,
+        "Sodium Chloride": 6
+      }
+    },
+    {
+      "slug": "sardine",
+      "canonical_name": "Sardine",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "scallop",
+      "canonical_name": "Scallop",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "seitan",
+      "canonical_name": "Seitan",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "semolina",
+      "canonical_name": "Semolina",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 10,
+      "segment_occurrences": 25,
+      "matched_terms": {
+        "Semolina": 12,
+        "semolina": 12,
+        "Suji": 1
+      }
+    },
+    {
+      "slug": "sesame_flour",
+      "canonical_name": "Sesame Flour",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SESAME",
+          "allergen_group_name": "Sesame",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "sesame_oil",
+      "canonical_name": "Sesame Oil",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SESAME",
+          "allergen_group_name": "Sesame",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 7,
+      "segment_occurrences": 12,
+      "matched_terms": {
+        "Sesame Oil": 5,
+        "sesame_oil": 5,
+        "Gingelly Oil": 2
+      }
+    },
+    {
+      "slug": "sesame_seed",
+      "canonical_name": "Sesame Seed",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SESAME",
+          "allergen_group_name": "Sesame",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 2,
+      "segment_occurrences": 3,
+      "matched_terms": {
+        "Til": 1,
+        "Sesame Seed": 1,
+        "sesame_seed": 1
+      }
+    },
+    {
+      "slug": "shrimp",
+      "canonical_name": "Shrimp",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 5,
+      "segment_occurrences": 14,
+      "matched_terms": {
+        "Shrimp": 7,
+        "shrimp": 7
+      }
+    },
+    {
+      "slug": "shrimp_paste",
+      "canonical_name": "Shrimp Paste",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "skim_milk_powder",
+      "canonical_name": "Skim Milk Powder",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "sodium_caseinate",
+      "canonical_name": "Sodium Caseinate",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 1,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "Sodium Caseinate": 1,
+        "sodium_caseinate": 1
+      }
+    },
+    {
+      "slug": "sodium_metabisulfite_compound",
+      "canonical_name": "Sodium Metabisulfite Compound",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "sour_cream",
+      "canonical_name": "Sour Cream",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 3,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "Sour Cream": 3,
+        "sour_cream": 3
+      }
+    },
+    {
+      "slug": "soy_flour",
+      "canonical_name": "Soy Flour",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 1,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "Soy Flour": 1,
+        "soy_flour": 1
+      }
+    },
+    {
+      "slug": "soy_milk",
+      "canonical_name": "Soy Milk",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "soy_protein_concentrate",
+      "canonical_name": "Soy Protein Concentrate",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "soy_protein_isolate",
+      "canonical_name": "Soy Protein Isolate",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 5,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "Soy Protein Isolate": 1,
+        "soy_protein_isolate": 1,
+        "Isolated Soy Protein": 4
+      }
+    },
+    {
+      "slug": "soy_sauce",
+      "canonical_name": "Soy Sauce",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 6,
+      "segment_occurrences": 12,
+      "matched_terms": {
+        "Soy Sauce": 6,
+        "soy_sauce": 6
+      }
+    },
+    {
+      "slug": "soybean",
+      "canonical_name": "Soybean",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 105,
+      "segment_occurrences": 175,
+      "matched_terms": {
+        "Soya": 75,
+        "Soybean": 49,
+        "soybean": 49,
+        "Soya Bean": 2
+      }
+    },
+    {
+      "slug": "spelt",
+      "canonical_name": "Spelt",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "squid",
+      "canonical_name": "Squid",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 3,
+      "segment_occurrences": 6,
+      "matched_terms": {
+        "squid": 3,
+        "Squid": 3
+      }
+    },
+    {
+      "slug": "sulfur_dioxide_solution",
+      "canonical_name": "Sulfur Dioxide Solution",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SULFITE",
+          "allergen_group_name": "Sulfites",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "sunflower_oil",
+      "canonical_name": "Sunflower Oil",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 23,
+      "segment_occurrences": 46,
+      "matched_terms": {
+        "Sunflower Oil": 23,
+        "sunflower_oil": 23
+      }
+    },
+    {
+      "slug": "surimi",
+      "canonical_name": "Surimi",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "sweet_almond_oil",
+      "canonical_name": "Sweet Almond Oil",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "sweet_whey",
+      "canonical_name": "Sweet Whey",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "tahini",
+      "canonical_name": "Tahini",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SESAME",
+          "allergen_group_name": "Sesame",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "tamari",
+      "canonical_name": "Tamari",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "tapioca_starch",
+      "canonical_name": "Tapioca Starch",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 14,
+      "segment_occurrences": 28,
+      "matched_terms": {
+        "Tapioca Starch": 14,
+        "tapioca_starch": 14
+      }
+    },
+    {
+      "slug": "tempeh",
+      "canonical_name": "Tempeh",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "textured_vegetable_protein",
+      "canonical_name": "Textured Vegetable Protein",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 2,
+      "segment_occurrences": 4,
+      "matched_terms": {
+        "Textured Vegetable Protein": 2,
+        "textured_vegetable_protein": 2
+      }
+    },
+    {
+      "slug": "tiger_prawn",
+      "canonical_name": "Tiger Prawn",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SHELLFISH",
+          "allergen_group_name": "Shellfish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "tilapia",
+      "canonical_name": "Tilapia",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "tofu",
+      "canonical_name": "Tofu",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SOY",
+          "allergen_group_name": "Soy",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "tomato_paste",
+      "canonical_name": "Tomato Paste",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 20,
+      "segment_occurrences": 40,
+      "matched_terms": {
+        "Tomato Paste": 20,
+        "tomato_paste": 20
+      }
+    },
+    {
+      "slug": "triticale",
+      "canonical_name": "Triticale",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "trout",
+      "canonical_name": "Trout",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "tuna",
+      "canonical_name": "Tuna",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "FISH",
+          "allergen_group_name": "Fish",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 2,
+      "segment_occurrences": 4,
+      "matched_terms": {
+        "Tuna": 2,
+        "tuna": 2
+      }
+    },
+    {
+      "slug": "turmeric",
+      "canonical_name": "Turmeric",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 15,
+      "segment_occurrences": 30,
+      "matched_terms": {
+        "turmeric": 15,
+        "Turmeric": 15
+      }
+    },
+    {
+      "slug": "vanilla_extract",
+      "canonical_name": "Vanilla Extract",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 10,
+      "segment_occurrences": 20,
+      "matched_terms": {
+        "Vanilla Extract": 10,
+        "vanilla_extract": 10
+      }
+    },
+    {
+      "slug": "vanillin",
+      "canonical_name": "Vanillin",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 11,
+      "segment_occurrences": 28,
+      "matched_terms": {
+        "Vanillin": 14,
+        "vanillin": 14
+      }
+    },
+    {
+      "slug": "vinegar",
+      "canonical_name": "Vinegar",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 25,
+      "segment_occurrences": 62,
+      "matched_terms": {
+        "vinegar": 31,
+        "Vinegar": 31
+      }
+    },
+    {
+      "slug": "vital_wheat_gluten",
+      "canonical_name": "Vital Wheat Gluten",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "vitellin",
+      "canonical_name": "Vitellin",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "walnut",
+      "canonical_name": "Walnut",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "TREE_NUT",
+          "allergen_group_name": "Tree nuts",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 1,
+      "segment_occurrences": 2,
+      "matched_terms": {
+        "Walnut": 1,
+        "walnut": 1
+      }
+    },
+    {
+      "slug": "water",
+      "canonical_name": "Water",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 151,
+      "segment_occurrences": 374,
+      "matched_terms": {
+        "water": 187,
+        "Water": 187
+      }
+    },
+    {
+      "slug": "wheat_bran",
+      "canonical_name": "Wheat Bran",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 20,
+      "segment_occurrences": 40,
+      "matched_terms": {
+        "Wheat Bran": 20,
+        "wheat_bran": 20
+      }
+    },
+    {
+      "slug": "wheat_flour",
+      "canonical_name": "Wheat Flour",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 209,
+      "segment_occurrences": 574,
+      "matched_terms": {
+        "Wheat Flour": 219,
+        "wheat_flour": 219,
+        "Refined Wheat Flour": 69,
+        "Maida": 58,
+        "Atta": 9
+      }
+    },
+    {
+      "slug": "wheat_germ",
+      "canonical_name": "Wheat Germ",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 4,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Wheat Germ": 4,
+        "wheat_germ": 4
+      }
+    },
+    {
+      "slug": "wheat_grain",
+      "canonical_name": "Wheat Grain",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "wheat_starch",
+      "canonical_name": "Wheat Starch",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "WHEAT",
+          "allergen_group_name": "Wheat",
+          "certainty": "probable"
+        }
+      ],
+      "ocr_frequency": 5,
+      "segment_occurrences": 10,
+      "matched_terms": {
+        "Wheat Starch": 5,
+        "wheat_starch": 5
+      }
+    },
+    {
+      "slug": "whey",
+      "canonical_name": "Whey",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 60,
+      "segment_occurrences": 136,
+      "matched_terms": {
+        "whey": 68,
+        "Whey": 68
+      }
+    },
+    {
+      "slug": "whey_protein_concentrate",
+      "canonical_name": "Whey Protein Concentrate",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 9,
+      "segment_occurrences": 18,
+      "matched_terms": {
+        "Whey Protein Concentrate": 9,
+        "whey_protein_concentrate": 9
+      }
+    },
+    {
+      "slug": "whey_protein_isolate",
+      "canonical_name": "Whey Protein Isolate",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 2,
+      "segment_occurrences": 4,
+      "matched_terms": {
+        "Whey Protein Isolate": 2,
+        "whey_protein_isolate": 2
+      }
+    },
+    {
+      "slug": "white_sesame_seed",
+      "canonical_name": "White Sesame Seed",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "SESAME",
+          "allergen_group_name": "Sesame",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 0,
+      "segment_occurrences": 0,
+      "matched_terms": {}
+    },
+    {
+      "slug": "whole_egg",
+      "canonical_name": "Whole Egg",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "EGG",
+          "allergen_group_name": "Egg",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 4,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Whole Egg": 4,
+        "whole_egg": 4
+      }
+    },
+    {
+      "slug": "whole_milk_powder",
+      "canonical_name": "Whole Milk Powder",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 4,
+      "segment_occurrences": 8,
+      "matched_terms": {
+        "Whole Milk Powder": 4,
+        "whole_milk_powder": 4
+      }
+    },
+    {
+      "slug": "yeast",
+      "canonical_name": "Yeast",
+      "entity_type": "ingredient",
+      "ingredient_type": "neutral",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [],
+      "ocr_frequency": 84,
+      "segment_occurrences": 232,
+      "matched_terms": {
+        "yeast": 116,
+        "Yeast": 116
+      }
+    },
+    {
+      "slug": "yogurt",
+      "canonical_name": "Yogurt",
+      "entity_type": "ingredient",
+      "ingredient_type": "allergen_source",
+      "e_number": "",
+      "additive_category": "",
+      "concern_level": "",
+      "allergen_mappings": [
+        {
+          "allergen_code": "MILK",
+          "allergen_group_name": "Milk",
+          "certainty": "definite"
+        }
+      ],
+      "ocr_frequency": 6,
+      "segment_occurrences": 12,
+      "matched_terms": {
+        "yogurt": 6,
+        "Yogurt": 6
+      }
+    }
+  ],
+  "limitations": [
+    "OCR frequency is literal text evidence, not a human label or proof of ingredient identity.",
+    "Source image paths are local absolute paths; source image files are not copied into the deliverables.",
+    "Unresolved crosswalk classes are not safe annotation labels until Deemantha approves a mapping or seed addition.",
+    "Ambiguous surface terms can match more than one seeded entity and are reported rather than treated as unique labels.",
+    "segment() does not distinguish Contains from May contain; annotators must apply the explicit flag rules in ANNOTATION_GUIDELINES.md."
+  ],
+  "outputs": {
+    "entities_csv_rows": 424,
+    "aligned_crosswalk_rows": 180,
+    "guidelines_written": true,
+    "annotation_csv_unchanged": true,
+    "raw_ocr_unchanged": true,
+    "seed_sql_unchanged": true,
+    "aligned_crosswalk_sha256_after": "43e7275e8df41197e6647610542076c96e8d4d6aa76bb0a5e59512cccd0ba319"
+  },
+  "seed_reference_taxonomies": {
+    "allergen_groups": [
+      {
+        "code": "PEANUT",
+        "name": "Peanut"
+      },
+      {
+        "code": "TREE_NUT",
+        "name": "Tree nuts"
+      },
+      {
+        "code": "MILK",
+        "name": "Milk"
+      },
+      {
+        "code": "EGG",
+        "name": "Egg"
+      },
+      {
+        "code": "SOY",
+        "name": "Soy"
+      },
+      {
+        "code": "WHEAT",
+        "name": "Wheat"
+      },
+      {
+        "code": "FISH",
+        "name": "Fish"
+      },
+      {
+        "code": "SHELLFISH",
+        "name": "Shellfish"
+      },
+      {
+        "code": "SESAME",
+        "name": "Sesame"
+      },
+      {
+        "code": "SULFITE",
+        "name": "Sulfites"
+      }
+    ],
+    "additive_categories": [
+      {
+        "code": "PRESERVATIVE",
+        "name": "Preservative"
+      },
+      {
+        "code": "COLOUR",
+        "name": "Colour"
+      },
+      {
+        "code": "SWEETENER",
+        "name": "Sweetener"
+      },
+      {
+        "code": "EMULSIFIER",
+        "name": "Emulsifier"
+      },
+      {
+        "code": "STABILISER",
+        "name": "Stabiliser"
+      },
+      {
+        "code": "FLAVOUR_ENHANCER",
+        "name": "Flavour enhancer"
+      },
+      {
+        "code": "ANTIOXIDANT",
+        "name": "Antioxidant"
+      },
+      {
+        "code": "ACIDITY_REGULATOR",
+        "name": "Acidity regulator"
+      },
+      {
+        "code": "THICKENER",
+        "name": "Thickener"
+      },
+      {
+        "code": "RAISING_AGENT",
+        "name": "Raising agent"
+      }
+    ]
+  },
+  "validation": {
+    "entities_rows": 424,
+    "crosswalk_rows": 180,
+    "active_crosswalk_slugs_exist_in_seed": true,
+    "seed_entity_rows": 323,
+    "proposed_rows": 101,
+    "raw_ocr_hash_unchanged": true,
+    "annotated_ocr_hash_unchanged": true
+  }
+}

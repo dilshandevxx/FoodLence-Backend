@@ -1,0 +1,425 @@
+﻿slug,canonical_name,entity_type,ingredient_type,e_number,additive_category,concern_level,allergen_groups,allergen_certainty,aliases,ocr_frequency,in_db_seed,taxonomy_class_ids,mapping_status,recommendation
+e100_curcumin,Curcumin,additive,additive,E100,COLOUR,1,[],{},[],1,true,[],seed_authoritative,retain_seed_entity
+e101_riboflavin,Riboflavin,additive,additive,E101,COLOUR,1,[],{},[],39,true,"[""FL-178""]",seed_authoritative,retain_seed_entity
+e102_tartrazine,Tartrazine,additive,additive,E102,COLOUR,2,[],{},[],1,true,[],seed_authoritative,retain_seed_entity
+e104_quinoline_yellow,Quinoline Yellow,additive,additive,E104,COLOUR,2,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e1105_lysozyme,Lysozyme,additive,additive,E1105,PRESERVATIVE,3,"[""EGG""]","{""EGG"": ""definite""}",[],1,true,[],seed_authoritative,retain_seed_entity
+e110_sunset_yellow,Sunset Yellow FCF,additive,additive,E110,COLOUR,2,[],{},[],6,true,[],seed_authoritative,retain_seed_entity
+e120_carmine,Carmine,additive,additive,E120,COLOUR,3,[],{},[],3,true,[],seed_authoritative,retain_seed_entity
+e122_carmoisine,Carmoisine,additive,additive,E122,COLOUR,2,[],{},[],2,true,[],seed_authoritative,retain_seed_entity
+e123_amaranth,Amaranth,additive,additive,E123,COLOUR,2,[],{},[],10,true,[],seed_authoritative,retain_seed_entity
+e124_ponceau_4r,Ponceau 4R,additive,additive,E124,COLOUR,2,[],{},[],2,true,[],seed_authoritative,retain_seed_entity
+e127_erythrosine,Erythrosine,additive,additive,E127,COLOUR,2,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e129_allura_red,Allura Red AC,additive,additive,E129,COLOUR,2,[],{},[],3,true,[],seed_authoritative,retain_seed_entity
+e131_patent_blue_v,Patent Blue V,additive,additive,E131,COLOUR,2,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e132_indigotine,Indigotine,additive,additive,E132,COLOUR,1,[],{},[],1,true,[],seed_authoritative,retain_seed_entity
+e133_brilliant_blue,Brilliant Blue FCF,additive,additive,E133,COLOUR,1,[],{},[],1,true,[],seed_authoritative,retain_seed_entity
+e140_chlorophyll,Chlorophyll,additive,additive,E140,COLOUR,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e141_copper_chlorophyll,Copper Chlorophyll,additive,additive,E141,COLOUR,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e150a_plain_caramel,Plain Caramel,additive,additive,E150a,COLOUR,1,[],{},[],3,true,[],seed_authoritative,retain_seed_entity
+e150b_caustic_sulfite_caramel,Caustic Sulfite Caramel,additive,additive,E150b,COLOUR,2,"[""SULFITE""]","{""SULFITE"": ""probable""}",[],0,true,[],seed_authoritative,retain_seed_entity
+e150c_ammonia_caramel,Ammonia Caramel,additive,additive,E150c,COLOUR,1,[],{},[],2,true,[],seed_authoritative,retain_seed_entity
+e150d_sulfite_ammonia_caramel,Sulfite Ammonia Caramel,additive,additive,E150d,COLOUR,2,"[""SULFITE""]","{""SULFITE"": ""probable""}",[],9,true,[],seed_authoritative,retain_seed_entity
+e151_brilliant_black,Brilliant Black BN,additive,additive,E151,COLOUR,2,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e1520_propylene_glycol,Propylene Glycol,additive,additive,E1520,EMULSIFIER,1,[],{},[],5,true,[],seed_authoritative,retain_seed_entity
+e153_vegetable_carbon,Vegetable Carbon,additive,additive,E153,COLOUR,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e160a_beta_carotene,Beta-carotene,additive,additive,E160a,COLOUR,1,[],{},[],4,true,[],seed_authoritative,retain_seed_entity
+e160b_annatto,Annatto,additive,additive,E160b,COLOUR,2,[],{},[],11,true,[],seed_authoritative,retain_seed_entity
+e160c_paprika_extract,Paprika Extract,additive,additive,E160c,COLOUR,1,[],{},[],11,true,[],seed_authoritative,retain_seed_entity
+e160d_lycopene,Lycopene,additive,additive,E160d,COLOUR,1,[],{},[],1,true,[],seed_authoritative,retain_seed_entity
+e160e_beta_apo_8_carotenal,Beta-apo-8-carotenal,additive,additive,E160e,COLOUR,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e161b_lutein,Lutein,additive,additive,E161b,COLOUR,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e162_beetroot_red,Beetroot Red,additive,additive,E162,COLOUR,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e163_anthocyanins,Anthocyanins,additive,additive,E163,COLOUR,1,[],{},[],3,true,[],seed_authoritative,retain_seed_entity
+e170_calcium_carbonate,Calcium Carbonate,additive,additive,E170,COLOUR,1,[],{},[],28,true,"[""FL-161""]",seed_authoritative,retain_seed_entity
+e171_titanium_dioxide,Titanium Dioxide,additive,additive,E171,COLOUR,3,[],{},[],6,true,"[""FL-177""]",seed_authoritative,retain_seed_entity
+e172_iron_oxides,Iron Oxides,additive,additive,E172,COLOUR,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e200_sorbic_acid,Sorbic Acid,additive,additive,E200,PRESERVATIVE,1,[],{},[],9,true,[],seed_authoritative,retain_seed_entity
+e202_potassium_sorbate,Potassium Sorbate,additive,additive,E202,PRESERVATIVE,1,[],{},[],14,true,"[""FL-149""]",seed_authoritative,retain_seed_entity
+e203_calcium_sorbate,Calcium Sorbate,additive,additive,E203,PRESERVATIVE,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e210_benzoic_acid,Benzoic Acid,additive,additive,E210,PRESERVATIVE,2,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e211_sodium_benzoate,Sodium Benzoate,additive,additive,E211,PRESERVATIVE,2,[],{},[],21,true,"[""FL-148""]",seed_authoritative,retain_seed_entity
+e212_potassium_benzoate,Potassium Benzoate,additive,additive,E212,PRESERVATIVE,2,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e213_calcium_benzoate,Calcium Benzoate,additive,additive,E213,PRESERVATIVE,2,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e220_sulfur_dioxide,Sulfur Dioxide,additive,additive,E220,PRESERVATIVE,3,"[""SULFITE""]","{""SULFITE"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+e221_sodium_sulfite,Sodium Sulfite,additive,additive,E221,PRESERVATIVE,3,"[""SULFITE""]","{""SULFITE"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+e222_sodium_hydrogen_sulfite,Sodium Hydrogen Sulfite,additive,additive,E222,PRESERVATIVE,3,"[""SULFITE""]","{""SULFITE"": ""definite""}",[],1,true,[],seed_authoritative,retain_seed_entity
+e223_sodium_metabisulfite,Sodium Metabisulfite,additive,additive,E223,PRESERVATIVE,3,"[""SULFITE""]","{""SULFITE"": ""definite""}",[],3,true,[],seed_authoritative,retain_seed_entity
+e224_potassium_metabisulfite,Potassium Metabisulfite,additive,additive,E224,PRESERVATIVE,3,"[""SULFITE""]","{""SULFITE"": ""definite""}",[],1,true,[],seed_authoritative,retain_seed_entity
+e226_calcium_sulfite,Calcium Sulfite,additive,additive,E226,PRESERVATIVE,3,"[""SULFITE""]","{""SULFITE"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+e227_calcium_hydrogen_sulfite,Calcium Hydrogen Sulfite,additive,additive,E227,PRESERVATIVE,3,"[""SULFITE""]","{""SULFITE"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+e228_potassium_hydrogen_sulfite,Potassium Hydrogen Sulfite,additive,additive,E228,PRESERVATIVE,3,"[""SULFITE""]","{""SULFITE"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+e234_nisin,Nisin,additive,additive,E234,PRESERVATIVE,1,[],{},[],5,true,[],seed_authoritative,retain_seed_entity
+e235_natamycin,Natamycin,additive,additive,E235,PRESERVATIVE,1,[],{},[],1,true,[],seed_authoritative,retain_seed_entity
+e249_potassium_nitrite,Potassium Nitrite,additive,additive,E249,PRESERVATIVE,2,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e250_sodium_nitrite,Sodium Nitrite,additive,additive,E250,PRESERVATIVE,2,[],{},[],11,true,"[""FL-151""]",seed_authoritative,retain_seed_entity
+e251_sodium_nitrate,Sodium Nitrate,additive,additive,E251,PRESERVATIVE,2,[],{},[],3,true,"[""FL-152""]",seed_authoritative,retain_seed_entity
+e252_potassium_nitrate,Potassium Nitrate,additive,additive,E252,PRESERVATIVE,2,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e260_acetic_acid,Acetic Acid,additive,additive,E260,PRESERVATIVE,1,[],{},[],15,true,"[""FL-144""]",seed_authoritative,retain_seed_entity
+e261_potassium_acetate,Potassium Acetate,additive,additive,E261,PRESERVATIVE,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e262_sodium_acetate,Sodium Acetate,additive,additive,E262,PRESERVATIVE,1,[],{},[],1,true,[],seed_authoritative,retain_seed_entity
+e270_lactic_acid,Lactic Acid,additive,additive,E270,PRESERVATIVE,1,[],{},[],30,true,"[""FL-143""]",seed_authoritative,retain_seed_entity
+e280_propionic_acid,Propionic Acid,additive,additive,E280,PRESERVATIVE,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e281_sodium_propionate,Sodium Propionate,additive,additive,E281,PRESERVATIVE,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e282_calcium_propionate,Calcium Propionate,additive,additive,E282,PRESERVATIVE,1,[],{},[],7,true,"[""FL-150""]",seed_authoritative,retain_seed_entity
+e283_potassium_propionate,Potassium Propionate,additive,additive,E283,PRESERVATIVE,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e300_ascorbic_acid,Ascorbic Acid,additive,additive,E300,ANTIOXIDANT,1,[],{},[],27,true,"[""FL-142""]",seed_authoritative,retain_seed_entity
+e301_sodium_ascorbate,Sodium Ascorbate,additive,additive,E301,ANTIOXIDANT,1,[],{},[],7,true,[],seed_authoritative,retain_seed_entity
+e302_calcium_ascorbate,Calcium Ascorbate,additive,additive,E302,ANTIOXIDANT,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e304_ascorbyl_palmitate,Ascorbyl Palmitate,additive,additive,E304,ANTIOXIDANT,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e306_tocopherol_extract,Tocopherol-rich Extract,additive,additive,E306,ANTIOXIDANT,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e307_alpha_tocopherol,Alpha-tocopherol,additive,additive,E307,ANTIOXIDANT,1,[],{},[],2,true,[],seed_authoritative,retain_seed_entity
+e310_propyl_gallate,Propyl Gallate,additive,additive,E310,ANTIOXIDANT,2,[],{},[],5,true,[],seed_authoritative,retain_seed_entity
+e319_tbhq,TBHQ,additive,additive,E319,ANTIOXIDANT,2,[],{},[],5,true,[],seed_authoritative,retain_seed_entity
+e320_bha,BHA,additive,additive,E320,ANTIOXIDANT,2,[],{},[],20,true,[],seed_authoritative,retain_seed_entity
+e321_bht,BHT,additive,additive,E321,ANTIOXIDANT,2,[],{},[],12,true,[],seed_authoritative,retain_seed_entity
+e322_lecithin,Lecithin,additive,additive,E322,EMULSIFIER,2,"[""EGG"", ""SOY""]","{""EGG"": ""possible"", ""SOY"": ""probable""}",[],107,true,"[""FL-159""]",seed_authoritative,retain_seed_entity
+e330_citric_acid,Citric Acid,additive,additive,E330,ACIDITY_REGULATOR,1,[],{},[],85,true,"[""FL-141""]",seed_authoritative,retain_seed_entity
+e331_sodium_citrate,Sodium Citrate,additive,additive,E331,ACIDITY_REGULATOR,1,[],{},[],11,true,"[""FL-165""]",seed_authoritative,retain_seed_entity
+e332_potassium_citrate,Potassium Citrate,additive,additive,E332,ACIDITY_REGULATOR,1,[],{},[],5,true,"[""FL-166""]",seed_authoritative,retain_seed_entity
+e334_tartaric_acid,Tartaric Acid,additive,additive,E334,ACIDITY_REGULATOR,1,[],{},[],8,true,"[""FL-146""]",seed_authoritative,retain_seed_entity
+e338_phosphoric_acid,Phosphoric Acid,additive,additive,E338,ACIDITY_REGULATOR,1,[],{},[],0,true,"[""FL-147""]",seed_authoritative,retain_seed_entity
+e400_alginic_acid,Alginic Acid,additive,additive,E400,THICKENER,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e401_sodium_alginate,Sodium Alginate,additive,additive,E401,THICKENER,1,[],{},[],2,true,[],seed_authoritative,retain_seed_entity
+e406_agar,Agar,additive,additive,E406,STABILISER,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e407_carrageenan,Carrageenan,additive,additive,E407,STABILISER,2,[],{},[],7,true,"[""FL-158""]",seed_authoritative,retain_seed_entity
+e410_locust_bean_gum,Locust Bean Gum,additive,additive,E410,THICKENER,1,[],{},[],0,true,"[""FL-156""]",seed_authoritative,retain_seed_entity
+e412_guar_gum,Guar Gum,additive,additive,E412,THICKENER,1,[],{},[],5,true,"[""FL-155""]",seed_authoritative,retain_seed_entity
+e414_gum_arabic,Gum Arabic,additive,additive,E414,STABILISER,1,[],{},[],7,true,[],seed_authoritative,retain_seed_entity
+e415_xanthan_gum,Xanthan Gum,additive,additive,E415,THICKENER,1,[],{},[],32,true,"[""FL-154""]",seed_authoritative,retain_seed_entity
+e416_karaya_gum,Karaya Gum,additive,additive,E416,THICKENER,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e417_tara_gum,Tara Gum,additive,additive,E417,THICKENER,1,[],{},[],1,true,[],seed_authoritative,retain_seed_entity
+e418_gellan_gum,Gellan Gum,additive,additive,E418,STABILISER,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e420_sorbitol,Sorbitol,additive,additive,E420,SWEETENER,1,[],{},[],15,true,"[""FL-169""]",seed_authoritative,retain_seed_entity
+e421_mannitol,Mannitol,additive,additive,E421,SWEETENER,1,[],{},[],3,true,[],seed_authoritative,retain_seed_entity
+e422_glycerol,Glycerol,additive,additive,E422,EMULSIFIER,1,[],{},[],7,true,"[""FL-180""]",seed_authoritative,retain_seed_entity
+e440_pectin,Pectin,additive,additive,E440,THICKENER,1,[],{},[],16,true,"[""FL-157""]",seed_authoritative,retain_seed_entity
+e450_diphosphates,Diphosphates,additive,additive,E450,STABILISER,1,[],{},[],6,true,[],seed_authoritative,retain_seed_entity
+e451_triphosphates,Triphosphates,additive,additive,E451,STABILISER,1,[],{},[],6,true,[],seed_authoritative,retain_seed_entity
+e452_polyphosphates,Polyphosphates,additive,additive,E452,STABILISER,1,[],{},[],2,true,[],seed_authoritative,retain_seed_entity
+e460_cellulose,Cellulose,additive,additive,E460,STABILISER,1,[],{},[],8,true,[],seed_authoritative,retain_seed_entity
+e461_methyl_cellulose,Methyl Cellulose,additive,additive,E461,THICKENER,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e466_carboxymethyl_cellulose,Carboxymethyl Cellulose,additive,additive,E466,THICKENER,1,[],{},[],5,true,[],seed_authoritative,retain_seed_entity
+e471_mono_and_diglycerides,Mono- and Diglycerides of Fatty Acids,additive,additive,E471,EMULSIFIER,1,[],{},[],12,true,[],seed_authoritative,retain_seed_entity
+e472e_datem,DATEM,additive,additive,E472e,EMULSIFIER,1,[],{},[],8,true,[],seed_authoritative,retain_seed_entity
+e475_polyglycerol_esters,Polyglycerol Esters of Fatty Acids,additive,additive,E475,EMULSIFIER,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e476_pgpr,Polyglycerol Polyricinoleate,additive,additive,E476,EMULSIFIER,1,[],{},[],7,true,[],seed_authoritative,retain_seed_entity
+e481_sodium_stearoyl_lactylate,Sodium Stearoyl Lactylate,additive,additive,E481,EMULSIFIER,1,"[""MILK""]","{""MILK"": ""possible""}",[],0,true,[],seed_authoritative,retain_seed_entity
+e482_calcium_stearoyl_lactylate,Calcium Stearoyl Lactylate,additive,additive,E482,EMULSIFIER,1,"[""MILK""]","{""MILK"": ""possible""}",[],0,true,[],seed_authoritative,retain_seed_entity
+e491_sorbitan_monostearate,Sorbitan Monostearate,additive,additive,E491,EMULSIFIER,1,[],{},[],3,true,[],seed_authoritative,retain_seed_entity
+e500_sodium_carbonates,Sodium Carbonates,additive,additive,E500,RAISING_AGENT,1,[],{},[],30,true,[],seed_authoritative,retain_seed_entity
+e501_potassium_carbonates,Potassium Carbonates,additive,additive,E501,RAISING_AGENT,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e503_ammonium_carbonates,Ammonium Carbonates,additive,additive,E503,RAISING_AGENT,1,[],{},[],14,true,[],seed_authoritative,retain_seed_entity
+e504_magnesium_carbonates,Magnesium Carbonates,additive,additive,E504,ACIDITY_REGULATOR,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e508_potassium_chloride,Potassium Chloride,additive,additive,E508,FLAVOUR_ENHANCER,1,[],{},[],8,true,[],seed_authoritative,retain_seed_entity
+e509_calcium_chloride,Calcium Chloride,additive,additive,E509,STABILISER,1,[],{},[],0,true,"[""FL-164""]",seed_authoritative,retain_seed_entity
+e516_calcium_sulfate,Calcium Sulfate,additive,additive,E516,STABILISER,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e524_sodium_hydroxide,Sodium Hydroxide,additive,additive,E524,ACIDITY_REGULATOR,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e541_sodium_aluminium_phosphate,Sodium Aluminium Phosphate,additive,additive,E541,RAISING_AGENT,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e551_silicon_dioxide,Silicon Dioxide,additive,additive,E551,STABILISER,1,[],{},[],9,true,"[""FL-176""]",seed_authoritative,retain_seed_entity
+e553b_talc,Talc,additive,additive,E553b,STABILISER,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e620_glutamic_acid,Glutamic Acid,additive,additive,E620,FLAVOUR_ENHANCER,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e621_monosodium_glutamate,Monosodium Glutamate,additive,additive,E621,FLAVOUR_ENHANCER,1,[],{},[],19,true,"[""FL-153""]",seed_authoritative,retain_seed_entity
+e627_disodium_guanylate,Disodium Guanylate,additive,additive,E627,FLAVOUR_ENHANCER,1,[],{},[],3,true,[],seed_authoritative,retain_seed_entity
+e631_disodium_inosinate,Disodium Inosinate,additive,additive,E631,FLAVOUR_ENHANCER,1,[],{},[],4,true,[],seed_authoritative,retain_seed_entity
+e635_disodium_5_ribonucleotides,Disodium 5-ribonucleotides,additive,additive,E635,FLAVOUR_ENHANCER,1,[],{},[],2,true,[],seed_authoritative,retain_seed_entity
+e901_beeswax,Beeswax,additive,additive,E901,STABILISER,1,[],{},[],3,true,[],seed_authoritative,retain_seed_entity
+e903_carnauba_wax,Carnauba Wax,additive,additive,E903,STABILISER,1,[],{},[],9,true,[],seed_authoritative,retain_seed_entity
+e904_shellac,Shellac,additive,additive,E904,STABILISER,1,[],{},[],3,true,[],seed_authoritative,retain_seed_entity
+e950_acesulfame_k,Acesulfame K,additive,additive,E950,SWEETENER,1,[],{},[],3,true,[],seed_authoritative,retain_seed_entity
+e951_aspartame,Aspartame,additive,additive,E951,SWEETENER,2,[],{},[],6,true,"[""FL-173""]",seed_authoritative,retain_seed_entity
+e952_cyclamate,Cyclamate,additive,additive,E952,SWEETENER,2,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e953_isomalt,Isomalt,additive,additive,E953,SWEETENER,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e954_saccharin,Saccharin,additive,additive,E954,SWEETENER,1,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+e955_sucralose,Sucralose,additive,additive,E955,SWEETENER,1,[],{},[],15,true,"[""FL-172""]",seed_authoritative,retain_seed_entity
+e960_steviol_glycosides,Steviol Glycosides,additive,additive,E960,SWEETENER,1,[],{},[],3,true,"[""FL-175""]",seed_authoritative,retain_seed_entity
+e965_maltitol,Maltitol,additive,additive,E965,SWEETENER,1,[],{},[],12,true,[],seed_authoritative,retain_seed_entity
+e967_xylitol,Xylitol,additive,additive,E967,SWEETENER,1,[],{},[],2,true,"[""FL-170""]",seed_authoritative,retain_seed_entity
+e968_erythritol,Erythritol,additive,additive,E968,SWEETENER,1,[],{},[],0,true,"[""FL-171""]",seed_authoritative,retain_seed_entity
+all_purpose_flour,All-Purpose Flour,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],3,true,[],seed_authoritative,retain_seed_entity
+almond,Almond,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}","[""Badam"", ""Sweet Almond""]",23,true,[],seed_authoritative,retain_seed_entity
+almond_flour,Almond Flour,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}","[""Almond Meal""]",1,true,"[""FL-010""]",seed_authoritative,retain_seed_entity
+almond_paste,Almond Paste,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+anchovy,Anchovy,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}","[""Engraulidae""]",0,true,[],seed_authoritative,retain_seed_entity
+anchovy_paste,Anchovy Paste,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}","[""Anchovy Puree""]",0,true,[],seed_authoritative,retain_seed_entity
+baking_powder,Baking Powder,ingredient,neutral,,,,[],{},[],17,true,[],seed_authoritative,retain_seed_entity
+barley,Barley,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""probable""}",[],46,true,[],seed_authoritative,retain_seed_entity
+beet_sugar,Beet Sugar,ingredient,neutral,,,,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+black_pepper,Black Pepper,ingredient,neutral,,,,[],{},[],15,true,"[""FL-103""]",seed_authoritative,retain_seed_entity
+black_sesame_seed,Black Sesame Seed,ingredient,allergen_source,,,,"[""SESAME""]","{""SESAME"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+black_walnut,Black Walnut,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+blue_crab,Blue Crab,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+bovine_colostrum,Bovine Colostrum,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+brazil_nut,Brazil Nut,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+bread_flour,Bread Flour,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+brown_sugar,Brown Sugar,ingredient,neutral,,,,[],{},"[""Muscovado Sugar""]",17,true,"[""FL-023""]",seed_authoritative,retain_seed_entity
+bulgur,Bulgur,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+butter,Butter,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Creamery Butter"", ""Dairy Butter""]",118,true,"[""FL-058""]",seed_authoritative,retain_seed_entity
+butter_oil,Butter Oil,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],1,true,[],seed_authoritative,retain_seed_entity
+buttermilk,Buttermilk,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Cultured Buttermilk""]",5,true,[],seed_authoritative,retain_seed_entity
+calcium_caseinate,Calcium Caseinate,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Caseinate Calcium""]",0,true,[],seed_authoritative,retain_seed_entity
+cane_sugar,Cane Sugar,ingredient,neutral,,,,[],{},"[""Granulated Sugar"", ""Refined Sugar""]",4,true,"[""FL-024""]",seed_authoritative,retain_seed_entity
+canola_oil,Canola Oil,ingredient,neutral,,,,[],{},[],17,true,"[""FL-048""]",seed_authoritative,retain_seed_entity
+cardamom,Cardamom,ingredient,neutral,,,,[],{},[],10,true,"[""FL-114""]",seed_authoritative,retain_seed_entity
+casein,Casein,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Acid Casein"", ""Milk Phosphoprotein""]",0,true,"[""FL-068""]",seed_authoritative,retain_seed_entity
+cashew,Cashew,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}","[""Cashew Nut"", ""Kaju""]",14,true,[],seed_authoritative,retain_seed_entity
+cashew_butter,Cashew Butter,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+cheddar_cheese,Cheddar Cheese,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],15,true,"[""FL-072""]",seed_authoritative,retain_seed_entity
+cheese,Cheese,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],55,true,[],seed_authoritative,retain_seed_entity
+chestnut,Chestnut,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+cinnamon,Cinnamon,ingredient,neutral,,,,[],{},[],25,true,"[""FL-109""]",seed_authoritative,retain_seed_entity
+citric_acid_anhydrous,Citric Acid Anhydrous,ingredient,neutral,,,,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+clam,Clam,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+cocoa_butter,Cocoa Butter,ingredient,neutral,,,,[],{},[],50,true,"[""FL-057""]",seed_authoritative,retain_seed_entity
+cocoa_mass,Cocoa Mass,ingredient,neutral,,,,[],{},[],4,true,"[""FL-139""]",seed_authoritative,retain_seed_entity
+cocoa_powder,Cocoa Powder,ingredient,neutral,,,,[],{},[],31,true,"[""FL-138""]",seed_authoritative,retain_seed_entity
+coconut_milk,Coconut Milk,ingredient,neutral,,,,[],{},"[""Pol Kiri""]",0,true,[],seed_authoritative,retain_seed_entity
+coconut_oil,Coconut Oil,ingredient,neutral,,,,[],{},[],17,true,"[""FL-045""]",seed_authoritative,retain_seed_entity
+cod,Cod,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}","[""Atlantic Cod""]",1,true,[],seed_authoritative,retain_seed_entity
+condensed_milk,Condensed Milk,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],3,true,"[""FL-076""]",seed_authoritative,retain_seed_entity
+corn_starch,Corn Starch,ingredient,neutral,,,,[],{},"[""Cornflour"", ""Maize Starch""]",32,true,"[""FL-013""]",seed_authoritative,retain_seed_entity
+couscous,Couscous,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+cow_milk,Cow Milk,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Bovine Milk"", ""Fresh Milk"", ""Pasteurised Milk""]",0,true,[],seed_authoritative,retain_seed_entity
+crab,Crab,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+crayfish,Crayfish,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+cream,Cream,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],41,true,[],seed_authoritative,retain_seed_entity
+curd,Curd,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Buffalo Curd"", ""Dahi""]",0,true,[],seed_authoritative,retain_seed_entity
+demineralized_whey,Demineralized Whey,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+dextrose,Dextrose,ingredient,neutral,,,,[],{},[],51,true,"[""FL-028""]",seed_authoritative,retain_seed_entity
+dried_egg_white,Dried Egg White,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}","[""Egg White Solids""]",0,true,[],seed_authoritative,retain_seed_entity
+dried_egg_yolk,Dried Egg Yolk,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+durum_wheat,Durum Wheat,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}","[""Durum Semolina""]",4,true,[],seed_authoritative,retain_seed_entity
+edamame,Edamame,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}","[""Green Soybeans""]",0,true,[],seed_authoritative,retain_seed_entity
+egg_powder,Egg Powder,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}","[""Dehydrated Whole Egg""]",4,true,"[""FL-077""]",seed_authoritative,retain_seed_entity
+egg_white,Egg White,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}","[""Albumen"", ""Liquid Egg White""]",0,true,[],seed_authoritative,retain_seed_entity
+egg_yolk,Egg Yolk,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}",[],5,true,[],seed_authoritative,retain_seed_entity
+einkorn,Einkorn,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+emmer,Emmer,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+evaporated_milk,Evaporated Milk,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+farina,Farina,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+filbert,Filbert,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+fish_gelatin,Fish Gelatin,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+fish_oil,Fish Oil,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""probable""}",[],0,true,[],seed_authoritative,retain_seed_entity
+fish_sauce,Fish Sauce,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}","[""Nam Pla""]",0,true,[],seed_authoritative,retain_seed_entity
+garlic,Garlic,ingredient,neutral,,,,[],{},[],64,true,[],seed_authoritative,retain_seed_entity
+ghee,Ghee,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Clarified Butter"", ""Desi Ghee""]",8,true,"[""FL-059""]",seed_authoritative,retain_seed_entity
+gianduja,Gianduja,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+ginger,Ginger,ingredient,neutral,,,,[],{},[],31,true,"[""FL-110""]",seed_authoritative,retain_seed_entity
+glucose_syrup,Glucose Syrup,ingredient,neutral,,,,[],{},[],14,true,"[""FL-026""]",seed_authoritative,retain_seed_entity
+haddock,Haddock,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+halva,Halva,ingredient,allergen_source,,,,"[""SESAME""]","{""SESAME"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+hazelnut,Hazelnut,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}","[""Cobnut""]",3,true,[],seed_authoritative,retain_seed_entity
+high_fructose_corn_syrup,High Fructose Corn Syrup,ingredient,neutral,,,,[],{},[],0,true,[],seed_authoritative,retain_seed_entity
+hydrolyzed_peanut_protein,Hydrolyzed Peanut Protein,ingredient,allergen_source,,,,"[""PEANUT""]","{""PEANUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+hydrolyzed_soy_protein,Hydrolyzed Soy Protein,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+isinglass,Isinglass,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}","[""Fish Swim Bladder Collagen""]",0,true,[],seed_authoritative,retain_seed_entity
+kamut,Kamut,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+krill,Krill,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+lactalbumin,Lactalbumin,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Alpha-lactalbumin""]",0,true,[],seed_authoritative,retain_seed_entity
+lactoglobulin,Lactoglobulin,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Beta-lactoglobulin""]",0,true,[],seed_authoritative,retain_seed_entity
+lactose,Lactose,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""probable""}","[""Milk Sugar""]",15,true,"[""FL-030""]",seed_authoritative,retain_seed_entity
+livetin,Livetin,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+lobster,Lobster,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+macadamia,Macadamia Nut,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+mackerel,Mackerel,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}",[],3,true,[],seed_authoritative,retain_seed_entity
+malt,Malt,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""probable""}",[],37,true,[],seed_authoritative,retain_seed_entity
+malt_extract,Malt Extract,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""probable""}","[""Barley Malt Extract""]",20,true,"[""FL-040""]",seed_authoritative,retain_seed_entity
+maltodextrin,Maltodextrin,ingredient,neutral,,,,[],{},[],52,true,[],seed_authoritative,retain_seed_entity
+marzipan,Marzipan,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+meringue_powder,Meringue Powder,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}","[""Royal Icing Mix""]",0,true,[],seed_authoritative,retain_seed_entity
+micellar_casein,Micellar Casein,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+milk_powder,Milk Powder,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Dehydrated Milk"", ""Dry Milk Solids""]",30,true,"[""FL-062""]",seed_authoritative,retain_seed_entity
+miso,Miso,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+mozzarella_cheese,Mozzarella Cheese,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],1,true,"[""FL-073""]",seed_authoritative,retain_seed_entity
+mussel,Mussel,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+natto,Natto,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+octopus,Octopus,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+onion,Onion,ingredient,neutral,,,,[],{},[],60,true,[],seed_authoritative,retain_seed_entity
+ovalbumin,Ovalbumin,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}","[""Egg Albumin""]",0,true,[],seed_authoritative,retain_seed_entity
+ovomucin,Ovomucin,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+ovomucoid,Ovomucoid,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+ovotransferrin,Ovotransferrin,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}","[""Conalbumin""]",0,true,[],seed_authoritative,retain_seed_entity
+oyster,Oyster,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+palm_oil,Palm Oil,ingredient,neutral,,,,[],{},[],54,true,"[""FL-043""]",seed_authoritative,retain_seed_entity
+palm_olein,Palm Olein,ingredient,neutral,,,,[],{},"[""Refined Palm Olein""]",3,true,[],seed_authoritative,retain_seed_entity
+paneer,Paneer,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Indian Cottage Cheese""]",0,true,[],seed_authoritative,retain_seed_entity
+parmesan_cheese,Parmesan Cheese,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],2,true,[],seed_authoritative,retain_seed_entity
+peanut,Peanut,ingredient,allergen_source,,,,"[""PEANUT""]","{""PEANUT"": ""definite""}","[""Arachis Hypogaea"", ""Groundnut"", ""Monkey Nut""]",18,true,[],seed_authoritative,retain_seed_entity
+peanut_butter,Peanut Butter,ingredient,allergen_source,,,,"[""PEANUT""]","{""PEANUT"": ""definite""}","[""Groundnut Butter""]",3,true,[],seed_authoritative,retain_seed_entity
+peanut_flour,Peanut Flour,ingredient,allergen_source,,,,"[""PEANUT""]","{""PEANUT"": ""definite""}","[""Defatted Peanut Flour""]",4,true,"[""FL-091""]",seed_authoritative,retain_seed_entity
+peanut_meal,Peanut Meal,ingredient,allergen_source,,,,"[""PEANUT""]","{""PEANUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+peanut_oil,Peanut Oil,ingredient,allergen_source,,,,"[""PEANUT""]","{""PEANUT"": ""probable""}","[""Arachis Oil"", ""Groundnut Oil""]",8,true,"[""FL-052""]",seed_authoritative,retain_seed_entity
+pecan,Pecan,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}",[],1,true,[],seed_authoritative,retain_seed_entity
+pine_nut,Pine Nut,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+pistachio,Pistachio,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}","[""Pistacia""]",0,true,[],seed_authoritative,retain_seed_entity
+pollock,Pollock,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+potassium_caseinate,Potassium Caseinate,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+potassium_metabisulfite_compound,Potassium Metabisulfite Compound,ingredient,allergen_source,,,,"[""SULFITE""]","{""SULFITE"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+potato_starch,Potato Starch,ingredient,neutral,,,,[],{},[],4,true,"[""FL-014""]",seed_authoritative,retain_seed_entity
+praline,Praline,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}","[""Nut Praline""]",0,true,[],seed_authoritative,retain_seed_entity
+prawn,Prawn,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}","[""Jumbo Prawn""]",0,true,[],seed_authoritative,retain_seed_entity
+rice_flour,Rice Flour,ingredient,neutral,,,,[],{},[],29,true,"[""FL-003""]",seed_authoritative,retain_seed_entity
+roasted_peanut,Roasted Peanut,ingredient,allergen_source,,,,"[""PEANUT""]","{""PEANUT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+rye,Rye,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""probable""}",[],3,true,[],seed_authoritative,retain_seed_entity
+salmon,Salmon,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}",[],3,true,[],seed_authoritative,retain_seed_entity
+salt,Salt,ingredient,neutral,,,,[],{},"[""Sodium Chloride"", ""Table Salt""]",404,true,"[""FL-101""]",seed_authoritative,retain_seed_entity
+sardine,Sardine,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+scallop,Scallop,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+seitan,Seitan,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}","[""Wheat Meat""]",0,true,[],seed_authoritative,retain_seed_entity
+semolina,Semolina,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}","[""Rawa"", ""Suji""]",10,true,"[""FL-018""]",seed_authoritative,retain_seed_entity
+sesame_flour,Sesame Flour,ingredient,allergen_source,,,,"[""SESAME""]","{""SESAME"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+sesame_oil,Sesame Oil,ingredient,allergen_source,,,,"[""SESAME""]","{""SESAME"": ""definite""}","[""Gingelly Oil"", ""Til Oil""]",7,true,"[""FL-051""]",seed_authoritative,retain_seed_entity
+sesame_seed,Sesame Seed,ingredient,allergen_source,,,,"[""SESAME""]","{""SESAME"": ""definite""}","[""Gingelly Seed"", ""Til""]",2,true,[],seed_authoritative,retain_seed_entity
+shrimp,Shrimp,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}","[""Freshwater Shrimp""]",5,true,[],seed_authoritative,retain_seed_entity
+shrimp_paste,Shrimp Paste,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}","[""Belacan"", ""Terasi""]",0,true,[],seed_authoritative,retain_seed_entity
+skim_milk_powder,Skim Milk Powder,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+sodium_caseinate,Sodium Caseinate,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Caseinate Sodium"", ""Sodium Casein""]",1,true,"[""FL-069""]",seed_authoritative,retain_seed_entity
+sodium_metabisulfite_compound,Sodium Metabisulfite Compound,ingredient,allergen_source,,,,"[""SULFITE""]","{""SULFITE"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+sour_cream,Sour Cream,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],3,true,[],seed_authoritative,retain_seed_entity
+soy_flour,Soy Flour,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}","[""Soya Flour""]",1,true,"[""FL-090""]",seed_authoritative,retain_seed_entity
+soy_milk,Soy Milk,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+soy_protein_concentrate,Soy Protein Concentrate,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}",[],0,true,"[""FL-082""]",seed_authoritative,retain_seed_entity
+soy_protein_isolate,Soy Protein Isolate,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}","[""Isolated Soy Protein"", ""SPI""]",5,true,"[""FL-081""]",seed_authoritative,retain_seed_entity
+soy_sauce,Soy Sauce,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}","[""Shoyu""]",6,true,[],seed_authoritative,retain_seed_entity
+soybean,Soybean,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}","[""Soya"", ""Soya Bean""]",105,true,[],seed_authoritative,retain_seed_entity
+spelt,Spelt,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}","[""Dinkel Wheat""]",0,true,[],seed_authoritative,retain_seed_entity
+squid,Squid,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}",[],3,true,[],seed_authoritative,retain_seed_entity
+sulfur_dioxide_solution,Sulfur Dioxide Solution,ingredient,allergen_source,,,,"[""SULFITE""]","{""SULFITE"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+sunflower_oil,Sunflower Oil,ingredient,neutral,,,,[],{},[],23,true,"[""FL-042""]",seed_authoritative,retain_seed_entity
+surimi,Surimi,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}","[""Imitation Crabmeat""]",0,true,[],seed_authoritative,retain_seed_entity
+sweet_almond_oil,Sweet Almond Oil,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""probable""}",[],0,true,[],seed_authoritative,retain_seed_entity
+sweet_whey,Sweet Whey,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+tahini,Tahini,ingredient,allergen_source,,,,"[""SESAME""]","{""SESAME"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+tamari,Tamari,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+tapioca_starch,Tapioca Starch,ingredient,neutral,,,,[],{},"[""Cassava Starch"", ""Manioc Starch""]",14,true,"[""FL-012""]",seed_authoritative,retain_seed_entity
+tempeh,Tempeh,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+textured_vegetable_protein,Textured Vegetable Protein,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}","[""Soya Chunks"", ""TVP""]",2,true,[],seed_authoritative,retain_seed_entity
+tiger_prawn,Tiger Prawn,ingredient,allergen_source,,,,"[""SHELLFISH""]","{""SHELLFISH"": ""definite""}","[""Black Tiger Shrimp""]",0,true,[],seed_authoritative,retain_seed_entity
+tilapia,Tilapia,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+tofu,Tofu,ingredient,allergen_source,,,,"[""SOY""]","{""SOY"": ""definite""}","[""Bean Curd""]",0,true,[],seed_authoritative,retain_seed_entity
+tomato_paste,Tomato Paste,ingredient,neutral,,,,[],{},[],20,true,"[""FL-121""]",seed_authoritative,retain_seed_entity
+triticale,Triticale,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+trout,Trout,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+tuna,Tuna,ingredient,allergen_source,,,,"[""FISH""]","{""FISH"": ""definite""}",[],2,true,[],seed_authoritative,retain_seed_entity
+turmeric,Turmeric,ingredient,neutral,,,,[],{},[],15,true,"[""FL-106""]",seed_authoritative,retain_seed_entity
+vanilla_extract,Vanilla Extract,ingredient,neutral,,,,[],{},[],10,true,[],seed_authoritative,retain_seed_entity
+vanillin,Vanillin,ingredient,neutral,,,,[],{},[],11,true,[],seed_authoritative,retain_seed_entity
+vinegar,Vinegar,ingredient,neutral,,,,[],{},[],25,true,[],seed_authoritative,retain_seed_entity
+vital_wheat_gluten,Vital Wheat Gluten,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}","[""Gluten Flour""]",0,true,"[""FL-087""]",seed_authoritative,retain_seed_entity
+vitellin,Vitellin,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+walnut,Walnut,ingredient,allergen_source,,,,"[""TREE_NUT""]","{""TREE_NUT"": ""definite""}","[""English Walnut""]",1,true,[],seed_authoritative,retain_seed_entity
+water,Water,ingredient,neutral,,,,[],{},[],151,true,[],seed_authoritative,retain_seed_entity
+wheat_bran,Wheat Bran,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],20,true,"[""FL-020""]",seed_authoritative,retain_seed_entity
+wheat_flour,Wheat Flour,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}","[""Atta"", ""Maida"", ""Refined Wheat Flour""]",209,true,"[""FL-001""]",seed_authoritative,retain_seed_entity
+wheat_germ,Wheat Germ,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],4,true,[],seed_authoritative,retain_seed_entity
+wheat_grain,Wheat Grain,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+wheat_starch,Wheat Starch,ingredient,allergen_source,,,,"[""WHEAT""]","{""WHEAT"": ""probable""}",[],5,true,"[""FL-016""]",seed_authoritative,retain_seed_entity
+whey,Whey,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Sweet Dairy Whey"", ""Whey Solids""]",60,true,[],seed_authoritative,retain_seed_entity
+whey_protein_concentrate,Whey Protein Concentrate,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""Whey Conc"", ""WPC80""]",9,true,"[""FL-066""]",seed_authoritative,retain_seed_entity
+whey_protein_isolate,Whey Protein Isolate,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}","[""WPI90""]",2,true,[],seed_authoritative,retain_seed_entity
+white_sesame_seed,White Sesame Seed,ingredient,allergen_source,,,,"[""SESAME""]","{""SESAME"": ""definite""}",[],0,true,[],seed_authoritative,retain_seed_entity
+whole_egg,Whole Egg,ingredient,allergen_source,,,,"[""EGG""]","{""EGG"": ""definite""}","[""Chicken Egg"", ""Pasteurized Whole Egg""]",4,true,[],seed_authoritative,retain_seed_entity
+whole_milk_powder,Whole Milk Powder,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],4,true,"[""FL-064""]",seed_authoritative,retain_seed_entity
+yeast,Yeast,ingredient,neutral,,,,[],{},[],84,true,[],seed_authoritative,retain_seed_entity
+yogurt,Yogurt,ingredient,allergen_source,,,,"[""MILK""]","{""MILK"": ""definite""}",[],6,true,[],seed_authoritative,retain_seed_entity
+PROPOSED::acesulfame_potassium,acesulfame potassium,additive,additive,,,,[],{},[],1,false,"[""FL-174""]",missing_seed_entity,review_seed_addition
+PROPOSED::calcium_lactate,calcium lactate,additive,additive,,,,[],{},[],3,false,"[""FL-168""]",missing_seed_entity,review_seed_addition
+PROPOSED::malic_acid,malic acid,additive,additive,,,,[],{},[],4,false,"[""FL-145""]",missing_seed_entity,review_seed_addition
+PROPOSED::potassium_carbonate,potassium carbonate,additive,additive,,,,[],{},[],3,false,"[""FL-163""]",missing_seed_entity,review_seed_addition
+PROPOSED::sodium_bicarbonate,sodium bicarbonate,additive,additive,,,,[],{},[],14,false,"[""FL-160""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::sodium_carbonate,sodium carbonate,additive,additive,,,,[],{},[],6,false,"[""FL-162""]",missing_seed_entity,review_seed_addition
+PROPOSED::sodium_lactate,sodium lactate,additive,additive,,,,[],{},[],0,false,"[""FL-167""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::tocopherol,tocopherol,additive,additive,,,,[],{},[],5,false,"[""FL-179""]",missing_seed_entity,review_seed_addition
+PROPOSED::agave_syrup,agave syrup,ingredient,,,,,[],{},[],0,false,"[""FL-033""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::almond_protein,almond protein,ingredient,,,,,[],{},[],0,false,"[""FL-099""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::apple_juice_concentrate,apple juice concentrate,ingredient,,,,,[],{},[],0,false,"[""FL-123""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::avocado_oil,avocado oil,ingredient,,,,,[],{},[],0,false,"[""FL-056""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::banana_puree,banana puree,ingredient,,,,,[],{},[],5,false,"[""FL-127""]",missing_seed_entity,review_seed_addition
+PROPOSED::barley_flour,barley flour,ingredient,,,,,[],{},[],15,false,"[""FL-006""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::basil,basil,ingredient,,,,,[],{},[],6,false,"[""FL-118""]",missing_seed_entity,review_seed_addition
+PROPOSED::beetroot_powder,beetroot powder,ingredient,,,,,[],{},[],0,false,"[""FL-132""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::buckwheat_flour,buckwheat flour,ingredient,,,,,[],{},[],0,false,"[""FL-008""]",existing_slug_semantic_conflict,defer_or_drop_unobserved
+PROPOSED::buttermilk_powder,buttermilk powder,ingredient,,,,,[],{},[],0,false,"[""FL-070""]",existing_slug_semantic_conflict,defer_or_drop_unobserved
+PROPOSED::carrot_powder,carrot powder,ingredient,,,,,[],{},[],0,false,"[""FL-131""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::chickpea_flour,chickpea flour,ingredient,,,,,[],{},[],6,false,"[""FL-009""]",missing_seed_entity,review_seed_addition
+PROPOSED::chickpea_protein,chickpea protein,ingredient,,,,,[],{},[],0,false,"[""FL-096""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::chili_powder,chili powder,ingredient,,,,,[],{},[],2,false,"[""FL-113""]",missing_seed_entity,review_seed_addition
+PROPOSED::clove,clove,ingredient,,,,,[],{},[],11,false,"[""FL-115""]",missing_seed_entity,review_seed_addition
+PROPOSED::coconut_flour,coconut flour,ingredient,,,,,[],{},[],0,false,"[""FL-011""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::coconut_sugar,coconut sugar,ingredient,,,,,[],{},[],0,false,"[""FL-039""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::coriander,coriander,ingredient,,,,,[],{},[],16,false,"[""FL-108""]",missing_seed_entity,review_seed_addition
+PROPOSED::corn_flour,corn flour,ingredient,,,,,[],{},[],16,false,"[""FL-004""]",missing_seed_entity,review_seed_addition
+PROPOSED::corn_oil,corn oil,ingredient,,,,,[],{},[],0,false,"[""FL-050""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::corn_syrup,corn syrup,ingredient,,,,,[],{},[],11,false,"[""FL-036""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::cottonseed_oil,cottonseed oil,ingredient,,,,,[],{},[],1,false,"[""FL-053""]",missing_seed_entity,review_seed_addition
+PROPOSED::cream_powder,cream powder,ingredient,,,,,[],{},[],0,false,"[""FL-071""]",existing_slug_semantic_conflict,defer_or_drop_unobserved
+PROPOSED::cumin,cumin,ingredient,,,,,[],{},[],20,false,"[""FL-107""]",missing_seed_entity,review_seed_addition
+PROPOSED::date_syrup,date syrup,ingredient,,,,,[],{},[],0,false,"[""FL-038""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::desiccated_coconut,desiccated coconut,ingredient,,,,,[],{},[],3,false,"[""FL-140""]",missing_seed_entity,review_seed_addition
+PROPOSED::egg_white_powder,egg white powder,ingredient,,,,,[],{},[],0,false,"[""FL-078""]",existing_slug_semantic_conflict,defer_or_drop_unobserved
+PROPOSED::egg_yolk_powder,egg yolk powder,ingredient,,,,,[],{},[],2,false,"[""FL-079""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::fava_bean_protein,fava bean protein,ingredient,,,,,[],{},[],0,false,"[""FL-095""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::fructose,fructose,ingredient,,,,,[],{},[],10,false,"[""FL-027""]",missing_seed_entity,review_seed_addition
+PROPOSED::garlic_powder,garlic powder,ingredient,,,,,[],{},[],27,false,"[""FL-111""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::garlic_puree,garlic puree,ingredient,,,,,[],{},[],0,false,"[""FL-136""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::hemp_protein,hemp protein,ingredient,,,,,[],{},[],0,false,"[""FL-094""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::honey,honey,ingredient,,,,,[],{},[],30,false,"[""FL-031""]",missing_seed_entity,review_seed_addition
+PROPOSED::icing_sugar,icing sugar,ingredient,,,,,[],{},[],0,false,"[""FL-025""]",existing_slug_semantic_conflict,defer_or_drop_unobserved
+PROPOSED::invert_sugar_syrup,invert sugar syrup,ingredient,,,,,[],{},[],6,false,"[""FL-035""]",missing_seed_entity,review_seed_addition
+PROPOSED::lemon_juice_concentrate,lemon juice concentrate,ingredient,,,,,[],{},[],2,false,"[""FL-124""]",missing_seed_entity,review_seed_addition
+PROPOSED::lentil_flour,lentil flour,ingredient,,,,,[],{},[],0,false,"[""FL-088""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::liquid_egg,liquid egg,ingredient,,,,,[],{},[],0,false,"[""FL-080""]",existing_slug_semantic_conflict,defer_or_drop_unobserved
+PROPOSED::maltose,maltose,ingredient,,,,,[],{},[],3,false,"[""FL-029""]",missing_seed_entity,review_seed_addition
+PROPOSED::mango_puree,mango puree,ingredient,,,,,[],{},[],0,false,"[""FL-126""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::maple_syrup,maple syrup,ingredient,,,,,[],{},[],0,false,"[""FL-032""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::milk_protein_concentrate,milk protein concentrate,ingredient,,,,,[],{},[],5,false,"[""FL-067""]",missing_seed_entity,review_seed_addition
+PROPOSED::milk_solids,milk solids,ingredient,,,,,[],{},[],97,false,"[""FL-075""]",missing_seed_entity,review_seed_addition
+PROPOSED::modified_corn_starch,modified corn starch,ingredient,,,,,[],{},[],0,false,"[""FL-015""]",existing_slug_semantic_conflict,defer_or_drop_unobserved
+PROPOSED::molasses,molasses,ingredient,,,,,[],{},[],10,false,"[""FL-034""]",missing_seed_entity,review_seed_addition
+PROPOSED::nutmeg,nutmeg,ingredient,,,,,[],{},[],14,false,"[""FL-116""]",missing_seed_entity,review_seed_addition
+PROPOSED::oat_flour,oat flour,ingredient,,,,,[],{},[],4,false,"[""FL-005""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::oat_protein,oat protein,ingredient,,,,,[],{},[],0,false,"[""FL-098""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::olive_oil,olive oil,ingredient,,,,,[],{},[],5,false,"[""FL-046""]",missing_seed_entity,review_seed_addition
+PROPOSED::onion_flakes,onion flakes,ingredient,,,,,[],{},[],3,false,"[""FL-135""]",missing_seed_entity,review_seed_addition
+PROPOSED::onion_powder,onion powder,ingredient,,,,,[],{},[],23,false,"[""FL-112""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::orange_juice_concentrate,orange juice concentrate,ingredient,,,,,[],{},[],0,false,"[""FL-125""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::oregano,oregano,ingredient,,,,,[],{},[],2,false,"[""FL-117""]",missing_seed_entity,review_seed_addition
+PROPOSED::palm_kernel_oil,palm kernel oil,ingredient,,,,,[],{},[],3,false,"[""FL-044""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::paprika,paprika,ingredient,,,,,[],{},[],35,false,"[""FL-105""]",missing_seed_entity,review_seed_addition
+PROPOSED::pea_flour,pea flour,ingredient,,,,,[],{},[],0,false,"[""FL-089""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::pea_protein,pea protein,ingredient,,,,,[],{},[],6,false,"[""FL-084""]",missing_seed_entity,review_seed_addition
+PROPOSED::pineapple_juice_concentrate,pineapple juice concentrate,ingredient,,,,,[],{},[],0,false,"[""FL-130""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::potato_flakes,potato flakes,ingredient,,,,,[],{},[],3,false,"[""FL-137""]",missing_seed_entity,review_seed_addition
+PROPOSED::potato_protein,potato protein,ingredient,,,,,[],{},[],3,false,"[""FL-097""]",missing_seed_entity,review_seed_addition
+PROPOSED::pumpkin_puree,pumpkin puree,ingredient,,,,,[],{},[],0,false,"[""FL-134""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::pumpkin_seed_protein,pumpkin seed protein,ingredient,,,,,[],{},[],0,false,"[""FL-093""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::rapeseed_oil,rapeseed oil,ingredient,,,,,[],{},[],12,false,"[""FL-049""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::raspberry_puree,raspberry puree,ingredient,,,,,[],{},[],3,false,"[""FL-129""]",missing_seed_entity,review_seed_addition
+PROPOSED::rice_bran,rice bran,ingredient,,,,,[],{},[],14,false,"[""FL-021""]",missing_seed_entity,review_seed_addition
+PROPOSED::rice_bran_oil,rice bran oil,ingredient,,,,,[],{},[],9,false,"[""FL-054""]",missing_seed_entity,review_seed_addition
+PROPOSED::rice_protein,rice protein,ingredient,,,,,[],{},[],3,false,"[""FL-085""]",missing_seed_entity,review_seed_addition
+PROPOSED::rice_starch,rice starch,ingredient,,,,,[],{},[],0,false,"[""FL-017""]",existing_slug_semantic_conflict,defer_or_drop_unobserved
+PROPOSED::rice_syrup,rice syrup,ingredient,,,,,[],{},[],0,false,"[""FL-037""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::rolled_oats,rolled oats,ingredient,,,,,[],{},[],11,false,"[""FL-019""]",missing_seed_entity,review_seed_addition
+PROPOSED::rosemary,rosemary,ingredient,,,,,[],{},[],6,false,"[""FL-120""]",missing_seed_entity,review_seed_addition
+PROPOSED::rye_flour,rye flour,ingredient,,,,,[],{},[],0,false,"[""FL-007""]",existing_slug_semantic_conflict,defer_or_drop_unobserved
+PROPOSED::safflower_oil,safflower oil,ingredient,,,,,[],{},[],0,false,"[""FL-055""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::sea_salt,sea salt,ingredient,,,,,[],{},[],18,false,"[""FL-102""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::sesame_protein,sesame protein,ingredient,,,,,[],{},[],0,false,"[""FL-100""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::shortening,shortening,ingredient,,,,,[],{},[],10,false,"[""FL-060""]",missing_seed_entity,review_seed_addition
+PROPOSED::skimmed_milk_powder,skimmed milk powder,ingredient,,,,,[],{},[],16,false,"[""FL-063""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::soybean_oil,soybean oil,ingredient,,,,,[],{},[],18,false,"[""FL-047""]",missing_seed_entity,review_seed_addition
+PROPOSED::spinach_powder,spinach powder,ingredient,,,,,[],{},[],0,false,"[""FL-133""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::strawberry_puree,strawberry puree,ingredient,,,,,[],{},[],4,false,"[""FL-128""]",missing_seed_entity,review_seed_addition
+PROPOSED::sugar,sugar,ingredient,,,,,[],{},[],373,false,"[""FL-022""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::sunflower_protein,sunflower protein,ingredient,,,,,[],{},[],0,false,"[""FL-092""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::textured_soy_protein,textured soy protein,ingredient,,,,,[],{},[],0,false,"[""FL-083""]",existing_slug_semantic_conflict,defer_or_drop_unobserved
+PROPOSED::thyme,thyme,ingredient,,,,,[],{},[],4,false,"[""FL-119""]",missing_seed_entity,review_seed_addition
+PROPOSED::tomato_powder,tomato powder,ingredient,,,,,[],{},[],10,false,"[""FL-122""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::treacle,treacle,ingredient,,,,,[],{},[],0,false,"[""FL-041""]",missing_seed_entity,defer_or_drop_unobserved
+PROPOSED::vegetable_fat,vegetable fat,ingredient,,,,,[],{},[],52,false,"[""FL-061""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::wheat_gluten,wheat gluten,ingredient,,,,,[],{},[],5,false,"[""FL-086""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::whey_powder,whey powder,ingredient,,,,,[],{},[],15,false,"[""FL-065""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::white_pepper,white pepper,ingredient,,,,,[],{},[],3,false,"[""FL-104""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::whole_wheat_flour,whole wheat flour,ingredient,,,,,[],{},[],13,false,"[""FL-002""]",existing_slug_semantic_conflict,review_seed_mapping_or_add_entity
+PROPOSED::yogurt_powder,yogurt powder,ingredient,,,,,[],{},[],0,false,"[""FL-074""]",existing_slug_semantic_conflict,defer_or_drop_unobserved

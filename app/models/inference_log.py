@@ -63,7 +63,7 @@ class Scan(Base):
     )
     ocr_confidence: Mapped[Decimal | None] = mapped_column(Numeric(5, 2))
     model_confidence: Mapped[float | None] = mapped_column(Float)
-    ml_model_version: Mapped[str | None] = mapped_column(String(40))
+    ml_model_version: Mapped[str | None] = mapped_column(String(128))
     safety_result: Mapped[str | None] = mapped_column(SAFETY_RESULT_ENUM)
     is_low_confidence: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     device_platform: Mapped[str | None] = mapped_column(PLATFORM_ENUM)

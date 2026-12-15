@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 from ml.data.v4.hybrid import load_hybrid
 from ml.data.v4.deduplicate import deduplicate
 from ml.data.v4.split_dataset import split_groups
@@ -6,8 +7,10 @@ from ml.data.v4.split_dataset import split_groups
 def test_real_phase_inputs_load_and_preserve_status():
     root=Path(__file__).parents[1]/"ml/data/foodlence_generated_v4"
     rows=load_hybrid(root/"phase2",root/"phase3b")
-    assert sum(not r["is_synthetic"] for r in rows)==179
-    assert sum(r["is_synthetic"] for r in rows)==644
+    extraction=json.loads((root/"phase2"/"extraction_report.json").read_text(encoding="utf-8"))
+    generation=json.loads((root/"phase3b"/"generation_report.json").read_text(encoding="utf-8"))
+    assert sum(not r["is_synthetic"] for r in rows)==extraction["matched_candidate_count"]
+    assert sum(r["is_synthetic"] for r in rows)==generation["accepted"]
     assert all(r["review_status"]=="not_human_reviewed" for r in rows)
     assert all(r["validation_status"]=="matched_provisional" for r in rows if not r["is_synthetic"])
 
