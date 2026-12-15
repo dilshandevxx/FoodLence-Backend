@@ -79,6 +79,10 @@ ml/data/test/*
 /ml/data/raw/openfoodfacts_filtered.csv
 /ml/data/raw/allergies_10k.csv
 
+# Local inference-log review queues and retrained model candidates
+/ml/data/retraining/
+/ml/models/retrained/
+
 # Local taxonomy review working files (keep out of repository commits)
 /.claude/
 /ml/data/TAXONOMY_FREEZE_REVIEW.md
