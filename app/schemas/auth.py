@@ -4,7 +4,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class RegisterRequest(BaseModel):
@@ -76,3 +76,56 @@ class UserResponse(BaseModel):
 class AuthResponse(BaseModel):
     user: UserResponse
     tokens: TokenPairResponse
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: str = Field(..., min_length=5, max_length=255)
+
+    @field_validator("email")
+    @classmethod
+    def normalize_email(cls, value: str) -> str:
+        cleaned = value.strip().lower()
+        if "@" not in cleaned or "." not in cleaned.split("@")[-1]:
+            raise ValueError("Enter a valid email address.")
+        return cleaned
+
+
+class ResetPasswordRequest(BaseModel):
+    email: str = Field(..., min_length=5, max_length=255)
+    otp: str = Field(..., min_length=6, max_length=6)
+    new_password: str = Field(..., min_length=8, max_length=72)
+
+    @field_validator("email")
+    @classmethod
+    def normalize_email(cls, value: str) -> str:
+        cleaned = value.strip().lower()
+        if "@" not in cleaned or "." not in cleaned.split("@")[-1]:
+            raise ValueError("Enter a valid email address.")
+        return cleaned
+
+    @field_validator("otp")
+    @classmethod
+    def validate_otp(cls, value: str) -> str:
+        cleaned = value.strip()
+        if len(cleaned) != 6 or not cleaned.isdigit():
+            raise ValueError("Verification code must be a 6-digit number.")
+        return cleaned
+
+
+class MessageResponse(BaseModel):
+    message: str
+
+
+class GoogleAuthRequest(BaseModel):
+    id_token: str | None = Field(default=None, max_length=4096)
+    access_token: str | None = Field(default=None, max_length=4096)
+    disclaimer_accepted: bool = Field(default=True)
+    device_name: str | None = Field(default=None, max_length=100)
+
+    @model_validator(mode="after")
+    def require_token(self) -> "GoogleAuthRequest":
+        if not (self.id_token and self.id_token.strip()) and not (
+            self.access_token and self.access_token.strip()
+        ):
+            raise ValueError("Either id_token or access_token must be provided.")
+        return self
