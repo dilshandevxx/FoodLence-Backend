@@ -1,4 +1,4 @@
-"""OCR segmentation and lazy DistilBERT inference helpers."""
+"""OCR text segmentation and lazy joblib inference for FoodLence."""
 from __future__ import annotations
 
 import os
@@ -6,27 +6,42 @@ import re
 from pathlib import Path
 from typing import Any
 
-_MODEL_PATH = Path(os.getenv("FOODLENCE_MODEL_PATH", "ml/models/distilbert_foodlence"))
-_TOKENIZER: Any = None
-_MODEL: Any = None
+DEFAULT_MODEL = Path(__file__).resolve().parent / "models" / "ingredient_classifier_116_recall_calibrated.joblib"
 PRECAUTION = re.compile(r"\b(?:may\s+contain|traces?\s+of|processed\s+in\s+a\s+facility\s+that\s+also\s+handles?)\b", re.I)
 START = re.compile(r"\bingredients?\s*[:\-]", re.I)
 STOP = re.compile(r"\b(?:nutrition(?:al)?\s+(?:facts|information)|storage\s+instructions|best\s+before|manufactured\s+by)\b", re.I)
+_BUNDLE: dict[str, Any] | None = None
 
-def load_model() -> tuple[Any, Any]:
-    global _TOKENIZER, _MODEL
-    if _MODEL is not None:
-        return _TOKENIZER, _MODEL
+
+def load_model(model_path: str | Path | None = None) -> dict[str, Any]:
+    """Load and cache the calibrated sklearn bundle only when inference is requested."""
+    global _BUNDLE
+    if _BUNDLE is not None and model_path is None:
+        return _BUNDLE
     try:
-        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+        import joblib
     except ImportError as exc:
-        raise RuntimeError("Install transformers and torch to run model inference") from exc
-    if not _MODEL_PATH.exists():
-        raise FileNotFoundError(f"FoodLence model directory was not found: {_MODEL_PATH}")
-    _TOKENIZER = AutoTokenizer.from_pretrained(_MODEL_PATH)
-    _MODEL = AutoModelForSequenceClassification.from_pretrained(_MODEL_PATH)
-    _MODEL.eval()
-    return _TOKENIZER, _MODEL
+        raise RuntimeError("Install scikit-learn and joblib to run FoodLence inference") from exc
+    configured = model_path or os.getenv("FOODLENCE_MODEL_PATH") or DEFAULT_MODEL
+    path = Path(configured)
+    if not path.is_absolute():
+        path = Path(__file__).resolve().parents[1] / path
+    if not path.is_file():
+        raise FileNotFoundError(f"FoodLence classifier artifact was not found: {path}")
+    bundle = joblib.load(path)
+    if not isinstance(bundle, dict) or not {"pipeline", "classes", "metadata"}.issubset(bundle):
+        raise ValueError("FoodLence model artifact must contain pipeline, classes, and metadata")
+    metadata = bundle["metadata"]
+    if metadata.get("label_contract") != "kb.ingredients.slug":
+        raise ValueError("Model label contract is not kb.ingredients.slug")
+    if not metadata.get("confidence_is_calibrated"):
+        raise ValueError("Backend requires a probability-calibrated model artifact")
+    if list(bundle["classes"]) != sorted(bundle["classes"]):
+        raise ValueError("Model class list must be sorted and deterministic")
+    if model_path is None:
+        _BUNDLE = bundle
+    return bundle
+
 
 def segment(ocr_text: str) -> list[str]:
     if not isinstance(ocr_text, str) or not ocr_text.strip():
@@ -39,19 +54,29 @@ def segment(ocr_text: str) -> list[str]:
     text = re.sub(r"[\r\n]+", ", ", text)
     return [part.strip(" .:\t") for part in re.split(r"[,;()]", text) if part.strip(" .:\t")]
 
+
 def is_precautionary(text: str) -> bool:
     return bool(PRECAUTION.search(text or ""))
 
-def predict_ingredients(ocr_text: str) -> list[dict[str, Any]]:
+
+def predict_ingredients(ocr_text: str, threshold: float = 0.90) -> list[dict[str, Any]]:
     segments = segment(ocr_text)
     if not segments:
         return []
-    tokenizer, model = load_model()
-    import torch
-    import torch.nn.functional as functional
-    inputs = tokenizer(segments, padding=True, truncation=True, max_length=64, return_tensors="pt")
-    with torch.inference_mode():
-        probabilities = functional.softmax(model(**inputs).logits, dim=-1)
-    confidences, ids = torch.max(probabilities, dim=-1)
-    labels = getattr(model.config, "id2label", {})
-    return [{"raw_segment": text, "predicted_entity": labels.get(int(index), str(int(index))), "confidence": round(float(confidence), 4), "is_low_confidence": float(confidence) < 0.75, "is_precautionary": is_precautionary(text)} for text, confidence, index in zip(segments, confidences, ids)]
+    bundle = load_model()
+    pipeline = bundle["pipeline"]
+    probabilities = pipeline.predict_proba(segments)
+    labels = list(pipeline.classes_)
+    result = []
+    for text, row in zip(segments, probabilities):
+        index = int(row.argmax())
+        confidence = float(row[index])
+        result.append({
+            "raw_segment": text,
+            "predicted_entity": str(labels[index]),
+            "confidence": round(confidence, 4),
+            "is_low_confidence": confidence < threshold,
+            "is_precautionary": is_precautionary(text),
+            "model_version": bundle["metadata"]["version"],
+        })
+    return result

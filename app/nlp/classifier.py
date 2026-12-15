@@ -1,20 +1,29 @@
 from __future__ import annotations
 from typing import Any
 from .model_loader import get_model
+from app.core.config import settings
 
 def classify(segments: list[str]) -> list[dict[str, Any]]:
     if not segments:
         return []
-    try:
-        import torch
-        import torch.nn.functional as functional
-    except ImportError as exc:
-        raise RuntimeError("Install torch to run DistilBERT classification") from exc
-    tokenizer, model = get_model()
-    inputs = tokenizer(segments, padding=True, truncation=True, max_length=64, return_tensors="pt")
-    with torch.inference_mode():
-        probabilities = functional.softmax(model(**inputs).logits, dim=-1)
-    values, ids = torch.max(probabilities, dim=-1)
-    labels = getattr(model.config, "id2label", {})
-    return [{"text": text, "label": labels.get(int(index), str(int(index))), "confidence": float(value)} for text, value, index in zip(segments, values, ids)]
+    bundle = get_model()
+    model = bundle["pipeline"]
+    probabilities = model.predict_proba(segments)
+    labels = list(model.classes_)
+    threshold = settings.CONFIDENCE_THRESHOLD
+    predictions = []
+    for text, scores in zip(segments, probabilities):
+        index = int(scores.argmax())
+        confidence = float(scores[index])
+        predictions.append({
+            "text": text,
+            "label": labels[index],
+            "confidence": confidence,
+            "is_low_confidence": confidence < threshold,
+            "threshold": threshold,
+            "model_version": bundle["metadata"]["version"],
+            "confidence_is_calibrated": True,
+            "model_class_scope": bundle["classes"],
+        })
+    return predictions
 

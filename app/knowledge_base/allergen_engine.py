@@ -297,6 +297,7 @@ class HybridMLKBAnalyzer:
 
         try:
             from app.nlp.classifier import classify
+            from app.nlp.model_loader import get_model_metadata
             from app.knowledge_base.exact_matcher import resolve_ingredients_by_slugs
 
             segments = segment_label_text(raw_ocr_text)
@@ -314,7 +315,13 @@ class HybridMLKBAnalyzer:
             for seg, pred in zip(segments, ml_preds):
                 prob = float(pred.get("confidence", 0.0))
                 label = str(pred.get("label", ""))
-                if prob >= settings.CONFIDENCE_THRESHOLD and label in resolved_map:
+                # Definite database exact/alias matches take precedence over an ML guess.
+                kb_matches = self._kb_fallback._match_single_fragment(db, seg.detected_text)
+                definitive = next((m for m in kb_matches if m.match_method in ("exact", "alias")), None)
+                if definitive is not None:
+                    analyzed.append(AnalyzedSegment(segment=seg, matches=[definitive]))
+                    scores.append(definitive.match_score)
+                elif prob >= settings.CONFIDENCE_THRESHOLD and label in resolved_map:
                     res = resolved_map[label]
                     analyzed.append(
                         AnalyzedSegment(
@@ -332,7 +339,6 @@ class HybridMLKBAnalyzer:
                     )
                     scores.append(prob)
                 else:
-                    kb_matches = self._kb_fallback._match_single_fragment(db, seg.detected_text)
                     analyzed.append(AnalyzedSegment(segment=seg, matches=kb_matches))
                     if kb_matches:
                         top = max(m.match_score for m in kb_matches)
@@ -343,10 +349,11 @@ class HybridMLKBAnalyzer:
                         low_conf = True
 
             avg_conf = round(sum(scores) / len(scores), 4) if scores else None
+            model_version = get_model_metadata().get("version")
             return AnalysisOutput(
                 segments=analyzed,
                 engine_mode="ml_hybrid",
-                ml_model_version="distilbert-foodlence-v1",
+                ml_model_version=model_version,
                 model_confidence=avg_conf,
                 is_low_confidence=low_conf or (avg_conf is not None and avg_conf < settings.CONFIDENCE_THRESHOLD),
             )

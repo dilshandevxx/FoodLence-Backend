@@ -51,11 +51,11 @@ class Settings(BaseSettings):
     )
     BACKEND_CORS_ORIGIN_REGEX: str | None = r"^http://(localhost|127\.0\.0\.1|10\.0\.2\.2)(:\d+)?$"
 
-    # Analyzer / ML Boundary (teammate drops DistilBERT model later)
+    # Analyzer / ML Boundary. ML stays opt-in until deployment is configured.
     ML_ENABLED: bool = False
-    ML_MODEL_PATH: str = "ml/models/distilbert_foodlence"
+    ML_MODEL_PATH: str = "ml/models/ingredient_classifier_116_recall_calibrated.joblib"
     FUZZY_MATCH_THRESHOLD: float = 0.45
-    CONFIDENCE_THRESHOLD: float = 0.75
+    CONFIDENCE_THRESHOLD: float = 0.90
 
     # Limits & Guardrails
     MAX_OCR_TEXT_LENGTH: int = 10000

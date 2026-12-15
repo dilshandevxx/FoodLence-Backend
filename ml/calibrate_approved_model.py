@@ -23,9 +23,9 @@ APPROVAL_CSV = ROOT / "review" / "taxonomy_freeze_review_approved.csv"
 TRAIN = DATA / "splits" / "train.csv"
 VAL = DATA / "splits" / "val.csv"
 TEST = DATA / "splits" / "test.csv"
-MODEL_OUT = ROOT / "ml" / "models" / "ingredient_classifier_116_calibrated.joblib"
-REPORT_OUT = ROOT / "ml" / "reports" / "taxonomy_116_calibration_metrics.json"
-VERSION_OUT = ROOT / "ml" / "models" / "VERSION_116_CALIBRATED"
+MODEL_OUT = ROOT / "ml" / "models" / "ingredient_classifier_116_recall_calibrated.joblib"
+REPORT_OUT = ROOT / "ml" / "reports" / "taxonomy_116_recall_calibration_metrics.json"
+VERSION_OUT = ROOT / "ml" / "models" / "VERSION_116_RECALL_CALIBRATED"
 SEED = 5104
 MIN_ROWS_PER_SIDE = 5
 N_SPLITS = 500
@@ -111,7 +111,7 @@ def main() -> None:
 
     estimator = Pipeline([
         ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True, min_df=1)),
-        ("classifier", LinearSVC(random_state=SEED)),
+        ("classifier", LinearSVC(class_weight="balanced", random_state=SEED)),
     ])
     model = CalibratedClassifierCV(estimator=estimator, method="sigmoid", cv=[(
         list(range(len(base_rows))), list(range(len(base_rows), len(base_rows) + len(cal_rows)))
@@ -127,8 +127,8 @@ def main() -> None:
     unsupported = sorted(approved - eligible)
     paths = [APPROVAL_JSON, APPROVAL_CSV, TRAIN, VAL, TEST]
     report = {
-        "version": "0.3.0-taxonomy116-calibrated-linearsvc",
-        "calibration": {"method": "sigmoid (Platt) via CalibratedClassifierCV", "selection": "source_id-disjoint GroupShuffleSplit from training split", "seed": SEED, "attempts": N_SPLITS, "minimum_rows_per_class_per_side": MIN_ROWS_PER_SIDE, "base_rows": len(base_rows), "calibration_rows": len(cal_rows), "base_source_groups": len({r['source_id'] for r in base_rows}), "calibration_source_groups": len({r['source_id'] for r in cal_rows}), "source_group_overlap": 0},
+        "version": "0.3.1-taxonomy116-recall-calibrated-linearsvc",
+        "calibration": {"method": "sigmoid (Platt) via CalibratedClassifierCV", "estimator": "balanced LinearSVC C=1.0", "selection": "source_id-disjoint GroupShuffleSplit from training split", "seed": SEED, "attempts": N_SPLITS, "minimum_rows_per_class_per_side": MIN_ROWS_PER_SIDE, "base_rows": len(base_rows), "calibration_rows": len(cal_rows), "base_source_groups": len({r['source_id'] for r in base_rows}), "calibration_source_groups": len({r['source_id'] for r in cal_rows}), "source_group_overlap": 0},
         "taxonomy": {"reviewer": approval["reviewer"], "review_date": approval["review_date"], "label_contract": approval["confirmed_label_contract"], "approved_classes": len(approved), "calibrated_classes": len(eligible), "fallback_required_classes": unsupported},
         "runtime": {"python": platform.python_version(), "scikit_learn": sklearn.__version__},
         "input_sha256": {str(p.relative_to(ROOT)): sha256(p) for p in paths},
