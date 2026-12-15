@@ -34,6 +34,7 @@ services:
       - DATABASE_URL=postgresql://foodlence_user:foodlence_password@db:5432/foodlence_db
       - ENVIRONMENT=development
       - DEBUG=True
+      - ML_ENABLED=true
     volumes:
       - ./app:/app/app
       - ./ml:/app/ml

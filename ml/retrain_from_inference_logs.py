@@ -46,6 +46,16 @@ def read_csv(path: Path) -> list[dict[str, str]]:
 
 
 def connect_db():
+    # Read only DATABASE_URL from the ignored local .env, without printing it
+    # and without overriding an explicitly set shell variable.
+    if not os.getenv("DATABASE_URL"):
+        env_path = ROOT / ".env"
+        if env_path.is_file():
+            for line in env_path.read_text(encoding="utf-8-sig").splitlines():
+                key, separator, value = line.partition("=")
+                if separator and key.strip() == "DATABASE_URL":
+                    os.environ["DATABASE_URL"] = value.strip().strip("\"'")
+                    break
     dsn = os.getenv("DATABASE_URL", "").strip()
     if not dsn:
         raise RuntimeError("Set DATABASE_URL before querying inference logs")
