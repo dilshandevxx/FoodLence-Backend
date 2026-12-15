@@ -286,7 +286,7 @@ class DeterministicKBAnalyzer:
 
 
 class HybridMLKBAnalyzer:
-    """Hybrid analyzer: runs DistilBERT ML first, falls back to DeterministicKBAnalyzer on low confidence/error."""
+    """Prefer exact KB matches, then calibrated predictions, with deterministic fallback."""
 
     def __init__(self) -> None:
         self._kb_fallback = DeterministicKBAnalyzer()

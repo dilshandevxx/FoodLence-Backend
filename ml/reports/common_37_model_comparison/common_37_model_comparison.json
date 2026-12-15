@@ -1,0 +1,771 @@
+{
+  "purpose": "Closed-set model-only comparison on the intersection of both artifacts' output classes.",
+  "test_split": "ml\\data\\splits\\test.csv",
+  "test_rows": 350,
+  "common_class_count": 37,
+  "common_classes": [
+    "almond",
+    "butter",
+    "canola_oil",
+    "cocoa_butter",
+    "cocoa_powder",
+    "corn_starch",
+    "cow_milk",
+    "dextrose",
+    "e101_riboflavin",
+    "e160c_paprika_extract",
+    "e170_calcium_carbonate",
+    "e211_sodium_benzoate",
+    "e223_sodium_metabisulfite",
+    "e270_lactic_acid",
+    "e322_lecithin",
+    "e330_citric_acid",
+    "e331_sodium_citrate",
+    "e415_xanthan_gum",
+    "e471_mono_and_diglycerides",
+    "e500_sodium_carbonates",
+    "e503_ammonium_carbonates",
+    "e621_monosodium_glutamate",
+    "garlic",
+    "glucose_syrup",
+    "maltodextrin",
+    "onion",
+    "palm_oil",
+    "palm_olein",
+    "rice_flour",
+    "salt",
+    "sunflower_oil",
+    "vanilla_extract",
+    "vital_wheat_gluten",
+    "water",
+    "wheat_flour",
+    "whey",
+    "yeast"
+  ],
+  "allergen_classes_in_scope": [
+    "almond",
+    "butter",
+    "cow_milk",
+    "e223_sodium_metabisulfite",
+    "e322_lecithin",
+    "vital_wheat_gluten",
+    "wheat_flour",
+    "whey"
+  ],
+  "models": {
+    "0.2.1": {
+      "version": "0.2.1-taxonomy116-recall-tuned-linearsvc",
+      "artifact": "",
+      "model_output_class_count": 116,
+      "score_source": "decision_function score (not a probability)",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "micro_f1": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "allergen_class_recall": 1.0,
+      "allergen_classes_evaluated": 8,
+      "incorrect_rows": 0,
+      "latency_median_ms_per_phrase_approx": 0.022963428571182748,
+      "per_class": [
+        {
+          "model": "0.2.1",
+          "slug": "almond",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.2.1",
+          "slug": "butter",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.2.1",
+          "slug": "canola_oil",
+          "test_support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "cocoa_butter",
+          "test_support": 9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "cocoa_powder",
+          "test_support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "corn_starch",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "cow_milk",
+          "test_support": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.2.1",
+          "slug": "dextrose",
+          "test_support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e101_riboflavin",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e160c_paprika_extract",
+          "test_support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e170_calcium_carbonate",
+          "test_support": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e211_sodium_benzoate",
+          "test_support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e223_sodium_metabisulfite",
+          "test_support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e270_lactic_acid",
+          "test_support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e322_lecithin",
+          "test_support": 23,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e330_citric_acid",
+          "test_support": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e331_sodium_citrate",
+          "test_support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e415_xanthan_gum",
+          "test_support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e471_mono_and_diglycerides",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e500_sodium_carbonates",
+          "test_support": 15,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e503_ammonium_carbonates",
+          "test_support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "e621_monosodium_glutamate",
+          "test_support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "garlic",
+          "test_support": 11,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "glucose_syrup",
+          "test_support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "maltodextrin",
+          "test_support": 9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "onion",
+          "test_support": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "palm_oil",
+          "test_support": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "palm_olein",
+          "test_support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "rice_flour",
+          "test_support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "salt",
+          "test_support": 50,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "sunflower_oil",
+          "test_support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "vanilla_extract",
+          "test_support": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "vital_wheat_gluten",
+          "test_support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.2.1",
+          "slug": "water",
+          "test_support": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.2.1",
+          "slug": "wheat_flour",
+          "test_support": 41,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.2.1",
+          "slug": "whey",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.2.1",
+          "slug": "yeast",
+          "test_support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        }
+      ]
+    },
+    "0.3.1": {
+      "version": "0.3.1-taxonomy116-recall-calibrated-linearsvc",
+      "artifact": "",
+      "model_output_class_count": 37,
+      "score_source": "probability",
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "micro_f1": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "allergen_class_recall": 1.0,
+      "allergen_classes_evaluated": 8,
+      "incorrect_rows": 0,
+      "latency_median_ms_per_phrase_approx": 0.03125190476220312,
+      "per_class": [
+        {
+          "model": "0.3.1",
+          "slug": "almond",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.3.1",
+          "slug": "butter",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.3.1",
+          "slug": "canola_oil",
+          "test_support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "cocoa_butter",
+          "test_support": 9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "cocoa_powder",
+          "test_support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "corn_starch",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "cow_milk",
+          "test_support": 12,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.3.1",
+          "slug": "dextrose",
+          "test_support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e101_riboflavin",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e160c_paprika_extract",
+          "test_support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e170_calcium_carbonate",
+          "test_support": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e211_sodium_benzoate",
+          "test_support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e223_sodium_metabisulfite",
+          "test_support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e270_lactic_acid",
+          "test_support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e322_lecithin",
+          "test_support": 23,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e330_citric_acid",
+          "test_support": 16,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e331_sodium_citrate",
+          "test_support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e415_xanthan_gum",
+          "test_support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e471_mono_and_diglycerides",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e500_sodium_carbonates",
+          "test_support": 15,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e503_ammonium_carbonates",
+          "test_support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "e621_monosodium_glutamate",
+          "test_support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "garlic",
+          "test_support": 11,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "glucose_syrup",
+          "test_support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "maltodextrin",
+          "test_support": 9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "onion",
+          "test_support": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "palm_oil",
+          "test_support": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "palm_olein",
+          "test_support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "rice_flour",
+          "test_support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "salt",
+          "test_support": 50,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "sunflower_oil",
+          "test_support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "vanilla_extract",
+          "test_support": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "vital_wheat_gluten",
+          "test_support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.3.1",
+          "slug": "water",
+          "test_support": 19,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        },
+        {
+          "model": "0.3.1",
+          "slug": "wheat_flour",
+          "test_support": 41,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.3.1",
+          "slug": "whey",
+          "test_support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": true
+        },
+        {
+          "model": "0.3.1",
+          "slug": "yeast",
+          "test_support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "is_allergen_class": false
+        }
+      ]
+    }
+  },
+  "artifact_hashes": {
+    "ml\\models\\ingredient_classifier_116_recall_tuned.joblib": "ce69e416e9b6fac084fdad38f7a2d1c04cd4a3e1a0e23b32bf7addfd6b9da456",
+    "ml\\models\\ingredient_classifier_116_recall_calibrated.joblib": "f27ac203f67c52932c09d575b31a013101ea4731d06ab06f4045d26fce3692b6",
+    "ml\\data\\splits\\test.csv": "10cbf9be38fe6d6454095ff0fc1ca0107d49fcb5676c0c28c21775a512f7b9ab"
+  },
+  "limitations": [
+    "Only test rows whose true labels are in both artifacts' shared class set are included.",
+    "Both models are restricted to selecting one of the shared classes; this is a closed-set comparison and does not measure unknown-class rejection.",
+    "The 0.2.1 LinearSVC uses decision_function scores, not calibrated probabilities; confidence and threshold behavior are not compared.",
+    "This is model-only and does not include deterministic database matches, KB fallback, or allergen resolution.",
+    "The existing internal test split has been repeatedly evaluated and contains normalized phrase overlap across source groups; it is not a pristine independent benchmark."
+  ]
+}

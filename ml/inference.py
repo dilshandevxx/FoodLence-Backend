@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-DEFAULT_MODEL = Path(__file__).resolve().parent / "models" / "ingredient_classifier_116_recall_calibrated.joblib"
+DEFAULT_MODEL = Path(__file__).resolve().parent / "models" / "v0_4_0" / "ingredient_classifier.joblib"
 PRECAUTION = re.compile(r"\b(?:may\s+contain|traces?\s+of|processed\s+in\s+a\s+facility\s+that\s+also\s+handles?)\b", re.I)
 START = re.compile(r"\bingredients?\s*[:\-]", re.I)
 STOP = re.compile(r"\b(?:nutrition(?:al)?\s+(?:facts|information)|storage\s+instructions|best\s+before|manufactured\s+by)\b", re.I)
