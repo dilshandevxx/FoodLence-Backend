@@ -1,0 +1,425 @@
+slug,canonical_name,entity_type,ingredient_type,e_number,allergen_groups,aliases,in_db_seed,reviewed_training_rows,frequency_rank,top_100_frequency_shortlist,review_status,reviewer_decision,approved_for_model,reviewer_name,review_date,reviewer_notes
+salt,Salt,ingredient,neutral,,[],"[""Sodium Chloride"", ""Table Salt""]",TRUE,339,1,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 339 reviewed rows (>=20 cutoff).
+wheat_flour,Wheat Flour,ingredient,allergen_source,,"[""WHEAT""]","[""Atta"", ""Maida"", ""Refined Wheat Flour""]",TRUE,271,2,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 271 reviewed rows (>=3 floor)."
+e322_lecithin,Lecithin,additive,additive,E322,"[""EGG"", ""SOY""]",[],TRUE,156,3,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to EGG, SOY, 156 reviewed rows (>=3 floor)."
+water,Water,ingredient,neutral,,[],[],TRUE,128,4,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 128 reviewed rows (>=20 cutoff).
+e330_citric_acid,Citric Acid,additive,additive,E330,[],[],TRUE,108,5,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 108 reviewed rows (>=10 cutoff)."
+e500_sodium_carbonates,Sodium Carbonates,additive,additive,E500,[],[],TRUE,99,6,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 99 reviewed rows (>=10 cutoff)."
+cow_milk,Cow Milk,ingredient,allergen_source,,"[""MILK""]","[""Bovine Milk"", ""Fresh Milk"", ""Pasteurised Milk""]",TRUE,77,7,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 77 reviewed rows (>=3 floor)."
+maltodextrin,Maltodextrin,ingredient,neutral,,[],[],TRUE,62,8,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 62 reviewed rows (>=20 cutoff).
+cocoa_butter,Cocoa Butter,ingredient,neutral,,[],[],TRUE,60,9,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 60 reviewed rows (>=20 cutoff).
+palm_oil,Palm Oil,ingredient,neutral,,[],[],TRUE,60,10,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 60 reviewed rows (>=20 cutoff).
+onion,Onion,ingredient,neutral,,[],[],TRUE,58,11,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 58 reviewed rows (>=20 cutoff).
+garlic,Garlic,ingredient,neutral,,[],[],TRUE,56,12,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 56 reviewed rows (>=20 cutoff).
+palm_olein,Palm Olein,ingredient,neutral,,[],"[""Refined Palm Olein""]",TRUE,55,13,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 55 reviewed rows (>=20 cutoff).
+vanilla_extract,Vanilla Extract,ingredient,neutral,,[],[],TRUE,53,14,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 53 reviewed rows (>=20 cutoff).
+almond,Almond,ingredient,allergen_source,,"[""TREE_NUT""]","[""Badam"", ""Sweet Almond""]",TRUE,45,15,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to TREE_NUT, 45 reviewed rows (>=3 floor)."
+e170_calcium_carbonate,Calcium Carbonate,additive,additive,E170,[],[],TRUE,45,16,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 45 reviewed rows (>=10 cutoff)."
+dextrose,Dextrose,ingredient,neutral,,[],[],TRUE,44,17,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 44 reviewed rows (>=20 cutoff).
+e415_xanthan_gum,Xanthan Gum,additive,additive,E415,[],[],TRUE,44,18,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 44 reviewed rows (>=10 cutoff)."
+e503_ammonium_carbonates,Ammonium Carbonates,additive,additive,E503,[],[],TRUE,41,19,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 41 reviewed rows (>=10 cutoff)."
+e101_riboflavin,Riboflavin,additive,additive,E101,[],[],TRUE,40,20,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 40 reviewed rows (>=10 cutoff)."
+butter,Butter,ingredient,allergen_source,,"[""MILK""]","[""Creamery Butter"", ""Dairy Butter""]",TRUE,38,21,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 38 reviewed rows (>=3 floor)."
+soybean,Soybean,ingredient,allergen_source,,"[""SOY""]","[""Soya"", ""Soya Bean""]",TRUE,36,22,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to SOY, 36 reviewed rows (>=3 floor)."
+whey,Whey,ingredient,allergen_source,,"[""MILK""]","[""Sweet Dairy Whey"", ""Whey Solids""]",TRUE,35,23,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 35 reviewed rows (>=3 floor)."
+corn_starch,Corn Starch,ingredient,neutral,,[],"[""Cornflour"", ""Maize Starch""]",TRUE,34,24,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 34 reviewed rows (>=20 cutoff).
+e621_monosodium_glutamate,Monosodium Glutamate,additive,additive,E621,[],[],TRUE,34,25,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 34 reviewed rows (>=10 cutoff)."
+e471_mono_and_diglycerides,Mono- and Diglycerides of Fatty Acids,additive,additive,E471,[],[],TRUE,33,26,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 33 reviewed rows (>=10 cutoff)."
+vital_wheat_gluten,Vital Wheat Gluten,ingredient,allergen_source,,"[""WHEAT""]","[""Gluten Flour""]",TRUE,33,27,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 33 reviewed rows (>=3 floor)."
+e300_ascorbic_acid,Ascorbic Acid,additive,additive,E300,[],[],TRUE,31,28,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 31 reviewed rows (>=10 cutoff)."
+yeast,Yeast,ingredient,neutral,,[],[],TRUE,31,29,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 31 reviewed rows (>=20 cutoff).
+cocoa_powder,Cocoa Powder,ingredient,neutral,,[],[],TRUE,30,30,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 30 reviewed rows (>=20 cutoff).
+glucose_syrup,Glucose Syrup,ingredient,neutral,,[],[],TRUE,29,31,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 29 reviewed rows (>=20 cutoff).
+sunflower_oil,Sunflower Oil,ingredient,neutral,,[],[],TRUE,28,32,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 28 reviewed rows (>=20 cutoff).
+e211_sodium_benzoate,Sodium Benzoate,additive,additive,E211,[],[],TRUE,26,33,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 26 reviewed rows (>=3 floor)."
+e270_lactic_acid,Lactic Acid,additive,additive,E270,[],[],TRUE,26,34,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 26 reviewed rows (>=10 cutoff)."
+e476_pgpr,Polyglycerol Polyricinoleate,additive,additive,E476,[],[],TRUE,25,35,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 25 reviewed rows (>=10 cutoff)."
+rice_flour,Rice Flour,ingredient,neutral,,[],[],TRUE,24,36,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 24 reviewed rows (>=20 cutoff).
+skim_milk_powder,Skim Milk Powder,ingredient,allergen_source,,"[""MILK""]",[],TRUE,24,37,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 24 reviewed rows (>=3 floor)."
+canola_oil,Canola Oil,ingredient,neutral,,[],[],TRUE,23,38,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 23 reviewed rows (>=20 cutoff).
+cocoa_mass,Cocoa Mass,ingredient,neutral,,[],[],TRUE,23,39,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 23 reviewed rows (>=20 cutoff).
+e320_bha,BHA,additive,additive,E320,[],[],TRUE,23,40,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 23 reviewed rows (>=3 floor)."
+e422_glycerol,Glycerol,additive,additive,E422,[],[],TRUE,22,41,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 22 reviewed rows (>=10 cutoff)."
+e150a_plain_caramel,Plain Caramel,additive,additive,E150a,[],[],TRUE,21,42,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 21 reviewed rows (>=10 cutoff)."
+baking_powder,Baking Powder,ingredient,neutral,,[],[],TRUE,20,43,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,Tier 4 (High-Frequency Neutral Ingredient): 20 reviewed rows (>=20 cutoff).
+cream,Cream,ingredient,allergen_source,,"[""MILK""]",[],TRUE,20,44,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 20 reviewed rows (>=3 floor)."
+e440_pectin,Pectin,additive,additive,E440,[],[],TRUE,20,45,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 20 reviewed rows (>=10 cutoff)."
+soy_protein_isolate,Soy Protein Isolate,ingredient,allergen_source,,"[""SOY""]","[""Isolated Soy Protein"", ""SPI""]",TRUE,20,46,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to SOY, 20 reviewed rows (>=3 floor)."
+brown_sugar,Brown Sugar,ingredient,neutral,,[],"[""Muscovado Sugar""]",TRUE,18,47,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (18 rows); kept in DB KB.
+e160c_paprika_extract,Paprika Extract,additive,additive,E160c,[],[],TRUE,18,48,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 18 reviewed rows (>=10 cutoff)."
+e223_sodium_metabisulfite,Sodium Metabisulfite,additive,additive,E223,"[""SULFITE""]",[],TRUE,18,49,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to SULFITE, 18 reviewed rows (>=3 floor)."
+e260_acetic_acid,Acetic Acid,additive,additive,E260,[],[],TRUE,18,50,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 18 reviewed rows (>=10 cutoff)."
+ginger,Ginger,ingredient,neutral,,[],[],TRUE,18,51,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (18 rows); kept in DB KB.
+black_pepper,Black Pepper,ingredient,neutral,,[],[],TRUE,17,52,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (17 rows); kept in DB KB.
+e307_alpha_tocopherol,Alpha-tocopherol,additive,additive,E307,[],[],TRUE,17,53,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 17 reviewed rows (>=10 cutoff)."
+e331_sodium_citrate,Sodium Citrate,additive,additive,E331,[],[],TRUE,17,54,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 17 reviewed rows (>=10 cutoff)."
+e631_disodium_inosinate,Disodium Inosinate,additive,additive,E631,[],[],TRUE,17,55,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 17 reviewed rows (>=10 cutoff)."
+wheat_grain,Wheat Grain,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,17,56,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 17 reviewed rows (>=3 floor)."
+cashew,Cashew,ingredient,allergen_source,,"[""TREE_NUT""]","[""Cashew Nut"", ""Kaju""]",TRUE,16,57,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to TREE_NUT, 16 reviewed rows (>=3 floor)."
+cheddar_cheese,Cheddar Cheese,ingredient,allergen_source,,"[""MILK""]",[],TRUE,16,58,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 16 reviewed rows (>=3 floor)."
+cinnamon,Cinnamon,ingredient,neutral,,[],[],TRUE,16,59,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (16 rows); kept in DB KB.
+tomato_paste,Tomato Paste,ingredient,neutral,,[],[],TRUE,16,60,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (16 rows); kept in DB KB.
+whole_egg,Whole Egg,ingredient,allergen_source,,"[""EGG""]","[""Chicken Egg"", ""Pasteurized Whole Egg""]",TRUE,16,61,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to EGG, 16 reviewed rows (>=3 floor)."
+e508_potassium_chloride,Potassium Chloride,additive,additive,E508,[],[],TRUE,15,62,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 15 reviewed rows (>=10 cutoff)."
+turmeric,Turmeric,ingredient,neutral,,[],[],TRUE,15,63,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (15 rows); kept in DB KB.
+wheat_bran,Wheat Bran,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,15,64,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 15 reviewed rows (>=3 floor)."
+e450_diphosphates,Diphosphates,additive,additive,E450,[],[],TRUE,14,65,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 14 reviewed rows (>=10 cutoff)."
+tapioca_starch,Tapioca Starch,ingredient,neutral,,[],"[""Cassava Starch"", ""Manioc Starch""]",TRUE,14,66,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (14 rows); kept in DB KB.
+cane_sugar,Cane Sugar,ingredient,neutral,,[],"[""Granulated Sugar"", ""Refined Sugar""]",TRUE,13,67,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (13 rows); kept in DB KB.
+e202_potassium_sorbate,Potassium Sorbate,additive,additive,E202,[],[],TRUE,13,68,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 13 reviewed rows (>=10 cutoff)."
+e306_tocopherol_extract,Tocopherol-rich Extract,additive,additive,E306,[],[],TRUE,13,69,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 13 reviewed rows (>=10 cutoff)."
+e965_maltitol,Maltitol,additive,additive,E965,[],[],TRUE,13,70,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 13 reviewed rows (>=10 cutoff)."
+peanut,Peanut,ingredient,allergen_source,,"[""PEANUT""]","[""Arachis Hypogaea"", ""Groundnut"", ""Monkey Nut""]",TRUE,13,71,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to PEANUT, 13 reviewed rows (>=3 floor)."
+vinegar,Vinegar,ingredient,neutral,,[],[],TRUE,13,72,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (13 rows); kept in DB KB.
+whey_protein_concentrate,Whey Protein Concentrate,ingredient,allergen_source,,"[""MILK""]","[""Whey Conc"", ""WPC80""]",TRUE,13,73,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 13 reviewed rows (>=3 floor)."
+e627_disodium_guanylate,Disodium Guanylate,additive,additive,E627,[],[],TRUE,12,74,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 12 reviewed rows (>=10 cutoff)."
+barley,Barley,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,11,75,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 11 reviewed rows (>=3 floor)."
+buttermilk,Buttermilk,ingredient,allergen_source,,"[""MILK""]","[""Cultured Buttermilk""]",TRUE,11,76,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 11 reviewed rows (>=3 floor)."
+coconut_oil,Coconut Oil,ingredient,neutral,,[],[],TRUE,11,77,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (11 rows); kept in DB KB.
+e150d_sulfite_ammonia_caramel,Sulfite Ammonia Caramel,additive,additive,E150d,"[""SULFITE""]",[],TRUE,11,78,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to SULFITE, 11 reviewed rows (>=3 floor)."
+e321_bht,BHT,additive,additive,E321,[],[],TRUE,11,79,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 11 reviewed rows (>=3 floor)."
+e420_sorbitol,Sorbitol,additive,additive,E420,[],[],TRUE,11,80,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 11 reviewed rows (>=10 cutoff)."
+e472e_datem,DATEM,additive,additive,E472e,[],[],TRUE,10,81,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 10 reviewed rows (>=10 cutoff)."
+e551_silicon_dioxide,Silicon Dioxide,additive,additive,E551,[],[],TRUE,10,82,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 10 reviewed rows (>=10 cutoff)."
+e955_sucralose,Sucralose,additive,additive,E955,[],[],TRUE,10,83,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 3 (High-Frequency Standard Additive): DB concern_level=1, 10 reviewed rows (>=10 cutoff)."
+e250_sodium_nitrite,Sodium Nitrite,additive,additive,E250,[],[],TRUE,9,84,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 9 reviewed rows (>=3 floor)."
+e200_sorbic_acid,Sorbic Acid,additive,additive,E200,[],[],TRUE,8,85,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (8 rows); kept in DB KB.
+e234_nisin,Nisin,additive,additive,E234,[],[],TRUE,8,86,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (8 rows); kept in DB KB.
+e304_ascorbyl_palmitate,Ascorbyl Palmitate,additive,additive,E304,[],[],TRUE,8,87,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (8 rows); kept in DB KB.
+e414_gum_arabic,Gum Arabic,additive,additive,E414,[],[],TRUE,8,88,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (8 rows); kept in DB KB.
+ghee,Ghee,ingredient,allergen_source,,"[""MILK""]","[""Clarified Butter"", ""Desi Ghee""]",TRUE,8,89,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 8 reviewed rows (>=3 floor)."
+malt_extract,Malt Extract,ingredient,allergen_source,,"[""WHEAT""]","[""Barley Malt Extract""]",TRUE,8,90,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 8 reviewed rows (>=3 floor)."
+cheese,Cheese,ingredient,allergen_source,,"[""MILK""]",[],TRUE,7,91,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 7 reviewed rows (>=3 floor)."
+e150c_ammonia_caramel,Ammonia Caramel,additive,additive,E150c,[],[],TRUE,7,92,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (7 rows); kept in DB KB.
+e160b_annatto,Annatto,additive,additive,E160b,[],[],TRUE,7,93,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 7 reviewed rows (>=3 floor)."
+e171_titanium_dioxide,Titanium Dioxide,additive,additive,E171,[],[],TRUE,7,94,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=3, 7 reviewed rows (>=3 floor)."
+e301_sodium_ascorbate,Sodium Ascorbate,additive,additive,E301,[],[],TRUE,7,95,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (7 rows); kept in DB KB.
+e334_tartaric_acid,Tartaric Acid,additive,additive,E334,[],[],TRUE,7,96,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (7 rows); kept in DB KB.
+e951_aspartame,Aspartame,additive,additive,E951,[],[],TRUE,7,97,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 7 reviewed rows (>=3 floor)."
+hazelnut,Hazelnut,ingredient,allergen_source,,"[""TREE_NUT""]","[""Cobnut""]",TRUE,7,98,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to TREE_NUT, 7 reviewed rows (>=3 floor)."
+sesame_oil,Sesame Oil,ingredient,allergen_source,,"[""SESAME""]","[""Gingelly Oil"", ""Til Oil""]",TRUE,7,99,TRUE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to SESAME, 7 reviewed rows (>=3 floor)."
+vanillin,Vanillin,ingredient,neutral,,[],[],TRUE,7,100,TRUE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (7 rows); kept in DB KB.
+condensed_milk,Condensed Milk,ingredient,allergen_source,,"[""MILK""]",[],TRUE,6,101,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 6 reviewed rows (>=3 floor)."
+e282_calcium_propionate,Calcium Propionate,additive,additive,E282,[],[],TRUE,6,102,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (6 rows); kept in DB KB.
+e332_potassium_citrate,Potassium Citrate,additive,additive,E332,[],[],TRUE,6,103,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (6 rows); kept in DB KB.
+e412_guar_gum,Guar Gum,additive,additive,E412,[],[],TRUE,6,104,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (6 rows); kept in DB KB.
+e451_triphosphates,Triphosphates,additive,additive,E451,[],[],TRUE,6,105,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (6 rows); kept in DB KB.
+e466_carboxymethyl_cellulose,Carboxymethyl Cellulose,additive,additive,E466,[],[],TRUE,6,106,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (6 rows); kept in DB KB.
+e491_sorbitan_monostearate,Sorbitan Monostearate,additive,additive,E491,[],[],TRUE,6,107,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (6 rows); kept in DB KB.
+e903_carnauba_wax,Carnauba Wax,additive,additive,E903,[],[],TRUE,6,108,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (6 rows); kept in DB KB.
+lactose,Lactose,ingredient,allergen_source,,"[""MILK""]","[""Milk Sugar""]",TRUE,6,109,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 6 reviewed rows (>=3 floor)."
+potato_starch,Potato Starch,ingredient,neutral,,[],[],TRUE,6,110,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (6 rows); kept in DB KB.
+butter_oil,Butter Oil,ingredient,allergen_source,,"[""MILK""]",[],TRUE,5,111,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 5 reviewed rows (>=3 floor)."
+cardamom,Cardamom,ingredient,neutral,,[],[],TRUE,5,112,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (5 rows); kept in DB KB.
+e110_sunset_yellow,Sunset Yellow FCF,additive,additive,E110,[],[],TRUE,5,113,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 5 reviewed rows (>=3 floor)."
+e1520_propylene_glycol,Propylene Glycol,additive,additive,E1520,[],[],TRUE,5,114,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (5 rows); kept in DB KB.
+e222_sodium_hydrogen_sulfite,Sodium Hydrogen Sulfite,additive,additive,E222,"[""SULFITE""]",[],TRUE,5,115,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to SULFITE, 5 reviewed rows (>=3 floor)."
+e407_carrageenan,Carrageenan,additive,additive,E407,[],[],TRUE,5,116,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 5 reviewed rows (>=3 floor)."
+e452_polyphosphates,Polyphosphates,additive,additive,E452,[],[],TRUE,5,117,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (5 rows); kept in DB KB.
+e461_methyl_cellulose,Methyl Cellulose,additive,additive,E461,[],[],TRUE,5,118,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (5 rows); kept in DB KB.
+e904_shellac,Shellac,additive,additive,E904,[],[],TRUE,5,119,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (5 rows); kept in DB KB.
+walnut,Walnut,ingredient,allergen_source,,"[""TREE_NUT""]","[""English Walnut""]",TRUE,5,120,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to TREE_NUT, 5 reviewed rows (>=3 floor)."
+wheat_starch,Wheat Starch,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,5,121,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 5 reviewed rows (>=3 floor)."
+e160a_beta_carotene,Beta-carotene,additive,additive,E160a,[],[],TRUE,4,122,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (4 rows); kept in DB KB.
+e310_propyl_gallate,Propyl Gallate,additive,additive,E310,[],[],TRUE,4,123,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 4 reviewed rows (>=3 floor)."
+e401_sodium_alginate,Sodium Alginate,additive,additive,E401,[],[],TRUE,4,124,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (4 rows); kept in DB KB.
+e475_polyglycerol_esters,Polyglycerol Esters of Fatty Acids,additive,additive,E475,[],[],TRUE,4,125,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (4 rows); kept in DB KB.
+e501_potassium_carbonates,Potassium Carbonates,additive,additive,E501,[],[],TRUE,4,126,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (4 rows); kept in DB KB.
+e950_acesulfame_k,Acesulfame K,additive,additive,E950,[],[],TRUE,4,127,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (4 rows); kept in DB KB.
+milk_powder,Milk Powder,ingredient,allergen_source,,"[""MILK""]","[""Dehydrated Milk"", ""Dry Milk Solids""]",TRUE,4,128,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 4 reviewed rows (>=3 floor)."
+semolina,Semolina,ingredient,allergen_source,,"[""WHEAT""]","[""Rawa"", ""Suji""]",TRUE,4,129,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 4 reviewed rows (>=3 floor)."
+soy_protein_concentrate,Soy Protein Concentrate,ingredient,allergen_source,,"[""SOY""]",[],TRUE,4,130,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to SOY, 4 reviewed rows (>=3 floor)."
+soy_sauce,Soy Sauce,ingredient,allergen_source,,"[""SOY""]","[""Shoyu""]",TRUE,4,131,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to SOY, 4 reviewed rows (>=3 floor)."
+wheat_germ,Wheat Germ,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,4,132,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 4 reviewed rows (>=3 floor)."
+whole_milk_powder,Whole Milk Powder,ingredient,allergen_source,,"[""MILK""]",[],TRUE,4,133,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 4 reviewed rows (>=3 floor)."
+all_purpose_flour,All-Purpose Flour,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,3,134,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 3 reviewed rows (>=3 floor)."
+e123_amaranth,Amaranth,additive,additive,E123,[],[],TRUE,3,135,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 3 reviewed rows (>=3 floor)."
+e129_allura_red,Allura Red AC,additive,additive,E129,[],[],TRUE,3,136,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 3 reviewed rows (>=3 floor)."
+e133_brilliant_blue,Brilliant Blue FCF,additive,additive,E133,[],[],TRUE,3,137,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (3 rows); kept in DB KB.
+e163_anthocyanins,Anthocyanins,additive,additive,E163,[],[],TRUE,3,138,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (3 rows); kept in DB KB.
+e251_sodium_nitrate,Sodium Nitrate,additive,additive,E251,[],[],TRUE,3,139,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 3 reviewed rows (>=3 floor)."
+e319_tbhq,TBHQ,additive,additive,E319,[],[],TRUE,3,140,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 2 (Elevated-Concern Additive): DB concern_level=2, 3 reviewed rows (>=3 floor)."
+e338_phosphoric_acid,Phosphoric Acid,additive,additive,E338,[],[],TRUE,3,141,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (3 rows); kept in DB KB.
+e421_mannitol,Mannitol,additive,additive,E421,[],[],TRUE,3,142,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (3 rows); kept in DB KB.
+e481_sodium_stearoyl_lactylate,Sodium Stearoyl Lactylate,additive,additive,E481,"[""MILK""]",[],TRUE,3,143,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 3 reviewed rows (>=3 floor)."
+e635_disodium_5_ribonucleotides,Disodium 5-ribonucleotides,additive,additive,E635,[],[],TRUE,3,144,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (3 rows); kept in DB KB.
+e960_steviol_glycosides,Steviol Glycosides,additive,additive,E960,[],[],TRUE,3,145,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (3 rows); kept in DB KB.
+e967_xylitol,Xylitol,additive,additive,E967,[],[],TRUE,3,146,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (3 rows); kept in DB KB.
+egg_powder,Egg Powder,ingredient,allergen_source,,"[""EGG""]","[""Dehydrated Whole Egg""]",TRUE,3,147,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to EGG, 3 reviewed rows (>=3 floor)."
+egg_yolk,Egg Yolk,ingredient,allergen_source,,"[""EGG""]",[],TRUE,3,148,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to EGG, 3 reviewed rows (>=3 floor)."
+high_fructose_corn_syrup,High Fructose Corn Syrup,ingredient,neutral,,[],[],TRUE,3,149,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: neutral ingredient below >=20 frequency cutoff (3 rows); kept in DB KB.
+malt,Malt,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,3,150,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 3 reviewed rows (>=3 floor)."
+parmesan_cheese,Parmesan Cheese,ingredient,allergen_source,,"[""MILK""]",[],TRUE,3,151,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 3 reviewed rows (>=3 floor)."
+peanut_butter,Peanut Butter,ingredient,allergen_source,,"[""PEANUT""]","[""Groundnut Butter""]",TRUE,3,152,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to PEANUT, 3 reviewed rows (>=3 floor)."
+peanut_oil,Peanut Oil,ingredient,allergen_source,,"[""PEANUT""]","[""Arachis Oil"", ""Groundnut Oil""]",TRUE,3,153,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to PEANUT, 3 reviewed rows (>=3 floor)."
+rye,Rye,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,3,154,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to WHEAT, 3 reviewed rows (>=3 floor)."
+salmon,Salmon,ingredient,allergen_source,,"[""FISH""]",[],TRUE,3,155,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to FISH, 3 reviewed rows (>=3 floor)."
+shrimp,Shrimp,ingredient,allergen_source,,"[""SHELLFISH""]","[""Freshwater Shrimp""]",TRUE,3,156,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to SHELLFISH, 3 reviewed rows (>=3 floor)."
+sour_cream,Sour Cream,ingredient,allergen_source,,"[""MILK""]",[],TRUE,3,157,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 3 reviewed rows (>=3 floor)."
+squid,Squid,ingredient,allergen_source,,"[""SHELLFISH""]",[],TRUE,3,158,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to SHELLFISH, 3 reviewed rows (>=3 floor)."
+textured_vegetable_protein,Textured Vegetable Protein,ingredient,allergen_source,,"[""SOY""]","[""Soya Chunks"", ""TVP""]",TRUE,3,159,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to SOY, 3 reviewed rows (>=3 floor)."
+whey_protein_isolate,Whey Protein Isolate,ingredient,allergen_source,,"[""MILK""]","[""WPI90""]",TRUE,3,160,FALSE,approved_by_deemantha,include,TRUE,Deemantha,2026-12-15,"Tier 1 (Safety-Critical Allergen): mapped to MILK, 3 reviewed rows (>=3 floor)."
+e122_carmoisine,Carmoisine,additive,additive,E122,[],[],TRUE,2,161,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: concern_level=2 additive with only 2 reviewed row(s) (<3 learnability floor); kept in DB KB.
+e281_sodium_propionate,Sodium Propionate,additive,additive,E281,[],[],TRUE,2,162,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (2 rows); kept in DB KB.
+mozzarella_cheese,Mozzarella Cheese,ingredient,allergen_source,,"[""MILK""]",[],TRUE,2,163,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: allergen with only 2 reviewed row(s) (<3 learnability floor); kept in DB KB and semantic fallback.
+soy_flour,Soy Flour,ingredient,allergen_source,,"[""SOY""]","[""Soya Flour""]",TRUE,2,164,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: allergen with only 2 reviewed row(s) (<3 learnability floor); kept in DB KB and semantic fallback.
+almond_flour,Almond Flour,ingredient,allergen_source,,"[""TREE_NUT""]","[""Almond Meal""]",TRUE,1,165,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: allergen with only 1 reviewed row(s) (<3 learnability floor); kept in DB KB and semantic fallback.
+e100_curcumin,Curcumin,additive,additive,E100,[],[],TRUE,1,166,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (1 rows); kept in DB KB.
+e124_ponceau_4r,Ponceau 4R,additive,additive,E124,[],[],TRUE,1,167,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: concern_level=2 additive with only 1 reviewed row(s) (<3 learnability floor); kept in DB KB.
+e132_indigotine,Indigotine,additive,additive,E132,[],[],TRUE,1,168,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (1 rows); kept in DB KB.
+e151_brilliant_black,Brilliant Black BN,additive,additive,E151,[],[],TRUE,1,169,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: concern_level=2 additive with only 1 reviewed row(s) (<3 learnability floor); kept in DB KB.
+e224_potassium_metabisulfite,Potassium Metabisulfite,additive,additive,E224,"[""SULFITE""]",[],TRUE,1,170,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: allergen with only 1 reviewed row(s) (<3 learnability floor); kept in DB KB and semantic fallback.
+e262_sodium_acetate,Sodium Acetate,additive,additive,E262,[],[],TRUE,1,171,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (1 rows); kept in DB KB.
+e410_locust_bean_gum,Locust Bean Gum,additive,additive,E410,[],[],TRUE,1,172,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (1 rows); kept in DB KB.
+e417_tara_gum,Tara Gum,additive,additive,E417,[],[],TRUE,1,173,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (1 rows); kept in DB KB.
+e460_cellulose,Cellulose,additive,additive,E460,[],[],TRUE,1,174,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (1 rows); kept in DB KB.
+e504_magnesium_carbonates,Magnesium Carbonates,additive,additive,E504,[],[],TRUE,1,175,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (1 rows); kept in DB KB.
+e509_calcium_chloride,Calcium Chloride,additive,additive,E509,[],[],TRUE,1,176,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: standard additive (concern_level=1) below >=10 frequency cutoff (1 rows); kept in DB KB.
+mackerel,Mackerel,ingredient,allergen_source,,"[""FISH""]",[],TRUE,1,177,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: allergen with only 1 reviewed row(s) (<3 learnability floor); kept in DB KB and semantic fallback.
+sesame_seed,Sesame Seed,ingredient,allergen_source,,"[""SESAME""]","[""Gingelly Seed"", ""Til""]",TRUE,1,178,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: allergen with only 1 reviewed row(s) (<3 learnability floor); kept in DB KB and semantic fallback.
+sodium_caseinate,Sodium Caseinate,ingredient,allergen_source,,"[""MILK""]","[""Caseinate Sodium"", ""Sodium Casein""]",TRUE,1,179,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred to v2: allergen with only 1 reviewed row(s) (<3 learnability floor); kept in DB KB and semantic fallback.
+PROPOSED::acesulfame_potassium,acesulfame potassium,additive,additive,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e406_agar,Agar,additive,additive,E406,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::agave_syrup,agave syrup,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e400_alginic_acid,Alginic Acid,additive,additive,E400,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+almond_paste,Almond Paste,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::almond_protein,almond protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+anchovy,Anchovy,ingredient,allergen_source,,"[""FISH""]","[""Engraulidae""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+anchovy_paste,Anchovy Paste,ingredient,allergen_source,,"[""FISH""]","[""Anchovy Puree""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::apple_juice_concentrate,apple juice concentrate,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::avocado_oil,avocado oil,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::banana_puree,banana puree,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::barley_flour,barley flour,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::basil,basil,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e901_beeswax,Beeswax,additive,additive,E901,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+beet_sugar,Beet Sugar,ingredient,neutral,,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::beetroot_powder,beetroot powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e162_beetroot_red,Beetroot Red,additive,additive,E162,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e210_benzoic_acid,Benzoic Acid,additive,additive,E210,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e160e_beta_apo_8_carotenal,Beta-apo-8-carotenal,additive,additive,E160e,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+black_sesame_seed,Black Sesame Seed,ingredient,allergen_source,,"[""SESAME""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+black_walnut,Black Walnut,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+blue_crab,Blue Crab,ingredient,allergen_source,,"[""SHELLFISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+bovine_colostrum,Bovine Colostrum,ingredient,allergen_source,,"[""MILK""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+brazil_nut,Brazil Nut,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+bread_flour,Bread Flour,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::buckwheat_flour,buckwheat flour,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+bulgur,Bulgur,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::buttermilk_powder,buttermilk powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e302_calcium_ascorbate,Calcium Ascorbate,additive,additive,E302,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e213_calcium_benzoate,Calcium Benzoate,additive,additive,E213,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+calcium_caseinate,Calcium Caseinate,ingredient,allergen_source,,"[""MILK""]","[""Caseinate Calcium""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e227_calcium_hydrogen_sulfite,Calcium Hydrogen Sulfite,additive,additive,E227,"[""SULFITE""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::calcium_lactate,calcium lactate,additive,additive,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e203_calcium_sorbate,Calcium Sorbate,additive,additive,E203,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e482_calcium_stearoyl_lactylate,Calcium Stearoyl Lactylate,additive,additive,E482,"[""MILK""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e516_calcium_sulfate,Calcium Sulfate,additive,additive,E516,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e226_calcium_sulfite,Calcium Sulfite,additive,additive,E226,"[""SULFITE""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e120_carmine,Carmine,additive,additive,E120,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::carrot_powder,carrot powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+casein,Casein,ingredient,allergen_source,,"[""MILK""]","[""Acid Casein"", ""Milk Phosphoprotein""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+cashew_butter,Cashew Butter,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e150b_caustic_sulfite_caramel,Caustic Sulfite Caramel,additive,additive,E150b,"[""SULFITE""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+chestnut,Chestnut,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::chickpea_flour,chickpea flour,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::chickpea_protein,chickpea protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::chili_powder,chili powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e140_chlorophyll,Chlorophyll,additive,additive,E140,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+citric_acid_anhydrous,Citric Acid Anhydrous,ingredient,neutral,,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+clam,Clam,ingredient,allergen_source,,"[""SHELLFISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::clove,clove,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::coconut_flour,coconut flour,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+coconut_milk,Coconut Milk,ingredient,neutral,,[],"[""Pol Kiri""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::coconut_sugar,coconut sugar,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+cod,Cod,ingredient,allergen_source,,"[""FISH""]","[""Atlantic Cod""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e141_copper_chlorophyll,Copper Chlorophyll,additive,additive,E141,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::coriander,coriander,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::corn_flour,corn flour,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::corn_oil,corn oil,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::corn_syrup,corn syrup,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::cottonseed_oil,cottonseed oil,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+couscous,Couscous,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+crab,Crab,ingredient,allergen_source,,"[""SHELLFISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+crayfish,Crayfish,ingredient,allergen_source,,"[""SHELLFISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::cream_powder,cream powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::cumin,cumin,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+curd,Curd,ingredient,allergen_source,,"[""MILK""]","[""Buffalo Curd"", ""Dahi""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e952_cyclamate,Cyclamate,additive,additive,E952,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::date_syrup,date syrup,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+demineralized_whey,Demineralized Whey,ingredient,allergen_source,,"[""MILK""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::desiccated_coconut,desiccated coconut,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+dried_egg_white,Dried Egg White,ingredient,allergen_source,,"[""EGG""]","[""Egg White Solids""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+dried_egg_yolk,Dried Egg Yolk,ingredient,allergen_source,,"[""EGG""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+durum_wheat,Durum Wheat,ingredient,allergen_source,,"[""WHEAT""]","[""Durum Semolina""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+edamame,Edamame,ingredient,allergen_source,,"[""SOY""]","[""Green Soybeans""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+egg_white,Egg White,ingredient,allergen_source,,"[""EGG""]","[""Albumen"", ""Liquid Egg White""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::egg_white_powder,egg white powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::egg_yolk_powder,egg yolk powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+einkorn,Einkorn,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+emmer,Emmer,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e968_erythritol,Erythritol,additive,additive,E968,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e127_erythrosine,Erythrosine,additive,additive,E127,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+evaporated_milk,Evaporated Milk,ingredient,allergen_source,,"[""MILK""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+farina,Farina,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::fava_bean_protein,fava bean protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+filbert,Filbert,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+fish_gelatin,Fish Gelatin,ingredient,allergen_source,,"[""FISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+fish_oil,Fish Oil,ingredient,allergen_source,,"[""FISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+fish_sauce,Fish Sauce,ingredient,allergen_source,,"[""FISH""]","[""Nam Pla""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::fructose,fructose,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::garlic_powder,garlic powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::garlic_puree,garlic puree,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e418_gellan_gum,Gellan Gum,additive,additive,E418,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+gianduja,Gianduja,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e620_glutamic_acid,Glutamic Acid,additive,additive,E620,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+haddock,Haddock,ingredient,allergen_source,,"[""FISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+halva,Halva,ingredient,allergen_source,,"[""SESAME""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::hemp_protein,hemp protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::honey,honey,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+hydrolyzed_peanut_protein,Hydrolyzed Peanut Protein,ingredient,allergen_source,,"[""PEANUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+hydrolyzed_soy_protein,Hydrolyzed Soy Protein,ingredient,allergen_source,,"[""SOY""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::icing_sugar,icing sugar,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::invert_sugar_syrup,invert sugar syrup,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e172_iron_oxides,Iron Oxides,additive,additive,E172,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+isinglass,Isinglass,ingredient,allergen_source,,"[""FISH""]","[""Fish Swim Bladder Collagen""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e953_isomalt,Isomalt,additive,additive,E953,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+kamut,Kamut,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e416_karaya_gum,Karaya Gum,additive,additive,E416,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+krill,Krill,ingredient,allergen_source,,"[""SHELLFISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+lactalbumin,Lactalbumin,ingredient,allergen_source,,"[""MILK""]","[""Alpha-lactalbumin""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+lactoglobulin,Lactoglobulin,ingredient,allergen_source,,"[""MILK""]","[""Beta-lactoglobulin""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::lemon_juice_concentrate,lemon juice concentrate,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::lentil_flour,lentil flour,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::liquid_egg,liquid egg,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+livetin,Livetin,ingredient,allergen_source,,"[""EGG""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+lobster,Lobster,ingredient,allergen_source,,"[""SHELLFISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e161b_lutein,Lutein,additive,additive,E161b,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e160d_lycopene,Lycopene,additive,additive,E160d,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e1105_lysozyme,Lysozyme,additive,additive,E1105,"[""EGG""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+macadamia,Macadamia Nut,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::malic_acid,malic acid,additive,additive,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::maltose,maltose,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::mango_puree,mango puree,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::maple_syrup,maple syrup,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+marzipan,Marzipan,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+meringue_powder,Meringue Powder,ingredient,allergen_source,,"[""EGG""]","[""Royal Icing Mix""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+micellar_casein,Micellar Casein,ingredient,allergen_source,,"[""MILK""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::milk_protein_concentrate,milk protein concentrate,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::milk_solids,milk solids,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+miso,Miso,ingredient,allergen_source,,"[""SOY""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::modified_corn_starch,modified corn starch,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::molasses,molasses,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+mussel,Mussel,ingredient,allergen_source,,"[""SHELLFISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e235_natamycin,Natamycin,additive,additive,E235,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+natto,Natto,ingredient,allergen_source,,"[""SOY""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::nutmeg,nutmeg,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::oat_flour,oat flour,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::oat_protein,oat protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+octopus,Octopus,ingredient,allergen_source,,"[""SHELLFISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::olive_oil,olive oil,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::onion_flakes,onion flakes,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::onion_powder,onion powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::orange_juice_concentrate,orange juice concentrate,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::oregano,oregano,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+ovalbumin,Ovalbumin,ingredient,allergen_source,,"[""EGG""]","[""Egg Albumin""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+ovomucin,Ovomucin,ingredient,allergen_source,,"[""EGG""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+ovomucoid,Ovomucoid,ingredient,allergen_source,,"[""EGG""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+ovotransferrin,Ovotransferrin,ingredient,allergen_source,,"[""EGG""]","[""Conalbumin""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+oyster,Oyster,ingredient,allergen_source,,"[""SHELLFISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::palm_kernel_oil,palm kernel oil,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+paneer,Paneer,ingredient,allergen_source,,"[""MILK""]","[""Indian Cottage Cheese""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::paprika,paprika,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e131_patent_blue_v,Patent Blue V,additive,additive,E131,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::pea_flour,pea flour,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::pea_protein,pea protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+peanut_flour,Peanut Flour,ingredient,allergen_source,,"[""PEANUT""]","[""Defatted Peanut Flour""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+peanut_meal,Peanut Meal,ingredient,allergen_source,,"[""PEANUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+pecan,Pecan,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+pine_nut,Pine Nut,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::pineapple_juice_concentrate,pineapple juice concentrate,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+pistachio,Pistachio,ingredient,allergen_source,,"[""TREE_NUT""]","[""Pistacia""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+pollock,Pollock,ingredient,allergen_source,,"[""FISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e261_potassium_acetate,Potassium Acetate,additive,additive,E261,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e212_potassium_benzoate,Potassium Benzoate,additive,additive,E212,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::potassium_carbonate,potassium carbonate,additive,additive,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+potassium_caseinate,Potassium Caseinate,ingredient,allergen_source,,"[""MILK""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e228_potassium_hydrogen_sulfite,Potassium Hydrogen Sulfite,additive,additive,E228,"[""SULFITE""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+potassium_metabisulfite_compound,Potassium Metabisulfite Compound,ingredient,allergen_source,,"[""SULFITE""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e252_potassium_nitrate,Potassium Nitrate,additive,additive,E252,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e249_potassium_nitrite,Potassium Nitrite,additive,additive,E249,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e283_potassium_propionate,Potassium Propionate,additive,additive,E283,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::potato_flakes,potato flakes,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::potato_protein,potato protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+praline,Praline,ingredient,allergen_source,,"[""TREE_NUT""]","[""Nut Praline""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+prawn,Prawn,ingredient,allergen_source,,"[""SHELLFISH""]","[""Jumbo Prawn""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e280_propionic_acid,Propionic Acid,additive,additive,E280,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::pumpkin_puree,pumpkin puree,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::pumpkin_seed_protein,pumpkin seed protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e104_quinoline_yellow,Quinoline Yellow,additive,additive,E104,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::rapeseed_oil,rapeseed oil,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::raspberry_puree,raspberry puree,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::rice_bran,rice bran,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::rice_bran_oil,rice bran oil,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::rice_protein,rice protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::rice_starch,rice starch,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::rice_syrup,rice syrup,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+roasted_peanut,Roasted Peanut,ingredient,allergen_source,,"[""PEANUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::rolled_oats,rolled oats,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::rosemary,rosemary,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::rye_flour,rye flour,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e954_saccharin,Saccharin,additive,additive,E954,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::safflower_oil,safflower oil,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+sardine,Sardine,ingredient,allergen_source,,"[""FISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+scallop,Scallop,ingredient,allergen_source,,"[""SHELLFISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::sea_salt,sea salt,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+seitan,Seitan,ingredient,allergen_source,,"[""WHEAT""]","[""Wheat Meat""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+sesame_flour,Sesame Flour,ingredient,allergen_source,,"[""SESAME""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::sesame_protein,sesame protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::shortening,shortening,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+shrimp_paste,Shrimp Paste,ingredient,allergen_source,,"[""SHELLFISH""]","[""Belacan"", ""Terasi""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::skimmed_milk_powder,skimmed milk powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e541_sodium_aluminium_phosphate,Sodium Aluminium Phosphate,additive,additive,E541,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::sodium_bicarbonate,sodium bicarbonate,additive,additive,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::sodium_carbonate,sodium carbonate,additive,additive,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e524_sodium_hydroxide,Sodium Hydroxide,additive,additive,E524,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::sodium_lactate,sodium lactate,additive,additive,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+sodium_metabisulfite_compound,Sodium Metabisulfite Compound,ingredient,allergen_source,,"[""SULFITE""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e221_sodium_sulfite,Sodium Sulfite,additive,additive,E221,"[""SULFITE""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+soy_milk,Soy Milk,ingredient,allergen_source,,"[""SOY""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::soybean_oil,soybean oil,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+spelt,Spelt,ingredient,allergen_source,,"[""WHEAT""]","[""Dinkel Wheat""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::spinach_powder,spinach powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::strawberry_puree,strawberry puree,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::sugar,sugar,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+e220_sulfur_dioxide,Sulfur Dioxide,additive,additive,E220,"[""SULFITE""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+sulfur_dioxide_solution,Sulfur Dioxide Solution,ingredient,allergen_source,,"[""SULFITE""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::sunflower_protein,sunflower protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+surimi,Surimi,ingredient,allergen_source,,"[""FISH""]","[""Imitation Crabmeat""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+sweet_almond_oil,Sweet Almond Oil,ingredient,allergen_source,,"[""TREE_NUT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+sweet_whey,Sweet Whey,ingredient,allergen_source,,"[""MILK""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+tahini,Tahini,ingredient,allergen_source,,"[""SESAME""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e553b_talc,Talc,additive,additive,E553b,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+tamari,Tamari,ingredient,allergen_source,,"[""SOY""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e102_tartrazine,Tartrazine,additive,additive,E102,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+tempeh,Tempeh,ingredient,allergen_source,,"[""SOY""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::textured_soy_protein,textured soy protein,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::thyme,thyme,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+tiger_prawn,Tiger Prawn,ingredient,allergen_source,,"[""SHELLFISH""]","[""Black Tiger Shrimp""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+tilapia,Tilapia,ingredient,allergen_source,,"[""FISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::tocopherol,tocopherol,additive,additive,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+tofu,Tofu,ingredient,allergen_source,,"[""SOY""]","[""Bean Curd""]",TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::tomato_powder,tomato powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::treacle,treacle,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+triticale,Triticale,ingredient,allergen_source,,"[""WHEAT""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+trout,Trout,ingredient,allergen_source,,"[""FISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+tuna,Tuna,ingredient,allergen_source,,"[""FISH""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+e153_vegetable_carbon,Vegetable Carbon,additive,additive,E153,[],[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::vegetable_fat,vegetable fat,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+vitellin,Vitellin,ingredient,allergen_source,,"[""EGG""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::wheat_gluten,wheat gluten,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::whey_powder,whey powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+PROPOSED::white_pepper,white pepper,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+white_sesame_seed,White Sesame Seed,ingredient,allergen_source,,"[""SESAME""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::whole_wheat_flour,whole wheat flour,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
+yogurt,Yogurt,ingredient,allergen_source,,"[""MILK""]",[],TRUE,0,,FALSE,approved_by_deemantha,exclude,FALSE,Deemantha,2026-12-15,Deferred from v1 model: 0 reviewed training examples; retained in backend DB KB.
+PROPOSED::yogurt_powder,yogurt powder,ingredient,,,[],[],FALSE,0,,FALSE,proposal_not_active,,,,,
