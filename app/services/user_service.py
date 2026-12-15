@@ -1,13 +1,23 @@
 """Authentication, user registration, and rotating refresh-token session service."""
 from __future__ import annotations
 
+import hashlib
+import logging
+import secrets
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
+import httpx
 from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session, selectinload
 
-from app.core.exceptions import ConflictError, UnauthorizedError
+from app.core.config import settings
+from app.core.exceptions import (
+    BadRequestError,
+    ConflictError,
+    ServiceUnavailableError,
+    UnauthorizedError,
+)
 from app.core.security import (
     create_access_token,
     generate_refresh_token,
@@ -17,15 +27,37 @@ from app.core.security import (
     verify_password,
 )
 from app.models.profile import Profile
-from app.models.user import RefreshToken, Role, User, UserRole
+from app.models.user import PasswordResetToken, RefreshToken, Role, User, UserRole
 from app.schemas.auth import (
     AuthResponse,
+    ForgotPasswordRequest,
+    GoogleAuthRequest,
     LoginRequest,
+    MessageResponse,
     RefreshTokenRequest,
     RegisterRequest,
+    ResetPasswordRequest,
     TokenPairResponse,
     UserResponse,
 )
+from app.services import email_service
+
+logger = logging.getLogger("foodlence.auth")
+
+_reset_table_initialized = False
+
+
+def _ensure_password_reset_table(db: Session) -> None:
+    """Create app.password_reset_tokens on first use if not yet migrated."""
+    global _reset_table_initialized
+    if _reset_table_initialized:
+        return
+    PasswordResetToken.__table__.create(bind=db.get_bind(), checkfirst=True)
+    _reset_table_initialized = True
+
+
+def _hash_reset_otp(user_id: uuid.UUID, otp: str) -> str:
+    return hashlib.sha256(f"{user_id}:{otp}".encode("utf-8")).hexdigest()
 
 
 def serialize_user(user: User) -> UserResponse:
@@ -212,3 +244,235 @@ def revoke_refresh_token(db: Session, refresh_token: str, user_id: uuid.UUID) ->
     if stored is not None and stored.revoked_at is None:
         stored.revoked_at = datetime.now(timezone.utc)
         db.commit()
+
+
+def request_password_reset(db: Session, payload: ForgotPasswordRequest) -> MessageResponse:
+    """Generate a 6-digit OTP, persist its hash, and send it via Resend."""
+    _ensure_password_reset_table(db)
+
+    user = db.execute(
+        select(User).where(func.lower(User.email) == payload.email.lower())
+    ).scalar_one_or_none()
+
+    generic_msg = (
+        "If an account with that email exists, a 6-digit verification code has been sent."
+    )
+
+    if user is None or not user.is_active:
+        return MessageResponse(message=generic_msg)
+
+    now = datetime.now(timezone.utc)
+    # Invalidate any previously issued unused codes for this user
+    db.execute(
+        update(PasswordResetToken)
+        .where(
+            PasswordResetToken.user_id == user.user_id,
+            PasswordResetToken.used_at.is_(None),
+        )
+        .values(used_at=now)
+    )
+
+    otp = f"{secrets.randbelow(1_000_000):06d}"
+    expire_minutes = max(1, settings.PASSWORD_RESET_OTP_EXPIRE_MINUTES)
+    db.add(
+        PasswordResetToken(
+            user_id=user.user_id,
+            code_hash=_hash_reset_otp(user.user_id, otp),
+            expires_at=now + timedelta(minutes=expire_minutes),
+        )
+    )
+    db.flush()
+
+    # Dispatch email before committing so failed delivery rolls back cleanly
+    email_service.send_password_reset_otp(
+        to_email=user.email,
+        display_name=user.display_name,
+        otp=otp,
+        expire_minutes=expire_minutes,
+    )
+    db.commit()
+    return MessageResponse(message=generic_msg)
+
+
+def reset_password(db: Session, payload: ResetPasswordRequest) -> MessageResponse:
+    """Verify the 6-digit OTP, update the user's password, and revoke active sessions."""
+    _ensure_password_reset_table(db)
+
+    user = db.execute(
+        select(User).where(func.lower(User.email) == payload.email.lower())
+    ).scalar_one_or_none()
+
+    if user is None or not user.is_active:
+        raise BadRequestError(
+            message="Invalid or expired verification code.",
+            code="INVALID_RESET_CODE",
+        )
+
+    now = datetime.now(timezone.utc)
+    expected_hash = _hash_reset_otp(user.user_id, payload.otp)
+
+    token = db.execute(
+        select(PasswordResetToken)
+        .where(
+            PasswordResetToken.user_id == user.user_id,
+            PasswordResetToken.code_hash == expected_hash,
+            PasswordResetToken.used_at.is_(None),
+        )
+        .order_by(PasswordResetToken.created_at.desc())
+        .limit(1)
+    ).scalar_one_or_none()
+
+    if token is None or token.expires_at <= now:
+        raise BadRequestError(
+            message="Invalid or expired verification code.",
+            code="INVALID_RESET_CODE",
+        )
+
+    user.password_hash = hash_password(payload.new_password)
+    user.updated_at = now
+    token.used_at = now
+
+    # Revoke all existing refresh tokens so compromised sessions cannot continue
+    db.execute(
+        update(RefreshToken)
+        .where(RefreshToken.user_id == user.user_id, RefreshToken.revoked_at.is_(None))
+        .values(revoked_at=now)
+    )
+    db.commit()
+
+    return MessageResponse(
+        message="Password reset successfully. Please sign in with your new password."
+    )
+
+
+def _verify_google_credentials(
+    *,
+    id_token: str | None,
+    access_token: str | None,
+) -> tuple[str, str]:
+    """Verify Google OAuth id_token or access_token with Google and return (email, name)."""
+    allowed_client_ids = set(settings.google_client_ids)
+
+    try:
+        if id_token and id_token.strip():
+            resp = httpx.get(
+                "https://oauth2.googleapis.com/tokeninfo",
+                params={"id_token": id_token.strip()},
+                timeout=15.0,
+            )
+            if resp.status_code != 200:
+                logger.warning("Google id_token verification failed: status=%s", resp.status_code)
+                raise UnauthorizedError(
+                    message="Google sign-in token is invalid or expired.",
+                    code="INVALID_GOOGLE_TOKEN",
+                )
+            data = resp.json()
+            aud = str(data.get("aud") or "").strip()
+            azp = str(data.get("azp") or "").strip()
+            if allowed_client_ids and aud not in allowed_client_ids and azp not in allowed_client_ids:
+                logger.warning(
+                    "Google id_token audience mismatch: aud=%s azp=%s",
+                    aud,
+                    azp,
+                )
+                raise UnauthorizedError(
+                    message="Google sign-in token does not match this application.",
+                    code="GOOGLE_CLIENT_MISMATCH",
+                )
+            email = str(data.get("email") or "").strip().lower()
+            email_verified = str(data.get("email_verified") or "").lower() == "true"
+            name = str(data.get("name") or "").strip()
+        else:
+            assert access_token is not None
+            resp = httpx.get(
+                "https://www.googleapis.com/oauth2/v3/userinfo",
+                headers={"Authorization": f"Bearer {access_token.strip()}"},
+                timeout=15.0,
+            )
+            if resp.status_code != 200:
+                logger.warning("Google userinfo lookup failed: status=%s", resp.status_code)
+                raise UnauthorizedError(
+                    message="Google sign-in token is invalid or expired.",
+                    code="INVALID_GOOGLE_TOKEN",
+                )
+            data = resp.json()
+            email = str(data.get("email") or "").strip().lower()
+            email_verified = bool(data.get("email_verified", True))
+            name = str(data.get("name") or "").strip()
+    except UnauthorizedError:
+        raise
+    except Exception as exc:
+        logger.exception("Failed to contact Google OAuth verification endpoint: %s", exc)
+        raise ServiceUnavailableError(
+            message="Could not verify Google account right now. Please try again.",
+            code="GOOGLE_AUTH_UNAVAILABLE",
+        ) from exc
+
+    if not email or not email_verified:
+        raise UnauthorizedError(
+            message="Your Google account must have a verified email address.",
+            code="GOOGLE_EMAIL_UNVERIFIED",
+        )
+
+    display_name = name or email.split("@")[0]
+    return email, display_name[:150]
+
+
+def authenticate_with_google(db: Session, payload: GoogleAuthRequest) -> AuthResponse:
+    """Sign in or auto-register a user using verified Google OAuth credentials."""
+    email, display_name = _verify_google_credentials(
+        id_token=payload.id_token,
+        access_token=payload.access_token,
+    )
+
+    stmt = (
+        select(User)
+        .options(selectinload(User.role_links).selectinload(UserRole.role))
+        .where(func.lower(User.email) == email.lower())
+    )
+    user = db.execute(stmt).scalar_one_or_none()
+    now = datetime.now(timezone.utc)
+
+    if user is not None:
+        if not user.is_active:
+            raise UnauthorizedError(
+                message="This account has been deactivated.",
+                code="ACCOUNT_INACTIVE",
+            )
+        if user.email_verified_at is None:
+            user.email_verified_at = now
+        tokens = _issue_tokens(db, user, device_name=payload.device_name)
+        db.commit()
+        return AuthResponse(user=serialize_user(user), tokens=tokens)
+
+    # First-time Google user: provision account, default USER role, and default profile
+    user = User(
+        email=email,
+        password_hash=hash_password(secrets.token_urlsafe(32)),
+        display_name=display_name,
+        disclaimer_accepted_at=now,
+        email_verified_at=now,
+        is_active=True,
+    )
+    db.add(user)
+    db.flush()
+
+    user_role = db.execute(select(Role).where(Role.code == "USER")).scalar_one_or_none()
+    if user_role is not None:
+        db.add(UserRole(user_id=user.user_id, role_id=user_role.role_id))
+
+    db.add(
+        Profile(
+            user_id=user.user_id,
+            profile_name=display_name[:100],
+            is_default=True,
+        )
+    )
+    db.flush()
+
+    loaded_user = get_user_by_id(db, user.user_id)
+    assert loaded_user is not None
+    tokens = _issue_tokens(db, loaded_user, device_name=payload.device_name)
+    db.commit()
+    db.refresh(loaded_user)
+    return AuthResponse(user=serialize_user(loaded_user), tokens=tokens)
