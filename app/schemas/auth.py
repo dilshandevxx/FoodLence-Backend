@@ -8,6 +8,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 
 class RegisterRequest(BaseModel):
+    """Request schema for creating a new FoodLence user account."""
+
     email: str = Field(..., min_length=5, max_length=255)
     password: str = Field(..., min_length=8, max_length=72)
     display_name: str = Field(..., min_length=1, max_length=150)
@@ -35,6 +37,8 @@ class RegisterRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
+    """Request schema for authenticating with email and password."""
+
     email: str = Field(..., min_length=5, max_length=255)
     password: str = Field(..., min_length=1, max_length=72)
     device_name: str | None = Field(default=None, max_length=100)
@@ -46,6 +50,8 @@ class LoginRequest(BaseModel):
 
 
 class RefreshTokenRequest(BaseModel):
+    """Request schema for rotating an opaque refresh token."""
+
     refresh_token: str = Field(..., min_length=20, max_length=512)
     device_name: str | None = Field(default=None, max_length=100)
 
@@ -62,6 +68,8 @@ class TokenPairResponse(BaseModel):
 
 
 class UserResponse(BaseModel):
+    """Public representation of an authenticated FoodLence user."""
+
     model_config = ConfigDict(from_attributes=True)
 
     user_id: uuid.UUID
@@ -74,6 +82,8 @@ class UserResponse(BaseModel):
 
 
 class AuthResponse(BaseModel):
+    """Authentication payload returning user details and token pair."""
+
     user: UserResponse
     tokens: TokenPairResponse
 

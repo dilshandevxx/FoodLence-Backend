@@ -26,12 +26,30 @@ MAX_PROFILES_PER_USER = 5
 
 
 def list_allergen_groups(db: Session) -> list[AllergenGroupResponse]:
+    """Return all active canonical allergen groups ordered for display."""
     rows = db.execute(
         select(AllergenGroup)
         .where(AllergenGroup.is_active.is_(True))
         .order_by(AllergenGroup.display_order.asc(), AllergenGroup.name.asc())
     ).scalars().all()
     return [AllergenGroupResponse.model_validate(row) for row in rows]
+
+
+def get_allergen_group_by_code(db: Session, allergen_code: str) -> AllergenGroupResponse:
+    """Fetch a single active allergen group by its canonical code."""
+    normalized = allergen_code.strip().upper().replace("-", "_")
+    row = db.execute(
+        select(AllergenGroup).where(
+            AllergenGroup.code == normalized,
+            AllergenGroup.is_active.is_(True),
+        )
+    ).scalar_one_or_none()
+    if row is None:
+        raise NotFoundError(
+            message=f"Allergen group '{allergen_code}' not found.",
+            code="ALLERGEN_NOT_FOUND",
+        )
+    return AllergenGroupResponse.model_validate(row)
 
 
 def _profile_query():
