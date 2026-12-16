@@ -36,6 +36,7 @@ def list_scan_history(
     limit: int = 20,
     offset: int = 0,
 ) -> ScanHistoryListResponse:
+    """Return paginated scan history records scoped to the given user."""
     base = select(Scan).where(Scan.user_id == user_id)
 
     if verdict and verdict.lower() in ("safe", "caution", "unsafe"):
@@ -131,6 +132,7 @@ def get_scan_detail(
     scan_id: uuid.UUID,
     profile_id: uuid.UUID | None = None,
 ) -> ScanDetailResponse:
+    """Load full scan details, ingredient breakdowns, and family matrix evaluation."""
     scan = _get_owned_scan(db, user_id, scan_id)
 
     target_profile: Profile | None = None
@@ -185,6 +187,7 @@ def re_evaluate_scan(
     scan_id: uuid.UUID,
     profile_id: uuid.UUID,
 ) -> ReEvaluateResponse:
+    """Re-evaluate a persisted scan against another profile owned by the user."""
     scan = _get_owned_scan(db, user_id, scan_id)
     profile = get_profile_entity(db, user_id, profile_id)
 
@@ -204,6 +207,7 @@ def re_evaluate_scan(
 
 
 def delete_scan(db: Session, user_id: uuid.UUID, scan_id: uuid.UUID) -> None:
+    """Delete a persisted scan record owned by the given user."""
     scan = _get_owned_scan(db, user_id, scan_id)
     db.delete(scan)
     db.commit()
