@@ -16,8 +16,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements-api.txt .
 RUN pip install --no-cache-dir -r requirements-api.txt
 
-# Copy application source
-COPY . .
+# Keep research data and development tools out of the runtime image.
+COPY app/ ./app/
+COPY ml/__init__.py ml/inference.py ml/temperature.py ./ml/
+COPY ml/models/v0_4_0/ingredient_classifier.joblib ml/models/v0_4_0/VERSION ./ml/models/v0_4_0/
 
 # Run as non-root user for container security best practices
 RUN useradd --create-home --shell /bin/bash appuser \

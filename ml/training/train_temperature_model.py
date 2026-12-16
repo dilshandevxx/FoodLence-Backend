@@ -71,6 +71,16 @@ def diagnostics(model, rows, approved):
                                                                >= THRESHOLD).sum()) if outside else 0)
 
 
+def fit_temperature(fit, cal, approved):
+    estimator = make_pipeline(TfidfVectorizer(analyzer="char_wb", ngram_range=(3,5), sublinear_tf=True),
+                              LinearSVC(class_weight="balanced", random_state=SEED))
+    estimator.fit(*xy(fit))
+    model = TemperatureClassifier(estimator, *xy(cal))
+    if set(model.classes_) != approved:
+        raise ValueError("Missing approved classes")
+    return model
+
+
 def main(out):
     approval = json.loads(APPROVAL_JSON.read_text(encoding="utf-8-sig"))
     approved = set(approval["approved_slugs"])
@@ -86,12 +96,7 @@ def main(out):
         if "" in set.union(*ids) or sum(map(len, ids)) != len(set.union(*ids)):
             raise ValueError(f"Missing or overlapping {field}")
     fit, cal = partition([r for r in train if r["label"] in approved])
-    estimator = make_pipeline(TfidfVectorizer(analyzer="char_wb", ngram_range=(3,5), sublinear_tf=True),
-                              LinearSVC(class_weight="balanced", random_state=SEED))
-    estimator.fit(*xy(fit))
-    model = TemperatureClassifier(estimator, *xy(cal))
-    if set(model.classes_) != approved:
-        raise ValueError("Missing approved classes")
+    model = fit_temperature(fit, cal, approved)
     metadata = dict(version=VERSION, label_contract="kb.ingredients.slug", taxonomy_classes=sorted(approved),
                     confidence_is_calibrated=True, temperature=model.temperature, calibration="global temperature",
                     sklearn_version=sklearn.__version__, seed=SEED, threshold=THRESHOLD,
@@ -116,7 +121,7 @@ def main(out):
     x, y = xy([r for r in test if r["label"] in approved])
     allergens = {r["slug"] for r in read_csv(DATA / "entities.csv") if
                  r["ingredient_type"] == "allergen_source" or json.loads(r["allergen_groups"] or "[]")}
-    for path in [MODELS / f"ingredient_classifier_116_recall_{kind}.joblib" for kind in ("tuned","calibrated")] + [artifact]:
+    for path in [MODELS / "legacy" / f"ingredient_classifier_116_recall_{kind}.joblib" for kind in ("tuned","calibrated")] + [artifact]:
         bundle = joblib.load(path)
         pred = bundle["pipeline"].predict(x)
         report["comparison"][bundle["metadata"]["version"]] = dict(

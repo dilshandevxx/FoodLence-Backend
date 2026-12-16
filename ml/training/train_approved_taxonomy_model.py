@@ -19,9 +19,9 @@ DATA = ROOT / "ml" / "data"
 SPLITS = DATA / "splits"
 APPROVAL = ROOT / "review" / "taxonomy_freeze_approval.json"
 APPROVED_CSV = ROOT / "review" / "taxonomy_freeze_review_approved.csv"
-MODEL_OUT = ROOT / "ml" / "models" / "ingredient_classifier_116.joblib"
+MODEL_OUT = ROOT / "ml" / "models" / "legacy" / "ingredient_classifier_116.joblib"
 METRICS_OUT = ROOT / "ml" / "reports" / "taxonomy_116_metrics.json"
-VERSION_OUT = ROOT / "ml" / "models" / "VERSION_116"
+VERSION_OUT = ROOT / "ml" / "models" / "legacy" / "VERSION_116"
 SEED = 5104
 
 

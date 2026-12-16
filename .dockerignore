@@ -1,7 +1,12 @@
-.pytest_cache
-__pycache__
-*.pyc
-.git
-.venv
-venv
-.env
+# Allow only the API, migrations and active inference bundle.
+**
+!requirements-api.txt
+!app/**/*.py
+!app/db/alembic.ini
+!app/db/**/*.mako
+!app/db/*.sql
+!ml/__init__.py
+!ml/inference.py
+!ml/temperature.py
+!ml/models/v0_4_0/ingredient_classifier.joblib
+!ml/models/v0_4_0/VERSION
