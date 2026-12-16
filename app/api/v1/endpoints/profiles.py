@@ -27,6 +27,15 @@ def list_allergens(db: Session = Depends(get_db)) -> list[AllergenGroupResponse]
     return profile_service.list_allergen_groups(db)
 
 
+@router.get("/allergens/{allergen_code}", response_model=AllergenGroupResponse)
+def get_allergen_by_code(
+    allergen_code: str,
+    db: Session = Depends(get_db),
+) -> AllergenGroupResponse:
+    """Return metadata for a single active allergen group by code."""
+    return profile_service.get_allergen_group_by_code(db, allergen_code)
+
+
 @router.get("/profiles", response_model=ProfileListResponse)
 def list_user_profiles(
     current_user: User = Depends(get_current_user),
