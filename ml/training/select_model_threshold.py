@@ -8,7 +8,7 @@ from pathlib import Path
 import joblib
 
 ROOT = Path(__file__).resolve().parents[2]
-MODEL = ROOT / "ml" / "models" / "ingredient_classifier_116_recall_calibrated.joblib"
+MODEL = ROOT / "ml" / "models" / "legacy" / "ingredient_classifier_116_recall_calibrated.joblib"
 APPROVAL = ROOT / "review" / "taxonomy_freeze_approval.json"
 VALIDATION = ROOT / "ml" / "data" / "splits" / "val.csv"
 OUT = ROOT / "ml" / "reports" / "taxonomy_116_recall_threshold_sweep.json"

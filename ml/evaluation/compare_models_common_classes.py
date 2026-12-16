@@ -131,8 +131,8 @@ def run(old_path: Path, new_path: Path, test_path: Path, entities_path: Path, ou
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--old-model", type=Path, default=ROOT / "ml/models/ingredient_classifier_116_recall_tuned.joblib")
-    parser.add_argument("--new-model", type=Path, default=ROOT / "ml/models/ingredient_classifier_116_recall_calibrated.joblib")
+    parser.add_argument("--old-model", type=Path, default=ROOT / "ml/models/legacy/ingredient_classifier_116_recall_tuned.joblib")
+    parser.add_argument("--new-model", type=Path, default=ROOT / "ml/models/legacy/ingredient_classifier_116_recall_calibrated.joblib")
     parser.add_argument("--test", type=Path, default=ROOT / "ml/data/splits/test.csv")
     parser.add_argument("--entities", type=Path, default=ROOT / "ml/data/entities.csv")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "ml/reports/common_37_model_comparison")

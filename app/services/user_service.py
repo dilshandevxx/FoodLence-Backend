@@ -248,6 +248,8 @@ def revoke_refresh_token(db: Session, refresh_token: str, user_id: uuid.UUID) ->
 
 def request_password_reset(db: Session, payload: ForgotPasswordRequest) -> MessageResponse:
     """Generate a 6-digit OTP, persist its hash, and send it via Resend."""
+    if settings.is_production and not settings.RESEND_API_KEY.strip():
+        raise ServiceUnavailableError(message="Password reset email is unavailable.")
     _ensure_password_reset_table(db)
 
     user = db.execute(

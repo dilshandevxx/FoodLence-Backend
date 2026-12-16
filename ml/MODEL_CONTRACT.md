@@ -57,4 +57,4 @@ ML_MODEL_PATH=ml/models/v0_4_0/ingredient_classifier.joblib
 CONFIDENCE_THRESHOLD=0.90
 ```
 
-For rollback, set `ML_MODEL_PATH=ml/models/ingredient_classifier_116_recall_calibrated.joblib` in the backend environment and restart the process. Set `ML_ENABLED=False` for KB-only mode. For Docker Compose, change the backend service environment and recreate the backend container to apply overrides.
+For rollback, set `ML_MODEL_PATH=ml/models/legacy/ingredient_classifier_116_recall_calibrated.joblib` in the backend environment and restart the process. The standalone image includes only v0.4.0. Mount the approved rollback file read-only at the configured path before starting that image. Development Compose already mounts the host ML directory. Recreate the backend container to apply environment overrides. Set `ML_ENABLED=False` for KB-only mode.

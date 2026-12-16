@@ -51,6 +51,9 @@ def check_db_health() -> dict[str, Any]:
         add_count = db.execute(
             text("SELECT count(*) FROM kb.additive_details")
         ).scalar_one()
+        mapping_count = db.execute(
+            text("SELECT count(*) FROM kb.ingredient_allergens")
+        ).scalar_one()
     latency_ms = round((time.perf_counter() - started) * 1000, 2)
     return {
         "connected": True,
@@ -58,4 +61,5 @@ def check_db_health() -> dict[str, Any]:
         "ingredients_count": int(ing_count),
         "allergens_count": int(alg_count),
         "additives_count": int(add_count),
+        "ingredient_allergen_links": int(mapping_count),
     }

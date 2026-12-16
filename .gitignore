@@ -35,6 +35,7 @@ env/
 # Environment Variables
 .env
 .env.local
+.env.production
 *.env
 
 # IDE and editors
@@ -89,3 +90,8 @@ ml/data/test/*
 /ml/data/TAXONOMY_INCLUDE_EXCLUDE_RECOMMENDATION.md
 /ml/data/taxonomy_freeze_approval.html
 /ml/data/taxonomy_freeze_review.csv
+
+# Personal viva preparation and local review materials
+/docs/ML_VIVA_GUIDE.md
+/ml/data/benchmark/IMAGE_BY_IMAGE_REVIEW.md
+/ml/data/REVIEW_CHEATSHEET.md

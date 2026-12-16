@@ -14,26 +14,23 @@ import csv
 import hashlib
 import json
 import os
-import re
+import sys
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
 import joblib
-from sklearn.calibration import CalibratedClassifierCV
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.model_selection import GroupShuffleSplit
-from sklearn.pipeline import Pipeline
-from sklearn.svm import LinearSVC
 
 ROOT = Path(__file__).resolve().parents[2]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from ml.training.calibrate_approved_model import APPROVAL_CSV, SEED, TEST, TRAIN, VAL
+
 DATA = ROOT / "ml" / "data"
-TRAIN = DATA / "splits" / "train.csv"
 APPROVAL = ROOT / "review" / "taxonomy_freeze_approval.json"
 DEFAULT_QUEUE = DATA / "retraining" / "inference_review_queue.csv"
 REVIEW_FIELDS = ["scan_id", "scan_ingredient_id", "sample_id", "source_id", "text", "is_precautionary", "predicted_labels", "approved_label", "annotation_status", "reviewer", "reviewed_at", "notes"]
-MIN_SIDE = 5
-SEED = 5104
 
 
 def normalize(text: str) -> str:
@@ -63,7 +60,7 @@ def connect_db():
         import psycopg2
     except ImportError as exc:
         raise RuntimeError("Install psycopg2-binary to query PostgreSQL logs") from exc
-    return psycopg2.connect(dsn)
+    return psycopg2.connect(dsn, options="-c default_transaction_read_only=on", connect_timeout=10)
 
 
 def fetch_logs() -> list[dict[str, str]]:
@@ -109,7 +106,7 @@ def write_queue(rows: list[dict[str, str]], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         raise FileExistsError(f"Refusing to overwrite review queue: {path}")
-    with path.open("w", encoding="utf-8", newline="") as stream:
+    with path.open("x", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=REVIEW_FIELDS, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
@@ -139,6 +136,8 @@ def validate_reviews(review_path: Path, logs: list[dict[str, str]], approved: se
         logged = source.get(key)
         if not logged:
             raise ValueError(f"Reviewed scan ingredient is not present in current logs: {key}")
+        if not normalize(logged["text"]):
+            raise ValueError("Empty logged phrase")
         provided_text = row.get("text", "").strip()
         if provided_text and normalize(provided_text) != normalize(logged["text"]):
             raise ValueError(f"Reviewed text does not match logged OCR segment for {key}")
@@ -152,80 +151,31 @@ def validate_reviews(review_path: Path, logs: list[dict[str, str]], approved: se
     return result
 
 
-def connected_groups(rows: list[dict[str, str]]) -> list[str]:
-    """Keep same scan and identical normalized phrases in one calibration group."""
-    parent: dict[str, str] = {}
+def candidate_split(base, additions):
+    """Keep new reviews in fitting and hold back unseen phrases from separate families."""
+    from ml.data.benchmark.prepare_benchmark import group
+    from ml.training.train_temperature_model import partition
 
-    def find(value: str) -> str:
-        parent.setdefault(value, value)
-        if parent[value] != value:
-            parent[value] = find(parent[value])
-        return parent[value]
-
-    def union(a: str, b: str) -> None:
-        ra, rb = find(a), find(b)
-        if ra != rb:
-            parent[max(ra, rb)] = min(ra, rb)
-
-    first_owner: dict[tuple[str, str], str] = {}
-    row_ids = []
-    for i, row in enumerate(rows):
-        rid = f"row:{i}"
-        row_ids.append(rid)
-        source = f"source:{row.get('source_id', '')}"
-        phrase = f"phrase:{normalize(row.get('text', ''))}"
-        union(rid, source)
-        union(rid, phrase)
-        for kind, key in (("source", source), ("phrase", phrase)):
-            token = (kind, key)
-            if token in first_owner:
-                union(rid, first_owner[token])
-            else:
-                first_owner[token] = rid
-    return [find(rid) for rid in row_ids]
+    fit, reserved = partition(base)
+    fit = fit + additions
+    phrases = {normalize(r["text"]) for r in fit}
+    sources = {group(r["source_id"]) for r in fit}
+    samples = {group(r["sample_id"]) for r in fit}
+    cal = [r for r in reserved if normalize(r["text"]) not in phrases
+           and group(r["source_id"]) not in sources and group(r["sample_id"]) not in samples]
+    if len({r["label"] for r in cal}) < 2:
+        raise ValueError("Insufficient independent calibration data")
+    return fit, cal, len(reserved) - len(cal)
 
 
-def grouped_calibration(rows: list[dict[str, str]], supported: set[str]):
-    groups = connected_groups(rows)
-    best = None
-    best_score = (-1, -1)
-    splitter = GroupShuffleSplit(n_splits=500, test_size=0.2, random_state=SEED)
-    for fit_idx, cal_idx in splitter.split(rows, groups=groups):
-        fit_counts: dict[str, int] = {}; cal_counts: dict[str, int] = {}
-        fit_groups: dict[str, set[str]] = {}; cal_groups: dict[str, set[str]] = {}
-        for idx in fit_idx:
-            row = rows[idx]; label = row["label"]
-            fit_counts[label] = fit_counts.get(label, 0) + 1
-            fit_groups.setdefault(label, set()).add(row["source_id"])
-        for idx in cal_idx:
-            row = rows[idx]; label = row["label"]
-            cal_counts[label] = cal_counts.get(label, 0) + 1
-            cal_groups.setdefault(label, set()).add(row["source_id"])
-        eligible = {c for c in supported if fit_counts.get(c, 0) >= MIN_SIDE and cal_counts.get(c, 0) >= MIN_SIDE and fit_groups.get(c) and cal_groups.get(c)}
-        score = (len(eligible), sum(min(fit_counts[c], cal_counts[c]) for c in eligible))
-        if score > best_score:
-            best_score = score; best = (fit_idx, cal_idx, eligible)
-    if not best or not best[2]:
-        raise ValueError("Not enough source-separated reviewed data to calibrate any approved class")
-    fit_idx, cal_idx, eligible = best
-    fit_rows = [rows[i] for i in fit_idx if rows[i]["label"] in eligible]
-    cal_rows = [rows[i] for i in cal_idx if rows[i]["label"] in eligible]
-    fit_sources = {r["source_id"] for r in fit_rows}
-    cal_sources = {r["source_id"] for r in cal_rows}
-    fit_phrases = {normalize(r["text"]) for r in fit_rows}
-    cal_phrases = {normalize(r["text"]) for r in cal_rows}
-    if fit_sources & cal_sources or fit_phrases & cal_phrases:
-        raise AssertionError("Source or normalized phrase leakage in calibration split")
-    estimator = Pipeline([
-        ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), sublinear_tf=True, min_df=1)),
-        ("classifier", LinearSVC(C=1.0, class_weight="balanced", random_state=SEED)),
-    ])
-    X = [r["text"] for r in fit_rows + cal_rows]
-    y = [r["label"] for r in fit_rows + cal_rows]
-    fit_size = len(fit_rows)
-    model = CalibratedClassifierCV(estimator=estimator, method="sigmoid", cv=[(list(range(fit_size)), list(range(fit_size, len(X))))], ensemble=True)
-    model.fit(X, y)
-    return model, eligible, fit_rows, cal_rows
+def check_holdout_ids(additions):
+    from ml.data.benchmark.prepare_benchmark import group
+
+    for path in (VAL, TEST):
+        held = read_csv(path)
+        for field in ("sample_id", "source_id"):
+            if {group(r[field]) for r in held} & {group(r[field]) for r in additions}:
+                raise ValueError(f"Review overlaps held-out {field}")
 
 
 def main() -> None:
@@ -247,7 +197,13 @@ def main() -> None:
     if approval.get("status") != "approved_by_deemantha" or approval.get("confirmed_label_contract") != "kb.ingredients.slug":
         raise ValueError("Approved taxonomy contract is missing")
     approved = set(approval["approved_slugs"])
+    if len(approved) != 116 or approved != {
+        r["slug"] for r in read_csv(APPROVAL_CSV)
+        if r["in_db_seed"].lower() == r["approved_for_model"].lower() == "true"
+    }:
+        raise ValueError("Approval records disagree")
     new_rows = validate_reviews(args.reviews.resolve(), logs, approved)
+    check_holdout_ids(new_rows)
     base = [r for r in read_csv(TRAIN) if r.get("annotation_status", "").casefold() == "reviewed" and r.get("label") in approved and r.get("text", "").strip()]
     merged: dict[tuple[str, str], dict[str, str]] = {}
     normalized_labels: dict[str, str] = {}
@@ -258,12 +214,20 @@ def main() -> None:
             raise ValueError(f"Conflicting labels for normalized phrase {key_text!r}: {prior_label} vs {row['label']}")
         normalized_labels[key_text] = row["label"]
         merged[(row.get("source_id", ""), key_text)] = row
-    training_rows = list(merged.values())
-    supported = {r["label"] for r in training_rows}
-    model, calibrated, fit_rows, cal_rows = grouped_calibration(training_rows, supported)
-    unsupported = sorted(approved - calibrated)
+    fresh_keys = {(row["source_id"], normalize(row["text"])) for row in new_rows}
+    additions = [row for key, row in merged.items() if key in fresh_keys]
+    original = [row for key, row in merged.items() if key not in fresh_keys]
+    fit_rows, cal_rows, excluded = candidate_split(original, additions)
+    from ml.data.benchmark.prepare_benchmark import group
+    from ml.training.train_temperature_model import THRESHOLD, fit_temperature
+
+    source_overlap = {group(r["source_id"]) for r in fit_rows} & {group(r["source_id"]) for r in cal_rows}
+    phrase_overlap = {normalize(r["text"]) for r in fit_rows} & {normalize(r["text"]) for r in cal_rows}
+    if source_overlap or phrase_overlap:
+        raise ValueError("Calibration overlaps training data")
+    model = fit_temperature(fit_rows, cal_rows, approved)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    version = f"0.3.2-retrained-{stamp}"
+    version = f"0.4.0-candidate-{stamp}"
     outdir = args.output_dir.resolve()
     outdir.mkdir(parents=True, exist_ok=True)
     model_path = outdir / f"ingredient_classifier_{stamp}.joblib"
@@ -271,13 +235,22 @@ def main() -> None:
     report_path = outdir / f"retraining_{stamp}.json"
     if any(p.exists() for p in (model_path, version_path, report_path)):
         raise FileExistsError("A retraining output with this version already exists")
-    bundle = {"pipeline": model, "classes": sorted(calibrated), "metadata": {"version": version, "label_contract": "kb.ingredients.slug", "taxonomy_classes": sorted(approved), "calibrated_classes": sorted(calibrated), "fallback_classes": unsupported, "confidence_is_calibrated": True}}
-    joblib.dump(bundle, model_path)
+    metadata = dict(version=version, label_contract="kb.ingredients.slug",
+                    taxonomy_classes=sorted(approved), confidence_is_calibrated=True,
+                    calibration="global temperature", temperature=model.temperature,
+                    threshold=THRESHOLD, seed=SEED, candidate_only=True)
+    bundle = {"pipeline": model, "classes": sorted(approved), "metadata": metadata}
+    with model_path.open("xb") as stream:
+        joblib.dump(bundle, stream)
     version_path.write_text(version + "\n", encoding="utf-8")
     report = {
-        "version": version, "reviewer_rows_included": len(new_rows), "reviewer_count": len({r['reviewer'] for r in new_rows}),
-        "base_reviewed_train_rows": len(base), "merged_unique_training_rows": len(training_rows), "calibration_supported_classes": len(calibrated), "fallback_classes": unsupported,
-        "fit_rows": len(fit_rows), "calibration_rows": len(cal_rows), "source_group_overlap": 0, "normalized_phrase_overlap": 0,
+        "version": version, "reviewer_rows_included": len(additions), "reviewer_count": len({r['reviewer'] for r in new_rows}),
+        "base_reviewed_train_rows": len(base), "merged_unique_training_rows": len(merged),
+        "output_classes": len(approved), "temperature": model.temperature,
+        "calibration_supported_classes": len({r["label"] for r in cal_rows}),
+        "excluded_calibration_rows": excluded,
+        "fit_rows": len(fit_rows), "calibration_rows": len(cal_rows),
+        "source_group_overlap": len(source_overlap), "normalized_phrase_overlap": len(phrase_overlap),
         "review_file_sha256": hashlib.sha256(args.reviews.read_bytes()).hexdigest(),
         "model_path": str(model_path), "version_path": str(version_path),
         "note": "Candidate artifact only. Re-run validation threshold sweep and final holdout report before deployment; this script does not use validation or test rows for fitting.",

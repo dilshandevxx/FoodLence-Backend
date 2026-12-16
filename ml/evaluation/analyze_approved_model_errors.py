@@ -26,7 +26,7 @@ PREVIOUS_METRICS = ROOT / "ml" / "reports" / "approved_model_comparison.json"
 CALIBRATION_REPORT = ROOT / "ml" / "reports" / "taxonomy_116_calibration_metrics.json"
 OUT_JSON = ROOT / "ml" / "reports" / "approved_model_error_analysis.json"
 OUT_ERRORS = ROOT / "ml" / "reports" / "approved_model_validation_errors.csv"
-TUNED_MODEL = ROOT / "ml" / "models" / "ingredient_classifier_116_recall_tuned.joblib"
+TUNED_MODEL = ROOT / "ml" / "models" / "legacy" / "ingredient_classifier_116_recall_tuned.joblib"
 SEED = 5104
 
 

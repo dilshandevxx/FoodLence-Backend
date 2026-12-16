@@ -18,13 +18,10 @@ from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_f
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "ml" / "data"
-MODEL = ROOT / "ml" / "models" / "ingredient_classifier_116_recall_tuned.joblib"
+MODEL = ROOT / "ml" / "models" / "legacy" / "ingredient_classifier_116_recall_tuned.joblib"
 TEST = DATA / "splits" / "test.csv"
 ENTITY = DATA / "entities.csv"
-REPORT_JSON = ROOT / "ml" / "reports" / "final_evaluation_report.json"
-REPORT_MD = ROOT / "ml" / "reports" / "final_evaluation_report.md"
-MATRIX_PNG = ROOT / "ml" / "reports" / "confusion_matrix.png"
-CLASS_INDEX_CSV = ROOT / "ml" / "reports" / "confusion_matrix_class_index.csv"
+DEFAULT_OUTPUT = ROOT / "ml" / "reports" / "final_0_2_1_repeat"
 
 
 def sha256(path: Path) -> str:
@@ -70,7 +67,7 @@ def draw_confusion(matrix: np.ndarray, labels: list[str], path: Path) -> None:
     image.save(path, format="PNG", optimize=True)
 
 
-def main(model_path: Path = MODEL, output_dir: Path = REPORT_JSON.parent) -> None:
+def main(model_path: Path = MODEL, output_dir: Path = DEFAULT_OUTPUT) -> None:
     model_path = model_path.resolve()
     output_dir = output_dir.resolve()
     report_json = output_dir / "final_evaluation_report.json"
@@ -151,6 +148,6 @@ def main(model_path: Path = MODEL, output_dir: Path = REPORT_JSON.parent) -> Non
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, default=MODEL)
-    parser.add_argument("--output-dir", type=Path, default=REPORT_JSON.parent)
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     main(args.model, args.output_dir)

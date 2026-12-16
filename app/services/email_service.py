@@ -25,6 +25,11 @@ def send_password_reset_otp(
     from_email = (settings.EMAIL_FROM or "").strip() or "noreply@jillzgems.com"
 
     if not api_key:
+        if settings.is_production:
+            raise ServiceUnavailableError(
+                message="Password reset email is unavailable.",
+                code="EMAIL_SERVICE_UNAVAILABLE",
+            )
         logger.warning(
             "RESEND_API_KEY is not configured. Skipping email delivery. "
             "DEV OTP for %s is: %s",
@@ -84,10 +89,8 @@ def send_password_reset_otp(
         )
         if response.status_code >= 400:
             logger.error(
-                "Resend API rejected password reset email to %s: status=%s body=%s",
-                to_email,
+                "Resend rejected a password reset email with status %s",
                 response.status_code,
-                response.text,
             )
             raise ServiceUnavailableError(
                 message="Could not send verification email right now. Please try again shortly.",

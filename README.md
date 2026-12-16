@@ -154,12 +154,25 @@ FoodLence-BackEnd/
 ├── .gitignore                   # Git ignore specifications
 ├── Dockerfile                   # Docker container build script
 ├── docker-compose.yml           # Multi-container orchestration (FastAPI + PostgreSQL)
-└── requirements.txt             # Python dependencies
+├── requirements-api.txt         # API and model inference
+└── requirements.txt             # API plus development, OCR and training
 ```
 
 ---
 
 ## Project shortcuts
+
+### Runtime and development files
+
+For production configuration, health checks and rollback, follow the [deployment guide](docs/DEPLOYMENT.md).
+
+The Docker image includes the API, database migration files and the v0.4.0 inference bundle. The development Compose service mounts `app/` and `ml/` from the host, so it can also see local data and tools excluded from the image. Keep those development mounts off production hosts.
+
+Install `requirements-api.txt` for a standalone API or `requirements.txt` for development. The latter includes the API requirements. OCR extraction also needs the Tesseract executable. Run training and notebook commands in the development environment.
+
+Earlier classifiers and version files live in `ml/models/legacy/`. Keep them for comparisons and rollback. Historical JSON reports and saved notebook outputs retain the paths recorded at execution time. The [original evaluation](ml/reports/final_0_2_1_comparison/original_evaluation_report.md) and [repeat evaluation](ml/reports/final_0_2_1_comparison/final_evaluation_report.md) share one matrix and class index. Their timing measurements differ.
+
+For the ML project report, see the [methodology and results](docs/ML_METHODOLOGY_AND_RESULTS.md).
 
 See the [knowledge base guide](docs/KNOWLEDGE_BASE_GUIDE.md), [project checklist](docs/todo.md), [model contract](ml/MODEL_CONTRACT.md) and [benchmark review guide](ml/data/benchmark/BENCHMARK_REVIEW_GUIDE.md).
 
