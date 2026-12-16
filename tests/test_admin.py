@@ -1,0 +1,147 @@
+"""Exercise staff access against a temporary, rolled-back account."""
+import pytest
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+from app.db.session import engine, get_db
+from app.create_admin import create_admin
+from app.schemas.auth import RegisterRequest
+from app.main import app
+from tests.conftest import make_test_email
+
+
+@pytest.fixture
+def staff_db():
+    with engine.connect() as conn:
+        transaction = conn.begin()
+
+        def session():
+            with Session(bind=conn, join_transaction_mode="create_savepoint") as db:
+                yield db
+
+        app.dependency_overrides[get_db] = session
+        try:
+            yield conn
+        finally:
+            app.dependency_overrides.pop(get_db)
+            transaction.rollback()
+
+
+def test_admin_permissions_and_search(client, staff_db, monkeypatch):
+    path = "/api/v1/admin"
+    email = make_test_email("staff")
+    assert client.get(path + "/overview").status_code == 401
+    account = client.post("/api/v1/auth/register", json={
+        "email": email, "password": "StrongPassword123!", "display_name": "Staff Test",
+    })
+    assert account.status_code == 201
+    headers = {"Authorization": "Bearer " + account.json()["tokens"]["access_token"]}
+
+    def search():
+        return client.post(path + "/users/search", headers=headers, json={"query": email})
+
+    assert search().status_code == 403
+    assert client.get(path + "/overview", headers=headers).status_code == 403
+    credentials = {"email": email, "password": "StrongPassword123!"}
+    login = "/api/v1/auth/admin/login"
+    assert client.post(login, json=credentials).status_code == 401
+    with Session(bind=staff_db, join_transaction_mode="create_savepoint") as db:
+        with pytest.raises(ValueError, match="already registered"):
+            create_admin(db, RegisterRequest(**credentials, display_name="Duplicate"))
+        email = make_test_email("admin")
+        credentials["email"] = email
+        create_admin(db, RegisterRequest(**credentials, display_name="Dashboard"))
+        db.commit()
+    assert client.post("/api/v1/auth/login", json=credentials).status_code == 401
+    monkeypatch.setattr("app.services.user_service._verify_google_credentials",
+                        lambda *args, **kwargs: (email, "Dashboard"))
+    assert client.post("/api/v1/auth/google", json={"id_token": "test"}).status_code == 401
+    result = client.post(login, json=credentials)
+    assert result.status_code == 200
+    assert result.json()["user"]["roles"] == ["ADMIN"]
+    tokens = result.json()["tokens"]
+    headers = {"Authorization": "Bearer " + tokens["access_token"]}
+    assert client.get("/api/v1/auth/me", headers=headers).status_code == 403
+    refresh = {"refresh_token": tokens["refresh_token"]}
+    assert client.post("/api/v1/auth/refresh", json=refresh).status_code == 401
+    result = search()
+    assert result.status_code == 200
+    assert result.headers["cache-control"] == "no-store"
+    assert email not in result.text and "password" not in result.text
+    assert len(result.json()["items"]) == 1
+    assert result.json()["items"][0]["is_admin"]
+    assert client.get(path + "/overview?days=31", headers=headers).status_code == 422
+    daily = client.get(path + "/overview", headers=headers).json()["daily"]
+    assert len({day["day"] for day in daily}) == 7
+    assert all(day["low_confidence"] <= day["scans"] for day in daily)
+    assert client.post("/api/v1/auth/logout", headers=headers, json=refresh).status_code == 204
+    assert search().status_code == 401
+    tokens = client.post(login, json=credentials).json()["tokens"]
+    headers = {"Authorization": "Bearer " + tokens["access_token"]}
+    staff_db.execute(text("""
+        DELETE FROM app.user_roles WHERE user_id = (SELECT user_id FROM app.users WHERE email=:email)
+        AND role_id = (SELECT role_id FROM app.roles WHERE code='ADMIN')
+    """), {"email": email})
+    assert search().status_code == 403
+
+
+def test_status_history_and_analytics(client, staff_db):
+    admin = {"email": make_test_email("admin"), "password": "StrongPassword123!"}
+    with Session(bind=staff_db, join_transaction_mode="create_savepoint") as db:
+        create_admin(db, RegisterRequest(**admin, display_name="Staff"))
+        db.commit()
+    auth = "/api/v1/auth/"
+    base = "/api/v1/admin/"
+    staff = client.post(auth + "admin/login", json=admin).json()
+    headers = {"Authorization": "Bearer " + staff["tokens"]["access_token"]}
+    before = client.get(base + "overview", headers=headers).json()
+    creds = {"email": make_test_email("member"), "password": admin["password"]}
+    member = client.post(auth + "register", json={**creds, "display_name": "Member"}).json()
+    member_headers = {"Authorization": "Bearer " + member["tokens"]["access_token"]}
+    uid = member["user"]["user_id"]
+    url = base + "users/" + uid
+    sid = staff_db.scalar(text("""
+        INSERT INTO app.scans(user_id,raw_ocr_text,safety_result,scanned_at)
+        VALUES (:id,'private text','safe',clock_timestamp()) RETURNING scan_id
+    """), {"id": uid})
+    for pos in range(2):
+        staff_db.execute(text("""
+            WITH mention AS (
+                INSERT INTO app.scan_ingredients(scan_id,position_index,detected_text)
+                VALUES (:sid,:pos,'salt') RETURNING scan_ingredient_id
+            )
+            INSERT INTO app.scan_matches(scan_ingredient_id,ingredient_id,match_method,match_score)
+            SELECT scan_ingredient_id, ingredient_id, 'exact', 1
+            FROM mention CROSS JOIN kb.ingredients WHERE slug='salt'
+        """), {"sid": sid, "pos": pos})
+    after = client.get(base + "overview", headers=headers).json()
+    assert after["registrations"][-1]["total"] == before["registrations"][-1]["total"] + 1
+    assert after["daily"][-1]["scans"] == before["daily"][-1]["scans"] + 1
+    assert after["previous"] == before["previous"]
+    assert "private text" not in str(after)
+    assert after["recent"]
+    salt = lambda data: sum(r["scans"] for r in data["ingredients"] if r["slug"] == "salt")
+    assert salt(after) == salt(before) + 1
+    change = dict(active=False, reason="Test suspension", confirmed=True, version=0)
+
+    def status(**args):
+        return client.post(url + "/status", headers=headers, json={**change, **args}).status_code
+
+    assert client.get(url, headers=member_headers).status_code == 403
+    assert client.post(url + "/status", headers=member_headers, json=change).status_code == 403
+    own = base + "users/" + staff["user"]["user_id"]
+    assert client.post(own + "/status", headers=headers, json=change).status_code == 403
+    assert status(reason="      ") == 422
+    assert status(confirmed=False) == 409
+    assert status() == 200
+    assert client.post(auth + "login", json=creds).status_code == 401
+    assert client.get(auth + "me", headers=member_headers).status_code == 401
+    details = client.get(url, headers=headers).json()
+    assert details["history"][0]["reason"] == change["reason"]
+    assert details["scans"] == 1 and not details["is_active"]
+    assert status(active=True) == 409
+    assert status(active=True, version=details["version"], reason="Issue resolved") == 200
+    assert client.get(auth + "me", headers=member_headers).status_code == 401
+    assert client.post(auth + "refresh", json={"refresh_token": member["tokens"]["refresh_token"]}).status_code == 401
+    assert client.post(auth + "login", json=creds).status_code == 200
+    assert len(client.get(url, headers=headers).json()["history"]) == 2

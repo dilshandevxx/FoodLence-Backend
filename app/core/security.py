@@ -40,6 +40,7 @@ def create_access_token(
     subject: str,
     roles: list[str] | None = None,
     expires_delta: timedelta | None = None,
+    session_id: uuid.UUID | None = None,
 ) -> tuple[str, int]:
     """Create a signed JWT access token and return (token, expires_in_seconds)."""
     now = datetime.now(timezone.utc)
@@ -53,6 +54,8 @@ def create_access_token(
         "exp": int(expire.timestamp()),
         "jti": str(uuid.uuid4()),
     }
+    if session_id is not None:
+        payload["sid"] = str(session_id)
     token = jwt.encode(payload, settings.SECRET_KEY, algorithm=settings.ALGORITHM)
     return token, int(delta.total_seconds())
 

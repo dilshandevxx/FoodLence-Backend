@@ -28,6 +28,9 @@ class Role(Base):
 
 
 class User(Base):
+    def has_only_role(self, code: str) -> bool:
+        return {link.role.code for link in self.role_links} == {code}
+
     __tablename__ = "users"
     __table_args__ = {"schema": "app"}
 

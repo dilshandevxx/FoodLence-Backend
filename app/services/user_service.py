@@ -73,12 +73,16 @@ def serialize_user(user: User) -> UserResponse:
     )
 
 
-def get_user_by_id(db: Session, user_id: uuid.UUID) -> User | None:
+def get_user_by_id(db: Session, user_id: uuid.UUID, session_id: uuid.UUID | None = None) -> User | None:
     stmt = (
         select(User)
         .options(selectinload(User.role_links).selectinload(UserRole.role))
         .where(User.user_id == user_id)
     )
+    if session_id is not None:
+        stmt = stmt.where(User.refresh_tokens.any(
+            (RefreshToken.token_id == session_id) & RefreshToken.revoked_at.is_(None)
+        ))
     return db.execute(stmt).scalar_one_or_none()
 
 
@@ -86,15 +90,26 @@ def _issue_tokens(
     db: Session,
     user: User,
     device_name: str | None = None,
+    *,
+    admin: bool = False,
 ) -> TokenPairResponse:
-    roles = [link.role.code for link in user.role_links if link.role] or ["USER"]
+    role = "ADMIN" if admin else "USER"
+    # Applies to password, Google, registration and refresh flows.
+    if not user.has_only_role(role):
+        raise UnauthorizedError(message="Invalid email or password.", code="INVALID_CREDENTIALS")
+    # Serialize session creation against an account suspension.
+    if not db.scalar(select(User.is_active).where(User.user_id == user.user_id).with_for_update()):
+        raise UnauthorizedError("Account unavailable.")
+    session_id = uuid.uuid4()
     access_token, expires_in = create_access_token(
         subject=str(user.user_id),
-        roles=roles,
+        roles=[role],
+        session_id=session_id,
     )
     raw_refresh = generate_refresh_token()
     db.add(
         RefreshToken(
+            token_id=session_id,
             user_id=user.user_id,
             token_hash=hash_refresh_token(raw_refresh),
             device_name=device_name,
@@ -156,7 +171,7 @@ def register_user(db: Session, payload: RegisterRequest) -> AuthResponse:
     return AuthResponse(user=serialize_user(loaded_user), tokens=tokens)
 
 
-def authenticate_user(db: Session, payload: LoginRequest) -> AuthResponse:
+def authenticate_user(db: Session, payload: LoginRequest, *, admin: bool = False) -> AuthResponse:
     stmt = (
         select(User)
         .options(selectinload(User.role_links).selectinload(UserRole.role))
@@ -176,7 +191,7 @@ def authenticate_user(db: Session, payload: LoginRequest) -> AuthResponse:
             code="ACCOUNT_INACTIVE",
         )
 
-    tokens = _issue_tokens(db, user, device_name=payload.device_name)
+    tokens = _issue_tokens(db, user, device_name=payload.device_name, admin=admin)
     db.commit()
     return AuthResponse(user=serialize_user(user), tokens=tokens)
 
@@ -216,6 +231,11 @@ def rotate_refresh_token(db: Session, payload: RefreshTokenRequest) -> AuthRespo
             code="REFRESH_TOKEN_EXPIRED",
         )
 
+    # Acquire locks in the same order as suspension, then recheck revocation.
+    db.execute(select(User.user_id).where(User.user_id == stored.user_id).with_for_update())
+    db.refresh(stored)
+    if stored.revoked_at is not None:
+        raise UnauthorizedError("Session revoked.")
     user = get_user_by_id(db, stored.user_id)
     if user is None or not user.is_active:
         raise UnauthorizedError(
@@ -260,7 +280,7 @@ def request_password_reset(db: Session, payload: ForgotPasswordRequest) -> Messa
         "If an account with that email exists, a 6-digit verification code has been sent."
     )
 
-    if user is None or not user.is_active:
+    if user is None or not user.is_active or not user.has_only_role("USER"):
         return MessageResponse(message=generic_msg)
 
     now = datetime.now(timezone.utc)
@@ -304,7 +324,7 @@ def reset_password(db: Session, payload: ResetPasswordRequest) -> MessageRespons
         select(User).where(func.lower(User.email) == payload.email.lower())
     ).scalar_one_or_none()
 
-    if user is None or not user.is_active:
+    if user is None or not user.is_active or not user.has_only_role("USER"):
         raise BadRequestError(
             message="Invalid or expired verification code.",
             code="INVALID_RESET_CODE",
