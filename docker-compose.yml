@@ -3,12 +3,12 @@ services:
     image: postgres:15-alpine
     container_name: foodlence_postgres
     restart: always
+    env_file: docker.env
     environment:
       POSTGRES_USER: foodlence_user
-      POSTGRES_PASSWORD: foodlence_password
       POSTGRES_DB: foodlence_db
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -28,8 +28,8 @@ services:
         condition: service_healthy
     ports:
       - "8000:8000"
+    env_file: docker.env
     environment:
-      - DATABASE_URL=postgresql://foodlence_user:foodlence_password@db:5432/foodlence_db
       - ENVIRONMENT=development
       - DEBUG=True
       - ML_ENABLED=true

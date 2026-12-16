@@ -15,7 +15,7 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_USER: foodlence_user
-          POSTGRES_PASSWORD: foodlence_password
+          POSTGRES_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
           POSTGRES_DB: foodlence_db
         ports:
           - 5432:5432
@@ -26,10 +26,9 @@ jobs:
           --health-retries 5
 
     env:
-      DATABASE_URL: postgresql://foodlence_user:foodlence_password@localhost:5432/foodlence_db
+      DATABASE_URL: postgresql://foodlence_user:${{ github.run_id }}-${{ github.run_attempt }}@localhost:5432/foodlence_db
       ENVIRONMENT: test
       DEBUG: "True"
-      SECRET_KEY: ci-only-test-secret-key-with-at-least-32-characters
       ML_ENABLED: "False"
 
     steps:

@@ -9,8 +9,6 @@ from typing import Any
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-_DEV_FALLBACK_SECRET = "foodlence-dev-only-secret-change-in-production-9f8e7d6c5b4a"
-
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -29,13 +27,13 @@ class Settings(BaseSettings):
     DEBUG: bool = True
 
     # Security & JWT
-    SECRET_KEY: str = Field(default=_DEV_FALLBACK_SECRET)
+    SECRET_KEY: str = ""
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 14
 
     # Database (Neon / PostgreSQL)
-    DATABASE_URL: str = "postgresql://foodlence_user:foodlence_password@localhost:5432/foodlence_db"
+    DATABASE_URL: str = Field(min_length=1)
     DB_POOL_SIZE: int = 5
     DB_MAX_OVERFLOW: int = 10
     DB_POOL_RECYCLE: int = 300
@@ -65,7 +63,7 @@ class Settings(BaseSettings):
 
     # Resend Email Configuration
     RESEND_API_KEY: str = ""
-    EMAIL_FROM: str = "noreply@jillzgems.com"
+    EMAIL_FROM: str = ""
     PASSWORD_RESET_OTP_EXPIRE_MINUTES: int = 10
 
     # Google OAuth Configuration (supports both GOOGLE_CLIENT_ID and Client_ID in .env)
@@ -98,7 +96,7 @@ class Settings(BaseSettings):
         if self.is_production:
             if self.DEBUG:
                 raise ValueError("Set DEBUG=false for production")
-            if not self.DATABASE_URL.strip() or self.DATABASE_URL == type(self).model_fields["DATABASE_URL"].default:
+            if not self.DATABASE_URL.strip():
                 raise ValueError("Provide a production DATABASE_URL")
             if "BACKEND_CORS_ORIGINS" not in self.model_fields_set:
                 self.BACKEND_CORS_ORIGINS = []
@@ -110,13 +108,11 @@ class Settings(BaseSettings):
     @classmethod
     def validate_secret_key(cls, value: str, info: Any) -> str:
         env = str(info.data.get("ENVIRONMENT", "development")).lower()
-        if env == "production" and (
-            value.strip() == _DEV_FALLBACK_SECRET or len(value.strip()) < 32
-        ):
+        if env == "production" and len(value.strip()) < 32:
             raise ValueError(
                 "SECRET_KEY must be set to a strong >=32-character secret in production."
             )
-        return value or secrets.token_urlsafe(48)
+        return value if value.strip() else secrets.token_urlsafe(48)
 
     @property
     def is_production(self) -> bool:

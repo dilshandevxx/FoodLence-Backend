@@ -164,6 +164,10 @@ FoodLence-BackEnd/
 
 ### Runtime and development files
 
+For Railway, follow the [Railway configuration steps](docs/DEPLOYMENT.md#railway). The Dockerfile listens on the platform's `PORT` and falls back to 8000 locally.
+
+For a fresh local Compose checkout, copy `docker.env.example` to `docker.env` and set a URL-safe `POSTGRES_PASSWORD` before running `docker compose up --build`. Keep the original password for an existing volume. The ignored `docker.env` is separate from the host Python environment's `.env`. Development generates a temporary signing key unless you supply `SECRET_KEY`, so a process restart can invalidate local sessions.
+
 For production configuration, health checks and rollback, follow the [deployment guide](docs/DEPLOYMENT.md).
 
 The Docker image includes the API, database migration files and the v0.4.0 inference bundle. The development Compose service mounts `app/` and `ml/` from the host, so it can also see local data and tools excluded from the image. Keep those development mounts off production hosts.

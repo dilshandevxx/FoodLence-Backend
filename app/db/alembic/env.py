@@ -29,20 +29,21 @@ db_url = (
     or os.getenv("DATABASE_URL")
     or os.getenv("NEON_DATABASE_URL")
 )
-if db_url:
-    # Ensure postgresql:// prefix (some providers use postgres://)
-    if db_url.startswith("postgres://"):
-        db_url = db_url.replace("postgres://", "postgresql://", 1)
-    # Ensure standard psycopg2 / psycopg driver for synchronous migrations
-    if "+asyncpg" in db_url:
-        db_url = db_url.replace("+asyncpg", "")
-    # Neon best practice: run migrations over direct endpoint (without -pooler)
-    parsed = urlparse(db_url)
-    if parsed.hostname and "-pooler." in parsed.hostname and "neon.tech" in parsed.hostname:
-        direct_host = parsed.hostname.replace("-pooler.", ".", 1)
-        netloc = parsed.netloc.replace(parsed.hostname, direct_host, 1)
-        db_url = urlunparse(parsed._replace(netloc=netloc))
-    config.set_main_option("sqlalchemy.url", db_url.replace("%", "%%"))
+if not db_url:
+    raise RuntimeError("Set DATABASE_URL or DATABASE_URL_UNPOOLED for migrations")
+# Ensure postgresql:// prefix (some providers use postgres://)
+if db_url.startswith("postgres://"):
+    db_url = db_url.replace("postgres://", "postgresql://", 1)
+# Ensure standard psycopg2 / psycopg driver for synchronous migrations
+if "+asyncpg" in db_url:
+    db_url = db_url.replace("+asyncpg", "")
+# Neon best practice: run migrations over direct endpoint (without -pooler)
+parsed = urlparse(db_url)
+if parsed.hostname and "-pooler." in parsed.hostname and "neon.tech" in parsed.hostname:
+    direct_host = parsed.hostname.replace("-pooler.", ".", 1)
+    netloc = parsed.netloc.replace(parsed.hostname, direct_host, 1)
+    db_url = urlunparse(parsed._replace(netloc=netloc))
+config.set_main_option("sqlalchemy.url", db_url.replace("%", "%%"))
 
 target_metadata = None
 
