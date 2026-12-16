@@ -198,3 +198,80 @@ def test_prediction_monitor(client, staff_db, monkeypatch):
     assert "[withheld]" in str(all_rows["items"] + report(page=2)["items"])
     assert client.get(url, headers=headers, params={"days": 31}).status_code == 422
     assert client.get(url, headers=headers).status_code == 200
+
+
+def test_admin_knowledge_base(client, staff_db):
+    base = "/api/v1/admin/kb"
+    assert client.get(base).status_code == 401
+    member = client.post("/api/v1/auth/register", json={
+        "email": make_test_email(), "password": "StrongPassword123!", "display_name": "Member",
+    }).json()
+    denied = {"Authorization": "Bearer " + member["tokens"]["access_token"]}
+    assert client.get(base + "/history", headers=denied).status_code == 403
+    assert client.post(base + "/changes", headers=denied, json={}).status_code == 403
+    credentials = {"email": make_test_email("kb"), "password": "StrongPassword123!"}
+    with Session(bind=staff_db, join_transaction_mode="create_savepoint") as db:
+        create_admin(db, RegisterRequest(**credentials, display_name="KB Test"))
+        db.commit()
+    staff = client.post("/api/v1/auth/admin/login", json=credentials).json()
+    headers = {"Authorization": "Bearer " + staff["tokens"]["access_token"]}
+
+    def catalog():
+        return client.get(base, headers=headers).json()
+
+    snapshot = catalog()
+    version = snapshot["version"]
+
+    def save(change, status=200, **options):
+        nonlocal version
+        body = {"version": version, "confirmed": True, "change": change, **options}
+        result = client.post(base + "/changes", headers=headers, json=body)
+        assert result.status_code == status, result.text
+        if status == 200:
+            assert result.json()["version"] > version
+            version = result.json()["version"]
+
+    group = dict(action="group", name="Test group", description="Test description",
+                 code="TEST_GROUP", icon="test", major=False)
+    save(group, 400, confirmed=False)
+    save(group)
+    save(group, 409, version=snapshot["version"])
+    gid = next(g["group_id"] for g in catalog()["groups"] if g["code"] == group["code"])
+    save(dict(group, group_id=gid, description="Edited description"))
+    mapping = dict(group=gid, source="TEAM_REVIEW", certainty="possible", note="Test fixture")
+    source = dict(action="create", kind="allergen_source", name="Fixture ingredient",
+                  explanation="Only a test", slug="fixture_ingredient", mapping=mapping)
+    save(dict(source, mapping=dict(mapping, group=32767)), 400)
+    assert catalog()["version"] == version
+    save(source)
+    save(source, 409)
+    uid = next(i["ingredient_id"] for i in catalog()["ingredients"] if i["slug"] == source["slug"])
+    save(dict(action="edit", ingredient_id=uid, explanation="Edited", slug="changed"), 422)
+    save(dict(action="edit", ingredient_id=uid, explanation="Edited"))
+    alias = dict(action="add_alias", ingredient_id=uid, alias="Test synonym")
+    save(alias)
+    save(dict(alias, alias="TEST-SYNONYM"), 409)
+    save(dict(alias, alias="E211"), 400)
+    save(dict(alias, action="retire_alias"))
+    save(dict(action="link", ingredient_id=uid, mapping=mapping), 409)
+    save(dict(action="unlink", ingredient_id=uid, group=gid), 400)
+    second = dict(mapping, group=snapshot["groups"][0]["group_id"])
+    save(dict(action="link", ingredient_id=uid, mapping=second))
+    save(dict(action="update_link", ingredient_id=uid, mapping=dict(second, certainty="probable")))
+    save(dict(action="unlink", ingredient_id=uid, group=gid))
+    details = dict(category=snapshot["categories"][0]["id"], concern=1)
+    additive = dict(action="create", kind="additive", name="Fixture additive", explanation="Test",
+                    slug="e9999_fixture", e_number="E9999", details=details)
+    save(dict(additive, details=dict(details, concern=4)), 422)
+    save(dict(additive, e_number="E123"), 400)
+    save(additive)
+    row = next(i for i in catalog()["ingredients"] if i["slug"] == additive["slug"])
+    assert row["aliases"] == ["E9999"]
+    save(dict(action="retire_alias", ingredient_id=row["ingredient_id"], alias="E9999"), 400)
+    save(dict(action="edit", ingredient_id=row["ingredient_id"], explanation="Updated",
+              details=dict(details, concern=2)))
+    events = client.get(base + "/history", headers=headers).json()["items"]
+    assert events[0]["actor_id"] == "admin:" + staff["user"]["user_id"]
+    assert events[0]["new_data"]["concern_level"] == 2
+    previous = client.get(base + "/history", headers=headers, params={"before": version}).json()
+    assert previous["items"][0]["log_id"] < version
