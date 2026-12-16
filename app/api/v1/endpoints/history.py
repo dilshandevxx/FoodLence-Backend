@@ -4,6 +4,7 @@ from __future__ import annotations
 import uuid
 
 from fastapi import APIRouter, Depends, Query, status
+from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
 from app.api.v1.deps import get_current_user
@@ -17,8 +18,37 @@ from app.schemas.history import (
     ScanHistoryListResponse,
 )
 from app.services import history_service, scan_service
+from app.schemas.feedback import FeedbackCreate, FeedbackResponse
+from sqlalchemy import text
 
 router = APIRouter(prefix="/history", tags=["Scan History"])
+
+
+@router.post("/{scan_id}/ingredients/{scan_ingredient_id}/feedback",
+             response_model=FeedbackResponse, status_code=status.HTTP_201_CREATED)
+def report_ingredient(scan_id: uuid.UUID, scan_ingredient_id: uuid.UUID,
+                      payload: FeedbackCreate,
+                      current_user: User = Depends(get_current_user),
+                      db: Session = Depends(get_db)):
+    row = db.execute(text("""
+        INSERT INTO app.prediction_feedback(scan_ingredient_id,user_id,report)
+        SELECT si.scan_ingredient_id,s.user_id,:report
+        FROM app.scan_ingredients si JOIN app.scans s USING(scan_id)
+        WHERE si.scan_ingredient_id=:mention AND s.scan_id=:scan AND s.user_id=:user
+        ON CONFLICT (user_id,scan_ingredient_id) WHERE status='pending' DO NOTHING
+        RETURNING feedback_id,scan_ingredient_id,status,created_at
+    """), {"report": payload.report, "mention": scan_ingredient_id,
+           "scan": scan_id, "user": current_user.user_id}).mappings().first()
+    if row is None:
+        exists = db.scalar(text("""
+            SELECT EXISTS(SELECT FROM app.scan_ingredients si JOIN app.scans s USING(scan_id)
+                WHERE si.scan_ingredient_id=:mention AND s.scan_id=:scan AND s.user_id=:user)
+        """), {"mention": scan_ingredient_id, "scan": scan_id, "user": current_user.user_id})
+        if not exists:
+            raise HTTPException(status_code=404, detail="Scan ingredient not found.")
+        raise HTTPException(status_code=409, detail="A report for this ingredient is already pending.")
+    db.commit()
+    return {**dict(row), "created_at": row["created_at"].isoformat()}
 
 
 @router.get("", response_model=ScanHistoryListResponse)

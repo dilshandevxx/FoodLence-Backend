@@ -3,13 +3,14 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import admin, admin_kb, analyze, auth, history, ingredients, profiles
+from app.api.v1.endpoints import admin, admin_feedback, admin_kb, analyze, auth, history, ingredients, profiles
 from app.core.config import settings
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
 api_router.include_router(admin.router)
 api_router.include_router(admin_kb.router)
+api_router.include_router(admin_feedback.router)
 api_router.include_router(profiles.router)
 api_router.include_router(ingredients.router)
 api_router.include_router(analyze.router)
