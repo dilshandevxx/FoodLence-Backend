@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
 from fastapi import FastAPI, status
@@ -19,15 +20,26 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
 )
 
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    application.state.model_version = None
+    if settings.is_production and settings.ML_ENABLED:
+        from app.nlp.model_loader import get_model_metadata, warm_up
+
+        warm_up()
+        application.state.model_version = get_model_metadata()["version"]
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title=settings.PROJECT_NAME,
     description=(
         "AI-Based Food Label Scanner & Allergen Detection Backend "
         "(3NF PostgreSQL Knowledge Base + Pluggable NLP/ML Engine)"
     ),
     version=settings.VERSION,
-    docs_url="/docs",
-    redoc_url="/redoc",
+    openapi_url=None if settings.is_production else "/openapi.json",
 )
 
 # Register structured global error handlers
@@ -60,7 +72,7 @@ async def root():
         "status": "online",
         "environment": settings.ENVIRONMENT,
         "api_prefix": settings.API_V1_STR,
-        "docs_url": "/docs",
+        "docs_url": None if settings.is_production else "/docs",
     }
 
 
@@ -74,12 +86,19 @@ async def health_check():
 
 
 @app.get("/health/ready", tags=["Health"])
-async def readiness_check():
+def readiness_check():
     """Deep DevOps readiness probe verifying PostgreSQL connectivity, KB counts, and analyzer mode."""
     try:
         db_status = check_db_health()
+        counts = ("ingredients_count", "allergens_count", "additives_count", "ingredient_allergen_links")
+        if any(db_status[key] == 0 for key in counts):
+            return JSONResponse(
+                status_code=503,
+                content={"status": "degraded", "database": db_status, "reason": "Knowledge base incomplete"},
+            )
         return {
             "status": "ready",
+            "ml_model_version": getattr(app.state, "model_version", None),
             "environment": settings.ENVIRONMENT,
             "version": settings.VERSION,
             "engine_mode": "ml_hybrid" if settings.ML_ENABLED else "kb_deterministic",

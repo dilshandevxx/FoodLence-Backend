@@ -164,6 +164,8 @@ FoodLence-BackEnd/
 
 ### Runtime and development files
 
+For production configuration, health checks and rollback, follow the [deployment guide](docs/DEPLOYMENT.md).
+
 The Docker image includes the API, database migration files and the v0.4.0 inference bundle. The development Compose service mounts `app/` and `ml/` from the host, so it can also see local data and tools excluded from the image. Keep those development mounts off production hosts.
 
 Install `requirements-api.txt` for a standalone API or `requirements.txt` for development. The latter includes the API requirements. OCR extraction also needs the Tesseract executable. Run training and notebook commands in the development environment.

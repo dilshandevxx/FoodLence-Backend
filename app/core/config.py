@@ -6,7 +6,7 @@ import secrets
 from functools import lru_cache
 from typing import Any
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _DEV_FALLBACK_SECRET = "foodlence-dev-only-secret-change-in-production-9f8e7d6c5b4a"
@@ -18,6 +18,7 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         case_sensitive=True,
         extra="ignore",
+        hide_input_in_errors=True,
     )
 
     # Application
@@ -51,11 +52,11 @@ class Settings(BaseSettings):
     )
     BACKEND_CORS_ORIGIN_REGEX: str | None = r"^http://(localhost|127\.0\.0\.1|10\.0\.2\.2)(:\d+)?$"
 
-    # Analyzer / ML Boundary. ML stays opt-in until deployment is configured.
+    # Analyzer / ML boundary
     ML_ENABLED: bool = True
     ML_MODEL_PATH: str = "ml/models/v0_4_0/ingredient_classifier.joblib"
-    FUZZY_MATCH_THRESHOLD: float = 0.45
-    CONFIDENCE_THRESHOLD: float = 0.90
+    FUZZY_MATCH_THRESHOLD: float = Field(default=0.45, ge=0, le=1)
+    CONFIDENCE_THRESHOLD: float = Field(default=0.90, ge=0, le=1)
 
     # Limits & Guardrails
     MAX_OCR_TEXT_LENGTH: int = 10000
@@ -86,12 +87,31 @@ class Settings(BaseSettings):
             return [str(origin).strip() for origin in value if str(origin).strip()]
         return []
 
+    @field_validator("ENVIRONMENT")
+    @classmethod
+    def normalize_environment(cls, value: str) -> str:
+        name = value.strip().lower()
+        return "production" if name == "prod" else name
+
+    @model_validator(mode="after")
+    def production_settings(self) -> Settings:
+        if self.is_production:
+            if self.DEBUG:
+                raise ValueError("Set DEBUG=false for production")
+            if not self.DATABASE_URL.strip() or self.DATABASE_URL == type(self).model_fields["DATABASE_URL"].default:
+                raise ValueError("Provide a production DATABASE_URL")
+            if "BACKEND_CORS_ORIGINS" not in self.model_fields_set:
+                self.BACKEND_CORS_ORIGINS = []
+            if "*" in self.BACKEND_CORS_ORIGINS:
+                raise ValueError("Production CORS requires explicit origins")
+        return self
+
     @field_validator("SECRET_KEY")
     @classmethod
     def validate_secret_key(cls, value: str, info: Any) -> str:
         env = str(info.data.get("ENVIRONMENT", "development")).lower()
         if env == "production" and (
-            not value or value == _DEV_FALLBACK_SECRET or len(value) < 32
+            value.strip() == _DEV_FALLBACK_SECRET or len(value.strip()) < 32
         ):
             raise ValueError(
                 "SECRET_KEY must be set to a strong >=32-character secret in production."

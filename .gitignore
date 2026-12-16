@@ -35,6 +35,7 @@ env/
 # Environment Variables
 .env
 .env.local
+.env.production
 *.env
 
 # IDE and editors

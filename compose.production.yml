@@ -1,0 +1,30 @@
+name: foodlence-production
+services:
+  backend:
+    image: foodlence-api:${FOODLENCE_TAG:-local}
+    build: .
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:${FOODLENCE_PORT:-8080}:8000"
+    environment:
+      ENVIRONMENT: production
+      DEBUG: "false"
+      SECRET_KEY: ${FOODLENCE_SECRET_KEY:?Provide a production signing secret}
+      DATABASE_URL: ${FOODLENCE_DATABASE_URL:?Provide the PostgreSQL connection URL}
+      BACKEND_CORS_ORIGINS: ${FOODLENCE_CORS_ORIGINS:-[]}
+      ML_ENABLED: ${FOODLENCE_ML_ENABLED:-true}
+      RESEND_API_KEY: ${FOODLENCE_RESEND_API_KEY:-}
+      EMAIL_FROM: ${FOODLENCE_EMAIL_FROM:-}
+      GOOGLE_CLIENT_ID: ${FOODLENCE_GOOGLE_CLIENT_ID:-}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health/ready"]
+      interval: 30s
+      timeout: 8s
+      start_period: 45s
+      retries: 3
