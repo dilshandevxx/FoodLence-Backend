@@ -11,6 +11,8 @@ SeverityLevel = Literal["mild", "moderate", "severe"]
 
 
 class AllergenGroupResponse(BaseModel):
+    """Canonical allergen group metadata from the knowledge base."""
+
     model_config = ConfigDict(from_attributes=True)
 
     allergen_group_id: int
@@ -50,6 +52,8 @@ class ProfileAdditiveResponse(BaseModel):
 
 
 class ProfileCreateRequest(BaseModel):
+    """Request schema for creating a dietary allergen profile."""
+
     profile_name: str = Field(..., min_length=1, max_length=100)
     is_default: bool = False
     allergens: list[ProfileAllergenInput] = Field(default_factory=list)
@@ -65,6 +69,8 @@ class ProfileCreateRequest(BaseModel):
 
 
 class ProfileUpdateRequest(BaseModel):
+    """Request schema for partially updating an existing allergen profile."""
+
     profile_name: str | None = Field(default=None, min_length=1, max_length=100)
     is_default: bool | None = None
     allergens: list[ProfileAllergenInput] | None = None
@@ -82,6 +88,8 @@ class ProfileUpdateRequest(BaseModel):
 
 
 class ProfileResponse(BaseModel):
+    """Serialized dietary profile with monitored allergens and avoided additives."""
+
     profile_id: uuid.UUID
     profile_name: str
     is_default: bool
@@ -92,6 +100,8 @@ class ProfileResponse(BaseModel):
 
 
 class ProfileListResponse(BaseModel):
+    """Paginated/bounded list of a user's dietary profiles and account cap."""
+
     items: list[ProfileResponse]
     total: int
     max_profiles: int = 5
