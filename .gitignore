@@ -95,3 +95,8 @@ ml/data/test/*
 /docs/ML_VIVA_GUIDE.md
 /ml/data/benchmark/IMAGE_BY_IMAGE_REVIEW.md
 /ml/data/REVIEW_CHEATSHEET.md
+
+# Local mobile handoff package and dashboard planning
+/docs/FLUTTER_HANDOFF.md
+/docs/mobile-api.openapi.json
+/docs/ADMIN_DASHBOARD_WORKFLOW.md
