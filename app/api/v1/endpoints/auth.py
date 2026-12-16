@@ -4,7 +4,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
-from app.api.v1.deps import get_current_user, rate_limit_auth
+from app.api.v1.deps import get_authenticated_account, get_current_user, rate_limit_auth
 from app.db.session import get_db
 from app.models.user import User
 from app.schemas.auth import (
@@ -45,6 +45,12 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)) -> AuthResponse:
     return user_service.authenticate_user(db, payload)
 
 
+@router.post("/admin/login", response_model=AuthResponse, dependencies=[Depends(rate_limit_auth)])
+def admin_login(payload: LoginRequest, db: Session = Depends(get_db)) -> AuthResponse:
+    """Sign in a dedicated dashboard account."""
+    return user_service.authenticate_user(db, payload, admin=True)
+
+
 @router.post(
     "/refresh",
     response_model=AuthResponse,
@@ -61,7 +67,7 @@ def refresh_tokens(
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 def logout(
     payload: LogoutRequest,
-    current_user: User = Depends(get_current_user),
+    current_user: User = Depends(get_authenticated_account),
     db: Session = Depends(get_db),
 ) -> None:
     """Revoke the current device's refresh token."""

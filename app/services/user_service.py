@@ -86,8 +86,14 @@ def _issue_tokens(
     db: Session,
     user: User,
     device_name: str | None = None,
+    *,
+    admin: bool = False,
 ) -> TokenPairResponse:
-    roles = [link.role.code for link in user.role_links if link.role] or ["USER"]
+    role = "ADMIN" if admin else "USER"
+    # Applies to password, Google, registration and refresh flows.
+    if not user.has_only_role(role):
+        raise UnauthorizedError(message="Invalid email or password.", code="INVALID_CREDENTIALS")
+    roles = [role]
     access_token, expires_in = create_access_token(
         subject=str(user.user_id),
         roles=roles,
@@ -156,7 +162,7 @@ def register_user(db: Session, payload: RegisterRequest) -> AuthResponse:
     return AuthResponse(user=serialize_user(loaded_user), tokens=tokens)
 
 
-def authenticate_user(db: Session, payload: LoginRequest) -> AuthResponse:
+def authenticate_user(db: Session, payload: LoginRequest, *, admin: bool = False) -> AuthResponse:
     stmt = (
         select(User)
         .options(selectinload(User.role_links).selectinload(UserRole.role))
@@ -176,7 +182,7 @@ def authenticate_user(db: Session, payload: LoginRequest) -> AuthResponse:
             code="ACCOUNT_INACTIVE",
         )
 
-    tokens = _issue_tokens(db, user, device_name=payload.device_name)
+    tokens = _issue_tokens(db, user, device_name=payload.device_name, admin=admin)
     db.commit()
     return AuthResponse(user=serialize_user(user), tokens=tokens)
 
@@ -260,7 +266,7 @@ def request_password_reset(db: Session, payload: ForgotPasswordRequest) -> Messa
         "If an account with that email exists, a 6-digit verification code has been sent."
     )
 
-    if user is None or not user.is_active:
+    if user is None or not user.is_active or not user.has_only_role("USER"):
         return MessageResponse(message=generic_msg)
 
     now = datetime.now(timezone.utc)
@@ -304,7 +310,7 @@ def reset_password(db: Session, payload: ResetPasswordRequest) -> MessageRespons
         select(User).where(func.lower(User.email) == payload.email.lower())
     ).scalar_one_or_none()
 
-    if user is None or not user.is_active:
+    if user is None or not user.is_active or not user.has_only_role("USER"):
         raise BadRequestError(
             message="Invalid or expired verification code.",
             code="INVALID_RESET_CODE",

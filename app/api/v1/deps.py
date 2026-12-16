@@ -8,7 +8,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.core.exceptions import UnauthorizedError
+from app.core.exceptions import ForbiddenError, UnauthorizedError
 from app.core.middleware import SlidingWindowRateLimiter
 from app.core.security import decode_access_token
 from app.db.session import get_db
@@ -42,7 +42,7 @@ def rate_limit_analyze(request: Request) -> None:
     analyze_rate_limiter.check(f"analyze:{_client_ip(request)}")
 
 
-def get_current_user(
+def get_authenticated_account(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
     db: Session = Depends(get_db),
 ) -> User:
@@ -67,4 +67,13 @@ def get_current_user(
             message="User account not found or inactive.",
             code="ACCOUNT_UNAVAILABLE",
         )
+    # A change in privileges always requires a fresh login.
+    if set(payload.get("roles", [])) != {link.role.code for link in user.role_links}:
+        raise ForbiddenError("Account permissions changed. Sign in again.")
+    return user
+
+
+def get_current_user(user: User = Depends(get_authenticated_account)) -> User:
+    if not user.has_only_role("USER"):
+        raise ForbiddenError("Mobile user account required.")
     return user

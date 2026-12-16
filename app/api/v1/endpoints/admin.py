@@ -6,14 +6,14 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.api.v1.deps import get_current_user
+from app.api.v1.deps import get_authenticated_account
 from app.core.exceptions import ForbiddenError
 from app.db.session import get_db
 from app.models.user import User
 
 
-def require_admin(response: Response, user: User = Depends(get_current_user)) -> None:
-    if not any(link.role.code == "ADMIN" for link in user.role_links):
+def require_admin(response: Response, user: User = Depends(get_authenticated_account)) -> None:
+    if not user.has_only_role("ADMIN"):
         raise ForbiddenError("Administrator access required.")
     response.headers["Cache-Control"] = "no-store"
 
