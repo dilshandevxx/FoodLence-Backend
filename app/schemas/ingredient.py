@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 import uuid
-from pydantic import BaseModel, Field
+
+from pydantic import BaseModel, Field, field_validator
 
 
 class IngredientAllergenLink(BaseModel):
@@ -38,7 +39,17 @@ class IngredientSearchResponse(BaseModel):
 
 
 class IngredientParseRequest(BaseModel):
+    """Request schema for stateless ingredient label parsing."""
+
     raw_text: str = Field(..., min_length=1, max_length=10000)
+
+    @field_validator("raw_text")
+    @classmethod
+    def clean_raw_text(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Ingredient text cannot be blank.")
+        return cleaned
 
 
 class ParsedIngredientItem(BaseModel):
