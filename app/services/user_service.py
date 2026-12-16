@@ -73,12 +73,16 @@ def serialize_user(user: User) -> UserResponse:
     )
 
 
-def get_user_by_id(db: Session, user_id: uuid.UUID) -> User | None:
+def get_user_by_id(db: Session, user_id: uuid.UUID, session_id: uuid.UUID | None = None) -> User | None:
     stmt = (
         select(User)
         .options(selectinload(User.role_links).selectinload(UserRole.role))
         .where(User.user_id == user_id)
     )
+    if session_id is not None:
+        stmt = stmt.where(User.refresh_tokens.any(
+            (RefreshToken.token_id == session_id) & RefreshToken.revoked_at.is_(None)
+        ))
     return db.execute(stmt).scalar_one_or_none()
 
 
@@ -93,14 +97,19 @@ def _issue_tokens(
     # Applies to password, Google, registration and refresh flows.
     if not user.has_only_role(role):
         raise UnauthorizedError(message="Invalid email or password.", code="INVALID_CREDENTIALS")
-    roles = [role]
+    # Serialize session creation against an account suspension.
+    if not db.scalar(select(User.is_active).where(User.user_id == user.user_id).with_for_update()):
+        raise UnauthorizedError("Account unavailable.")
+    session_id = uuid.uuid4()
     access_token, expires_in = create_access_token(
         subject=str(user.user_id),
-        roles=roles,
+        roles=[role],
+        session_id=session_id,
     )
     raw_refresh = generate_refresh_token()
     db.add(
         RefreshToken(
+            token_id=session_id,
             user_id=user.user_id,
             token_hash=hash_refresh_token(raw_refresh),
             device_name=device_name,
@@ -222,6 +231,11 @@ def rotate_refresh_token(db: Session, payload: RefreshTokenRequest) -> AuthRespo
             code="REFRESH_TOKEN_EXPIRED",
         )
 
+    # Acquire locks in the same order as suspension, then recheck revocation.
+    db.execute(select(User.user_id).where(User.user_id == stored.user_id).with_for_update())
+    db.refresh(stored)
+    if stored.revoked_at is not None:
+        raise UnauthorizedError("Session revoked.")
     user = get_user_by_id(db, stored.user_id)
     if user is None or not user.is_active:
         raise UnauthorizedError(

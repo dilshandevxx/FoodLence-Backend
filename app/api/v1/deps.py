@@ -55,18 +55,22 @@ def get_authenticated_account(
     payload = decode_access_token(credentials.credentials)
     try:
         user_id = uuid.UUID(str(payload["sub"]))
+        session_id = uuid.UUID(str(payload["sid"])) if "sid" in payload else None
     except (ValueError, KeyError) as exc:
         raise UnauthorizedError(
             message="Invalid token subject.",
             code="INVALID_TOKEN",
         ) from exc
 
-    user = get_user_by_id(db, user_id)
+    user = get_user_by_id(db, user_id, session_id)
     if user is None or not user.is_active:
         raise UnauthorizedError(
             message="User account not found or inactive.",
             code="ACCOUNT_UNAVAILABLE",
         )
+    # Older tokens have no session ID. Reject them after an account change.
+    if session_id is None and user.updated_at > user.created_at and payload.get("iat", 0) <= user.updated_at.timestamp():
+        raise UnauthorizedError("Please sign in again.")
     # A change in privileges always requires a fresh login.
     if set(payload.get("roles", [])) != {link.role.code for link in user.role_links}:
         raise ForbiddenError("Account permissions changed. Sign in again.")

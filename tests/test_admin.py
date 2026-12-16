@@ -75,8 +75,73 @@ def test_admin_permissions_and_search(client, staff_db, monkeypatch):
     assert len({day["day"] for day in daily}) == 7
     assert all(day["low_confidence"] <= day["scans"] for day in daily)
     assert client.post("/api/v1/auth/logout", headers=headers, json=refresh).status_code == 204
+    assert search().status_code == 401
+    tokens = client.post(login, json=credentials).json()["tokens"]
+    headers = {"Authorization": "Bearer " + tokens["access_token"]}
     staff_db.execute(text("""
         DELETE FROM app.user_roles WHERE user_id = (SELECT user_id FROM app.users WHERE email=:email)
         AND role_id = (SELECT role_id FROM app.roles WHERE code='ADMIN')
     """), {"email": email})
     assert search().status_code == 403
+
+
+def test_status_history_and_analytics(client, staff_db):
+    admin = {"email": make_test_email("admin"), "password": "StrongPassword123!"}
+    with Session(bind=staff_db, join_transaction_mode="create_savepoint") as db:
+        create_admin(db, RegisterRequest(**admin, display_name="Staff"))
+        db.commit()
+    auth = "/api/v1/auth/"
+    base = "/api/v1/admin/"
+    staff = client.post(auth + "admin/login", json=admin).json()
+    headers = {"Authorization": "Bearer " + staff["tokens"]["access_token"]}
+    before = client.get(base + "overview", headers=headers).json()
+    creds = {"email": make_test_email("member"), "password": admin["password"]}
+    member = client.post(auth + "register", json={**creds, "display_name": "Member"}).json()
+    member_headers = {"Authorization": "Bearer " + member["tokens"]["access_token"]}
+    uid = member["user"]["user_id"]
+    url = base + "users/" + uid
+    sid = staff_db.scalar(text("""
+        INSERT INTO app.scans(user_id,raw_ocr_text,safety_result,scanned_at)
+        VALUES (:id,'private text','safe',clock_timestamp()) RETURNING scan_id
+    """), {"id": uid})
+    for pos in range(2):
+        staff_db.execute(text("""
+            WITH mention AS (
+                INSERT INTO app.scan_ingredients(scan_id,position_index,detected_text)
+                VALUES (:sid,:pos,'salt') RETURNING scan_ingredient_id
+            )
+            INSERT INTO app.scan_matches(scan_ingredient_id,ingredient_id,match_method,match_score)
+            SELECT scan_ingredient_id, ingredient_id, 'exact', 1
+            FROM mention CROSS JOIN kb.ingredients WHERE slug='salt'
+        """), {"sid": sid, "pos": pos})
+    after = client.get(base + "overview", headers=headers).json()
+    assert after["registrations"][-1]["total"] == before["registrations"][-1]["total"] + 1
+    assert after["daily"][-1]["scans"] == before["daily"][-1]["scans"] + 1
+    assert after["previous"] == before["previous"]
+    assert "private text" not in str(after)
+    assert after["recent"]
+    salt = lambda data: sum(r["scans"] for r in data["ingredients"] if r["slug"] == "salt")
+    assert salt(after) == salt(before) + 1
+    change = dict(active=False, reason="Test suspension", confirmed=True, version=0)
+
+    def status(**args):
+        return client.post(url + "/status", headers=headers, json={**change, **args}).status_code
+
+    assert client.get(url, headers=member_headers).status_code == 403
+    assert client.post(url + "/status", headers=member_headers, json=change).status_code == 403
+    own = base + "users/" + staff["user"]["user_id"]
+    assert client.post(own + "/status", headers=headers, json=change).status_code == 403
+    assert status(reason="      ") == 422
+    assert status(confirmed=False) == 409
+    assert status() == 200
+    assert client.post(auth + "login", json=creds).status_code == 401
+    assert client.get(auth + "me", headers=member_headers).status_code == 401
+    details = client.get(url, headers=headers).json()
+    assert details["history"][0]["reason"] == change["reason"]
+    assert details["scans"] == 1 and not details["is_active"]
+    assert status(active=True) == 409
+    assert status(active=True, version=details["version"], reason="Issue resolved") == 200
+    assert client.get(auth + "me", headers=member_headers).status_code == 401
+    assert client.post(auth + "refresh", json={"refresh_token": member["tokens"]["refresh_token"]}).status_code == 401
+    assert client.post(auth + "login", json=creds).status_code == 200
+    assert len(client.get(url, headers=headers).json()["history"]) == 2
