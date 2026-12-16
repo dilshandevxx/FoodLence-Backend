@@ -92,3 +92,13 @@ def hash_refresh_token(token: str) -> str:
 def refresh_token_expiry() -> datetime:
     """Compute UTC expiry timestamp for a newly issued refresh token."""
     return datetime.now(timezone.utc) + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
+
+
+def get_token_subject(token: str) -> str | None:
+    """Extract the subject (user ID) from a valid access JWT, or return None."""
+    try:
+        payload = decode_access_token(token)
+    except UnauthorizedError:
+        return None
+    sub = payload.get("sub")
+    return str(sub) if sub else None
