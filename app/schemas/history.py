@@ -15,6 +15,8 @@ from app.schemas.analyze import (
 
 
 class ScanHistoryItem(BaseModel):
+    """Summary schema for a single food label scan history record."""
+
     scan_id: uuid.UUID
     profile_id: uuid.UUID | None = None
     profile_name: str | None = None
@@ -31,6 +33,8 @@ class ScanHistoryItem(BaseModel):
 
 
 class ScanHistoryListResponse(BaseModel):
+    """Paginated response wrapper for user scan history listings."""
+
     items: list[ScanHistoryItem]
     total: int
     limit: int
@@ -38,6 +42,8 @@ class ScanHistoryListResponse(BaseModel):
 
 
 class ScanDetailResponse(BaseModel):
+    """Detailed scan audit response including breakdowns, findings, and family matrix."""
+
     scan_id: uuid.UUID
     profile_id: uuid.UUID | None = None
     profile_name: str | None = None
@@ -58,6 +64,8 @@ class ScanDetailResponse(BaseModel):
 
 
 class ReEvaluateResponse(BaseModel):
+    """Result of re-evaluating an existing scan against a different owned profile."""
+
     scan_id: uuid.UUID
     profile_id: uuid.UUID
     profile_name: str
@@ -73,6 +81,8 @@ class TopAllergenStat(BaseModel):
 
 
 class HistoryStatsResponse(BaseModel):
+    """Aggregated scan verdict counts and top triggered allergens for a user."""
+
     total_scans: int
     safe_count: int
     caution_count: int
