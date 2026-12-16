@@ -36,6 +36,8 @@ def test_admin_permissions_and_search(client, staff_db, monkeypatch):
     })
     assert account.status_code == 201
     headers = {"Authorization": "Bearer " + account.json()["tokens"]["access_token"]}
+    assert client.get(path + "/predictions").status_code == 401
+    assert client.get(path + "/predictions", headers=headers).status_code == 403
 
     def search():
         return client.post(path + "/users/search", headers=headers, json={"query": email})
@@ -145,3 +147,54 @@ def test_status_history_and_analytics(client, staff_db):
     assert client.post(auth + "refresh", json={"refresh_token": member["tokens"]["refresh_token"]}).status_code == 401
     assert client.post(auth + "login", json=creds).status_code == 200
     assert len(client.get(url, headers=headers).json()["history"]) == 2
+
+
+def test_prediction_monitor(client, staff_db, monkeypatch):
+    from app.core.config import settings
+    monkeypatch.setattr(settings, "CONFIDENCE_THRESHOLD", 0.9)
+    credentials = {"email": make_test_email("monitor"), "password": "StrongPassword123!"}
+    with Session(bind=staff_db, join_transaction_mode="create_savepoint") as db:
+        create_admin(db, RegisterRequest(**credentials, display_name="Monitor"))
+        db.commit()
+    login = client.post("/api/v1/auth/admin/login", json=credentials).json()
+    headers = {"Authorization": "Bearer " + login["tokens"]["access_token"]}
+    version = "fixture-" + login["user"]["user_id"]
+    url = "/api/v1/admin/predictions"
+
+    def report(**params):
+        response = client.get(url, headers=headers, params={"version": version, **params})
+        assert response.status_code == 200, response.text
+        assert response.headers["cache-control"] == "no-store"
+        return response.json()
+
+    assert report()["items"] == []
+    sid = staff_db.scalar(text("""
+        INSERT INTO app.scans(user_id,raw_ocr_text,safety_result,ml_model_version,is_low_confidence)
+        VALUES (:id,'private block','caution',:version,true) RETURNING scan_id
+    """), {"id": login["user"]["user_id"], "version": version})
+    staff_db.execute(text("""
+        INSERT INTO app.scan_ingredients(scan_id,position_index,detected_text,is_precautionary)
+        SELECT :sid, n, CASE WHEN n=1 THEN 'test@example.com' ELSE 'phrase ' || n END, n=0
+        FROM generate_series(0,22) n
+    """), {"sid": sid})
+    staff_db.execute(text("""
+        INSERT INTO app.scan_matches(scan_ingredient_id,ingredient_id,match_method,match_score)
+        SELECT si.scan_ingredient_id, i.ingredient_id, 'model',
+               CASE WHEN i.slug='salt' THEN 0.4 ELSE 0.9 END
+        FROM app.scan_ingredients si CROSS JOIN kb.ingredients i
+        WHERE si.scan_id=:sid AND (si.position_index IN (0,2) AND i.slug='salt'
+          OR si.position_index=2 AND i.slug='wheat_flour')
+    """), {"sid": sid})
+    all_rows = report()
+    assert all_rows["scans"] == all_rows["flagged_scans"] == 1
+    assert all_rows["mentions"] == 23 and all_rows["model_matches"] == 2
+    assert all_rows["low"] == 1 and all_rows["unmatched"] == 21
+    assert len(all_rows["items"]) == 20
+    assert len(report(page=2)["items"]) == 2
+    assert len(report(kind="unmatched", page=2)["items"]) == 1
+    low = report(kind="low")["items"]
+    assert len(low) == 1 and low[0]["precautionary"] and low[0]["slug"] == "salt"
+    assert "private block" not in str(all_rows)
+    assert "[withheld]" in str(all_rows["items"] + report(page=2)["items"])
+    assert client.get(url, headers=headers, params={"days": 31}).status_code == 422
+    assert client.get(url, headers=headers).status_code == 200

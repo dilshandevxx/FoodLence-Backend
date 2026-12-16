@@ -1,5 +1,6 @@
 """Staff console operations. Mobile scans do not depend on this router."""
 from datetime import datetime, timedelta, timezone
+from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Response
@@ -12,6 +13,7 @@ from app.core.exceptions import ConflictError, ForbiddenError, NotFoundError, Se
 from app.db.session import get_db
 from app.models.user import User
 from app.services.admin_metrics import activity
+from app.services.prediction_monitor import prediction_report
 
 
 def require_admin(response: Response, user: User = Depends(get_authenticated_account)) -> User:
@@ -22,6 +24,18 @@ def require_admin(response: Response, user: User = Depends(get_authenticated_acc
 
 
 router = APIRouter(prefix="/admin", tags=["Admin"], dependencies=[Depends(require_admin)])
+
+
+@router.get("/predictions")
+def predictions(
+    days: int = Query(7, ge=1, le=30),
+    version: str | None = Query(None, max_length=128),
+    kind: Literal["all", "unmatched", "low"] = "all",
+    page: int = Query(1, ge=1, le=100000),
+    db: Session = Depends(get_db),
+):
+    """Read recorded outcomes only. Unresolved segments are not verified errors."""
+    return prediction_report(db, days, version, kind, page)
 
 
 @router.get("/overview")
