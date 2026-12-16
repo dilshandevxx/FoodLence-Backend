@@ -33,31 +33,43 @@ class AppError(Exception):
 
 
 class BadRequestError(AppError):
+    """Raised when client input or query parameters fail validation."""
+
     def __init__(self, message: str, code: str = "BAD_REQUEST", details: Any = None) -> None:
         super().__init__(message, status_code=status.HTTP_400_BAD_REQUEST, code=code, details=details)
 
 
 class UnauthorizedError(AppError):
+    """Raised when authentication credentials are missing, invalid, or expired."""
+
     def __init__(self, message: str = "Authentication required.", code: str = "UNAUTHORIZED") -> None:
         super().__init__(message, status_code=status.HTTP_401_UNAUTHORIZED, code=code)
 
 
 class ForbiddenError(AppError):
+    """Raised when an authenticated user lacks permission for a resource."""
+
     def __init__(self, message: str = "Permission denied.", code: str = "FORBIDDEN") -> None:
         super().__init__(message, status_code=status.HTTP_403_FORBIDDEN, code=code)
 
 
 class NotFoundError(AppError):
+    """Raised when a requested resource does not exist or is not owned by the user."""
+
     def __init__(self, message: str = "Resource not found.", code: str = "NOT_FOUND") -> None:
         super().__init__(message, status_code=status.HTTP_404_NOT_FOUND, code=code)
 
 
 class ConflictError(AppError):
+    """Raised when a state change conflicts with an existing record or limit."""
+
     def __init__(self, message: str, code: str = "CONFLICT", details: Any = None) -> None:
         super().__init__(message, status_code=status.HTTP_409_CONFLICT, code=code, details=details)
 
 
 class RateLimitError(AppError):
+    """Raised when a client exceeds the sliding-window rate limit."""
+
     def __init__(
         self,
         message: str = "Too many requests. Please slow down and try again shortly.",
@@ -73,6 +85,8 @@ class RateLimitError(AppError):
 
 
 class ServiceUnavailableError(AppError):
+    """Raised when an upstream dependency or service is temporarily unavailable."""
+
     def __init__(
         self,
         message: str = "Service temporarily unavailable.",
