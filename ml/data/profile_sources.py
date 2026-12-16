@@ -1,5 +1,5 @@
 import csv, json, collections, pathlib, argparse
-p=argparse.ArgumentParser();p.add_argument('--root',default=r'E:\Foodlence\FoodLence-Backend\ml\data\raw');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--root',default=pathlib.Path(__file__).resolve().parent / 'raw');a=p.parse_args()
 root=pathlib.Path(a.root); report={}
 for name in ('openfoodfacts_filtered.csv','allergies_10k.csv'):
  f=root/name

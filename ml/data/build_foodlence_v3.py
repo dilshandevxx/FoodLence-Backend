@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 SEED = 5104
-DEFAULT_ROOT = Path(r'E:\Foodlence\FoodLence-Backend\ml\data')
+DEFAULT_ROOT = Path(__file__).resolve().parent
 E_ITEM = re.compile(r'^\s*(E\s*\d{3,4}[a-z]?)\s*-\s*(.*?)\s*$', re.I)
 SAFE_PHRASE = re.compile(r"[a-z0-9 ()'./+%-]+\Z")
 FIELDS = ['text','label','source_id','source_file','source_row','source_text',
@@ -275,7 +275,7 @@ def build(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root', type=Path, default=DEFAULT_ROOT)
-    p.add_argument('--ocr', type=Path, default=Path(r'E:\Foodlence\Food Packaging OCR Dataset'))
+    p.add_argument('--ocr', type=Path, default=DEFAULT_ROOT.parents[2] / 'Food Packaging OCR Dataset')
     p.add_argument('--min-classes', type=int, default=150)
     p.add_argument('--max-classes', type=int, default=200)
     p.add_argument('--min-rows', type=int, default=3000)

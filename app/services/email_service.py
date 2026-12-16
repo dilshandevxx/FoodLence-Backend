@@ -22,10 +22,10 @@ def send_password_reset_otp(
 ) -> None:
     """Send a 6-digit password reset OTP email via Resend REST API."""
     api_key = (settings.RESEND_API_KEY or "").strip()
-    from_email = (settings.EMAIL_FROM or "").strip() or "noreply@jillzgems.com"
+    from_email = settings.EMAIL_FROM.strip()
 
-    if not api_key:
-        if settings.is_production:
+    if not api_key or not from_email:
+        if settings.is_production or api_key:
             raise ServiceUnavailableError(
                 message="Password reset email is unavailable.",
                 code="EMAIL_SERVICE_UNAVAILABLE",

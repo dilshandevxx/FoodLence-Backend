@@ -1,5 +1,26 @@
 # FoodLence backend deployment
 
+## Railway
+
+Use the backend repository root and its Dockerfile. The following are **Railway service variables**. The `FOODLENCE_*` names further below belong to the separate Compose setup.
+
+| Variable | Value |
+|---|---|
+| `ENVIRONMENT` | `production` |
+| `DEBUG` | `false` |
+| `SECRET_KEY` | Generate a private signing key once using `python -c "import secrets; print(secrets.token_urlsafe(48))"`. Keep the same value across restarts. |
+| `DATABASE_URL` | Your private Neon PostgreSQL URL with TLS enabled |
+| `ML_ENABLED` | `true` |
+| `BACKEND_CORS_ORIGINS` | `[]` for native mobile only, or a JSON array of approved browser origins |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Both required for password recovery. Use a verified sender. |
+| `GOOGLE_CLIENT_ID` | Intended Google OAuth audience for Google sign-in |
+
+Leave the start command unset so Docker uses the supplied port. Configure [Railway health checks](https://docs.railway.com/deployments/healthchecks) at `/health/ready`. Check the Neon migration revision against the repository head before release. Back up the intended database and review any pending migration. The image does not automatically migrate or seed a database.
+
+Confirm the public HTTPS readiness response reports `production`, `ml_hybrid`, the expected model version and knowledge base counts. Give Flutter the HTTPS origin without `/api/v1`. Do not upload local environment files.
+
+## Standalone Compose host
+
 Use [compose.production.yml](../compose.production.yml) on a Docker host with an existing PostgreSQL database and an HTTPS reverse proxy. Run commands from the backend root. The production file stands alone. The default Compose file is for local development and mounts the working tree.
 
 ## 1. Configure the host

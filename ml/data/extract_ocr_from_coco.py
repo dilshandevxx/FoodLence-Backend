@@ -24,9 +24,9 @@ import pytesseract
 from PIL import Image
 
 # ===================== CONFIG =====================
-COCO_ROOT = Path(r"C:\Users\Krishan Rashmika\Downloads\sample 1.v6i.coco")
+COCO_ROOT = Path(os.environ.get("COCO_ROOT") or Path(__file__).resolve().parent / "raw" / "coco")
 OUTPUT_CSV = Path("ml/data/raw/ocr_samples.csv")
-TESSERACT_CMD = r"C:\Program Files\Tesseract-OCR\tesseract.exe"  # Adjust if different
+TESSERACT_CMD = os.environ.get("TESSERACT_CMD") or "tesseract"
 
 # OCR config: single block of text, English
 TESSERACT_CONFIG = "--psm 6 --oem 3 -l eng"
@@ -59,7 +59,7 @@ def run_ocr(pil_image: Image.Image) -> str:
     except pytesseract.TesseractNotFoundError:
         raise RuntimeError(
             "Tesseract not found. Install from https://github.com/UB-Mannheim/tesseract/wiki "
-            "and update TESSERACT_CMD in this script."
+            "and set TESSERACT_CMD or add Tesseract to PATH."
         )
     except Exception as e:
         return f"OCR_ERROR: {e}"
