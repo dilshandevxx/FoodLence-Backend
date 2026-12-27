@@ -18,21 +18,27 @@ PRECAUTION_CLAUSE = re.compile(
 )
 QUANTITY = re.compile(r"(?<!\w)(?:\d+(?:[.,]\d+)?\s*%|\d+(?:[.,]\d+)?\s*(?:mg|g|kg|ml|l)\b)", re.I)
 _BUNDLE: dict[str, Any] | None = None
+_BUNDLE_PATH: Path | None = None
+
+
+def _resolve_model_path(model_path: str | Path | None = None) -> Path:
+    configured = model_path or os.getenv("FOODLENCE_MODEL_PATH") or DEFAULT_MODEL
+    path = Path(configured)
+    if not path.is_absolute():
+        path = Path(__file__).resolve().parents[1] / path
+    return path.resolve()
 
 
 def load_model(model_path: str | Path | None = None) -> dict[str, Any]:
     """Load and cache the calibrated sklearn bundle only when inference is requested."""
-    global _BUNDLE
-    if _BUNDLE is not None and model_path is None:
+    global _BUNDLE, _BUNDLE_PATH
+    path = _resolve_model_path(model_path)
+    if _BUNDLE is not None and model_path is None and _BUNDLE_PATH == path:
         return _BUNDLE
     try:
         import joblib
     except ImportError as exc:
         raise RuntimeError("Install scikit-learn and joblib to run FoodLence inference") from exc
-    configured = model_path or os.getenv("FOODLENCE_MODEL_PATH") or DEFAULT_MODEL
-    path = Path(configured)
-    if not path.is_absolute():
-        path = Path(__file__).resolve().parents[1] / path
     if not path.is_file():
         raise FileNotFoundError(f"FoodLence classifier artifact was not found: {path}")
     bundle = joblib.load(path)
@@ -47,6 +53,7 @@ def load_model(model_path: str | Path | None = None) -> dict[str, Any]:
         raise ValueError("Model class list must be sorted and deterministic")
     if model_path is None:
         _BUNDLE = bundle
+        _BUNDLE_PATH = path
     return bundle
 
 
@@ -103,24 +110,11 @@ def segment(ocr_text: str) -> list[str]:
 
     main = ", ".join(joined)
     # Split delimiters only when not nested in () or [].
-    phrases: list[str] = []
-    buffer: list[str] = []
-    depth = 0
-    for char in main:
-        if char in "([":
-            depth += 1
-        elif char in ")]":
-            depth = max(0, depth - 1)
-        if char in ",;" and depth == 0:
-            phrase = "".join(buffer).strip(" .:\t-*•")
-            if phrase:
-                phrases.append(phrase)
-            buffer = []
-        else:
-            buffer.append(char)
-    phrase = "".join(buffer).strip(" .:\t-*•")
-    if phrase:
-        phrases.append(phrase)
+    phrases = [
+        p.strip(" .:\t-*•")
+        for p in _split_top_level(main)
+        if p.strip(" .:\t-*•")
+    ]
     for declaration in declared:
         phrases.extend(p.strip(" .:\t") for p in _split_top_level(declaration) if p.strip(" .:\t"))
     phrases.extend(precautionary)

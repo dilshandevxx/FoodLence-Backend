@@ -1,7 +1,7 @@
 """Confidence score normalization and low-confidence thresholding."""
 from __future__ import annotations
 
-LOW_CONFIDENCE_THRESHOLD = 0.75
+LOW_CONFIDENCE_THRESHOLD = 0.90
 
 def assess(probability: float, threshold: float = LOW_CONFIDENCE_THRESHOLD) -> dict[str, float | bool]:
     """Clamp probability to [0, 1] and flag predictions below the threshold."""
