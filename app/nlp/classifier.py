@@ -1,6 +1,7 @@
 """Ingredient segment classifier wrapping the calibrated ML pipeline."""
 from __future__ import annotations
 from typing import Any
+from ml.inference import _matching_text
 from .model_loader import get_model
 from app.core.config import settings
 
@@ -10,7 +11,8 @@ def classify(segments: list[str]) -> list[dict[str, Any]]:
         return []
     bundle = get_model()
     model = bundle["pipeline"]
-    probabilities = model.predict_proba(segments)
+    model_inputs = [_matching_text(text) for text in segments]
+    probabilities = model.predict_proba(model_inputs)
     labels = list(model.classes_)
     threshold = settings.CONFIDENCE_THRESHOLD
     predictions = []
